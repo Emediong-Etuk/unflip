@@ -84,6 +84,6 @@ Catching the kinds of change we still miss, such as "needs volunteers" becoming 
 
 ## Limits
 
-On long answers the investigator is strict. In the public data it flagged 19 of 56, some of them only for a small detail that was left out. Your original goes back then, which is safe but can lose a better new answer.
+On long answers the investigator was too strict at first: in the public data it flagged 19 of 56, some only for a small detail that was left out. Now it tells a side detail from a change. In a fourth blind test, on long real answers, it caught 35 of 36 planted changes and flagged none of the 26 answers without one.
 
 Unflip shows that an answer was preserved, not that it was true. A changed answer is not always a wrong one, so you have the last word on every row. Unflip is independent and is not made by Adaption.

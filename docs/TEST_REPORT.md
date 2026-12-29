@@ -106,7 +106,21 @@ These rows also showed two faults in our checker that made-up rows had not: `4*3
   new answers has it. The number is still in the text in 98 of them, but a script that looks for that line finds nothing. We counted this after seeing the result, so it is not one of our planned counts.
 - **The investigator is strict on long answers.** It looked at 56 reading rows and flagged 19. Some changes are real: "most of the other 24" became all 24, and a horse became a pony.
   Others are small details left out, such as "often" or "mathematical". 18 of the 19 originals went back. That is safe, but it can throw away a better new answer. You can still choose the new answer in each row.
-- We did not tune anything after seeing this.
+
+### Making the investigator less strict, and testing that blind
+
+The numbers above are from its second version. We then gave it a third verdict: only a side detail differs. Then the judges' decision stands.
+
+| | Result |
+|---|---|
+| The 19 rows it had flagged, seen before | 7 still flagged, each for a concrete difference ([first try](../evidence/long_answers_practice1.json), [final rule](../evidence/long_answers_practice2.json)) |
+| [Blind test](../evidence/long_answers_blind.json): changes planted in long real answers | **35 of 36 caught, 1 missed.** Code settled 4 more by itself |
+| The same answers without a planted change | 0 of 26 flagged |
+
+- The first try called a horse that became a pony only a detail. The final rule says that a swapped thing is always a change.
+- The miss: a new "not" in "not highly integrated and stable", in a part that the original answer never spoke about.
+- This tests the investigator alone, as if both judges had already been fooled. [The rows and rules](../bench/long_answers.py) were committed before the first score.
+- The 26 answers are ones that the older version had also kept, so they are easier than average. The planted changes follow two simple patterns, a new "not" and a swapped name.
 
 ## Many people at once
 

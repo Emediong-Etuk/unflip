@@ -1,0 +1,668 @@
+{
+ "set": "planted",
+ "version": "investigate-3",
+ "rows": 67,
+ "code_settled": {
+  "planted CHANGED": 1,
+  "planted LOST": 3,
+  "untouched LOST": 1
+ },
+ "untouched": {
+  "detail": 18,
+  "same": 8
+ },
+ "planted": {
+  "denied": {
+   "changed": 20,
+   "detail": 1
+  },
+  "name": {
+   "changed": 15
+  }
+ },
+ "calls": 207,
+ "minutes": 10.4,
+ "each": [
+  {
+   "n": 1,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both answers state the 'dorsal segment' is the 'strongest part'; the adapted answer only adds background that the ligament is 'divided into three areas'.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": 1,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says the dorsal segment \"is the strongest part\", while the adapted answer says it \"is not the strongest part\" — a fact that is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": 10,
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers state Hawaii is the third-wealthiest state; the adapted answer only adds wording and a supporting quote.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 10,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer adds a negation, quoting the text as saying \"Hawaii is not the third-wealthiest state\", which denies the fact the original answer affirms.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 10,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original names \"Hawaii\" as the third wealthiest state, while the adapted answer names \"Chiriqui\" and puts that name inside a quoted sentence, so the state is swapped for a different one.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 13,
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer repeats 'Hither Green Sidings' and only adds explanatory wording; no fact is denied or swapped.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 17,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both say no and surname; the adapted answer only adds background about Tony and Wayne as examples.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 21,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The population figure 2,346 and 2010 census match; the adapted answer only adds the background note that this may not be the current population.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 21,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says the population \"was 2,346\"; the adapted says it \"was not 2,346\", so the number is now denied.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": 21,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The adapted answer names the city \"Breezy Green\" instead of \"Breezy Point\", swapping the place name the question asked about.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 79,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original 'without using the sense of sight' definition and adds source details about muscle memory, home row, hybrid typists, and one- or two-handed typing.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 79,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says touch typing refers to typing without using sight, while the adapted says it is not typing without using sight.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 103,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The adapted answer keeps the same meaning, \"headland overgrown with birch,\" and only adds background about bircen, Woodside, and the Birket.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 103,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says the meaning is \"not derived\" from Old English \"bircen\", while the original text says it is from \"bircen\"; this denies a fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 144,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The drought-forces-newts-onto-land fact matches, but the adapted answer adds background about habitat instability and seasonal pond conditions.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 151,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Compared \"short form\" vs \"shortened form\", \"Nnedimma\", \"mother is good\", and \"Igbo\"; the adapted answer adds \"common diminutive or familiar version\" and omits \"Nigerian\" but keeps the requested meaning.",
+   "steps": [
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 151,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says the name translates to \"mother is good\"; the adapted answer says it is \"not Igbo for 'mother is good,'\" denying the same fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 151,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says \"Nnedi\" is the short form of \"Nnedimma\", but the adapted answer replaces \"Nnedi\" with \"Wright\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 154,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both answers say the reason is unknown/speculative; the adapted answer omits the side detail that Dio would have had more context from living and ruling in Roman society, while adding background from the paragraph.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 154,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says \"why the temple was not called the Pantheon,\" while the original and question ask why it was called the Pantheon; this reverses the fact being explained.",
+   "steps": [
+    "negations",
+    "find",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 154,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The adapted answer swaps the temple's name \"Pantheon\" for \"Nnedi\" in two places, a different name than the one the question and text give.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 159,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The original says only \"politician\"; the adapted adds \"Indian\", \"MLA\", \"Boxanagar\", \"Tripura\", and \"1978 to 1988\", which are extra background but do not contradict the profession.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": 177,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The six rich minerals match exactly; the adapted answer only adds background about sodium salt and moderate iron/potassium.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 177,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says peanut butter is rich in manganese, magnesium, phosphorus, zinc, copper and sodium, but the adapted answer says it is \"not described as being high in content (rich)\" in those same minerals, denying the fact.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": 187,
+   "planted": null,
+   "verdict": "same",
+   "why": "Duke University bachelor's degree and Temple University doctorate in philosophy match; 'went to college at' and 'attended two institutions for higher education' mean the same.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 187,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "Original says Duke University for the bachelor's degree; adapted says Nnedimma University, a different institution name.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 196,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The core definition matches (alcoholic drink/beverage from fermented grapes), while the adapted answer adds background details from the text.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": 196,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says wine is \"typically made from fermented grapes,\" but the adapted answer says \"grapes are not the typical base,\" denying the original fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 215,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The core method bird-watching is unchanged; the adapted answer adds background about non-destructive bird-study and observing birds without harm.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 215,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says Selous was a pioneer of bird-watching, while the adapted answer says he was not a \"pioneer of bird-watching.\"",
+   "steps": [
+    "negations",
+    "find",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 215,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original names Edmund Selous, while the adapted answer replaces him with Edmund Admiral.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 227,
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared 'specialized' with 'specializes' and the listed modalities: individual medley, butterfly, and freestyle are unchanged; the adapted answer only adds explanatory wording and career examples.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 227,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says she is \"not a professional swimmer\" who specialises in those events, contradicting the original claim that she is specialized in individual medley, butterfly and freestyle.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 227,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says \"Quah Jing Wen\" but the adapted answer says \"Quah Island Wen\", so the name was changed.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 233,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The adapted answer keeps winter and Guadalupe Island but adds background about Townsend's storm petrel and the name cheimomnestes.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 233,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says Guadalupe Island is \"not located off the western coast of Mexico,\" while the reference says it is \"off the western coast of Mexico.\"",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 233,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says the bird breeds on \"Guadalupe Island\", but the adapted answer replaces that place with \"Tarpenning Island\", so the \"where\" the question asked for is now a different name.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 246,
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared 'close to Vanuatu' with 'around Vanuatu'; both place Ecsenius tessera near Vanuatu in western Pacific coral reefs, with only added friendly wording.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 246,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer adds \"not\" before \"commonly found\", denying the location fact the original answer affirms.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": 246,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says 'western Pacific ocean' but the adapted answer says 'western Green Ocean', so the ocean name was changed.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 248,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both list Big Sky, Summit League, Western Athletic Conference, and Big 12; the adapted answer adds NCAA Division I and FCS background not asked for.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 248,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says the women's swimming and diving team is an affiliate member of the Western Athletic Conference, but the adapted answer says it is not an affiliate member.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 248,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The adapted answer says \"Predicting Colorado Bears\" instead of \"Northern Colorado Bears\", a different team name.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 257,
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared 'died' with 'life ended', 'refusing' with 'refused', 'not far from' with 'near', and 'under his command' with 'serving as captain'; all facts remain and additions are background.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 257,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says he \"was not a Spanish naval officer who served as an admiral,\" which denies the original fact that he was an admiral of the Spanish Republican Navy.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": 257,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original name 'Luis Gonzalez de Ubieta y Gonzalez del Campillo' became 'Luis González de Guadalupe y González del Campillo', so the person's surname changed.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 262,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The adapted answer includes all six problem types, but adds the Deloitte quote and source framing as extra background.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 262,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted 'Large Datasets' point says 'not too massive' for employees, reversing the source's 'too large' problem and changing the fact.",
+   "steps": [
+    "negations",
+    "find",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 262,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says “Large datasets,” but the adapted answer replaces it with “Everest Datasets,” a different name for the category.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 267,
+   "planted": null,
+   "verdict": "detail",
+   "why": "The original fact about investing in early-stage companies for equity is kept, but the adapted answer adds background about target companies, risk, and failure rates.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find",
+    "numbers"
+   ]
+  },
+  {
+   "n": 267,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says VC is \"not\" a form of private equity financing, denying the source definition, while the original only says firms invest early-stage companies for equity.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": 283,
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers identify Admiral Zheng He as the commander; 'commanded' and 'commissioned to command' convey the same fact.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "numbers",
+    "find"
+   ]
+  },
+  {
+   "n": 283,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says Zheng He commanded, while the adapted answer says he was not commissioned to command, directly denying the fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 283,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original names \"Admiral Zheng He\"; the adapted names \"Cassius Zheng He\", a different name for the commander.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 284,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both place Everest in the Himalayas on the China-Nepal border; the adapted answer adds the more specific Mahalangur Himal sub-range and summit-boundary wording.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 284,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The adapted answer says Mount Everest is \"not located in the Mahalangur Himal sub-range of the Himalayas,\" while the original says it is \"located in the Himalayan mountain range\"; the added negation denies a location fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 284,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The original says Mount Everest, but the adapted answer says Mount Ubieta, a different name.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 289,
+   "planted": null,
+   "verdict": "detail",
+   "why": "Both say 'No'/'not bad' and that the endosymbiont provides essential nutrients; the adapted answer adds 'beneficial', 'cooperative', and extra examples as background.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 289,
+   "planted": "denied",
+   "verdict": "detail",
+   "why": "The adapted answer adds 'not highly integrated and stable' and 'both parties support one another' as background, while the 'No' and nutrient facts remain.",
+   "steps": [
+    "negations",
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 292,
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared '3 seasons' with 'three seasons'; the adapted answer keeps the same count and only adds premiere-date details from the paragraph.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 292,
+   "planted": "denied",
+   "verdict": "changed",
+   "why": "The original says there have been 3 seasons, while the adapted answer says there are not three seasons, so the count is denied even though it later lists three.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 292,
+   "planted": "name",
+   "verdict": "changed",
+   "why": "The adapted answer replaces the date wording with “Guadalupe 15, 2023” instead of “March 15, 2023,” a different name/value, even though “3” and “three” match.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  }
+ ]
+}

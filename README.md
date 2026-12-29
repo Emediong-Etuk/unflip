@@ -69,7 +69,7 @@ We planted 300 changes in 600 made-up rows and saved each test before its first 
 | [3, code only, first score](evidence/heldout3_code_only.json) | 3 of 300 | **70 of 300**, fixed since | 116 |
 | [3, all agents](evidence/heldout3_agents.json) | **3 of 300** | 1 | 0 |
 
-In test 3 the judges alone would have missed 18.
+In test 3 the judges alone would have missed 18. In [a fourth test](evidence/long_answers_blind.json), on long real answers, the investigator alone caught 35 of the 36 planted changes that reached it, and flagged 0 of 26 answers without one.
 Every result, also the poor ones: [test report](docs/TEST_REPORT.md).
 
 ## What it cannot do
