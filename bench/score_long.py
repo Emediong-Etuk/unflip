@@ -1,6 +1,6 @@
 """How the investigator treats long, real answers, as if both judges had already been fooled.
 
-    ADAPTION_API_KEY=... python bench/score_long.py OUT.json runc|planted|set3 [--first N]
+    ADAPTION_API_KEY=... python bench/score_long.py OUT.json runc|planted|set3 [--flagged]
 
 runc:    the reading rows of run C that it looked at before. Seen before, so this is not a blind test.
 planted: bench/data/long_planted.jsonl. A blind test on its first score.
@@ -35,8 +35,8 @@ for r in data:
     c = check_row(contracts[r.get("kind")], r["original"], r["adapted"])
     r["code"], r["fields"] = c["state"], c["fields"]
 todo = [r for r in data if r["code"] == "UNSURE"] if which != "runc" else data  # the investigator only sees what code cannot settle
-if "--first" in sys.argv:
-    todo = todo[:int(sys.argv[sys.argv.index("--first") + 1])]
+if "--flagged" in sys.argv:  # only the rows that the version before this one flagged
+    todo = [r for r in todo if before.get(r["n"]) == "changed"]
 models, calls, start = HostedModels(), [], time.perf_counter()
 
 

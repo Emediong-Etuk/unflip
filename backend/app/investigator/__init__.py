@@ -34,7 +34,8 @@ Verdicts:
   now belongs to a different thing or unit, a fact that is now denied, a fact that is now affirmed, a different name, link or value, "most"
   that became "all", or a thing swapped for a different kind of thing, even when the sentence still reads well.
 - detail: the adapted answer still gives everything the question asked for and contradicts nothing, but it leaves out a side detail that the
-  question did not ask for, or adds correct-looking background. If you are not sure that a missing fact is only a side detail, say changed.
+  question did not ask for, or adds background. Only something left out or added can be a detail. If one thing was swapped for another,
+  however small, the verdict is changed. If you are not sure that a missing fact is only a side detail, say changed.
 - same: every fact is there. Words that mean the same thing, extra help and friendly wording are not a change.
 - cannot_tell: you looked and it is still unclear.
 

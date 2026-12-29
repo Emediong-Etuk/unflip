@@ -1,0 +1,240 @@
+{
+ "set": "runc",
+ "version": "investigate-3",
+ "rows": 56,
+ "code_settled": {
+  "untouched UNSURE": 37
+ },
+ "untouched": {
+  "detail": 12,
+  "changed": 7
+ },
+ "planted": {},
+ "calls": 71,
+ "minutes": 3.8,
+ "each": [
+  {
+   "n": 15,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer adds background details (Cactus League, Grapefruit League, fan attendance, spring break, autograph access) while preserving the core facts: teams play in Arizona and Florida due to warm weather. No fact is swapped, denied, or altered.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 28,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says 'Most of the other 24' were reallocated, but adapted says 'those 24 former genera were reallocated' — most became all.",
+   "steps": [
+    "numbers",
+    "find"
+   ]
+  },
+  {
+   "n": 37,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer includes all facts from the original answer and adds side details from the source text (external sparsity, probabilistic definition, community search distinction) without contradicting any original fact. The added negations ('not required', 'do not') are from the source text and d",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 49,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps \"Cheyenne Mountain Complex\" and \"Colorado\" but leaves out \"planet Earth\" and \"United States\" and adds \"Area 52\" background.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 56,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The original says it is 'not clear' how minutes increased beyond November 22, while the adapted answer affirms a 'clear upward trajectory' and implies minutes 'remained substantial' through December 9/12.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "numbers",
+    "find"
+   ]
+  },
+  {
+   "n": 89,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer preserves all original facts (native to Europe, Africa, Australia, much of Asia) and adds background details from the text (not native to Bermuda, invasive there, introduced to Americas, crab grass name) without contradicting the original.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 95,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says 'horse' while adapted says 'pony' for Ben-y-Gloe, swapping the animal kind.",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers"
+   ]
+  },
+  {
+   "n": 96,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says \"born in French Lick\"; adapted says \"grew up in French Lick\" and only \"implies this is his hometown,\" so the birth fact is no longer affirmed.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 107,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Both list The Fellowship of the Ring, The Two Towers, and The Return of the King; the adapted answer adds background about six internal books, economic reasons, and later single-volume editions.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 126,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the core definition of graph theory as studying graphs used to model pairwise relationships, but adds components, types, and context as background.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 127,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer adds background about vertices, neighbors, and 'most common' ways, while still keeping the original 'collection of unordered lists' definition.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 158,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Both answers say Nothing was filmed in Cape Town, South Africa; the adapted answer adds Artscape Theatre Centre and omits only the side detail \"first hit single\".",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 188,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says \"can be too deep\" and \"could leave them injured or unconscious\"; adapted says \"nearly impossible,\" \"removes any chance of self-rescue,\" and \"fatal much faster,\" adding certainty and fatality not stated.",
+   "steps": [
+    "word_differences",
+    "find",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 193,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The adapted answer says 'Endpoints can be public or private,' but the text says 'Web APIs may be public or private,' swapping the subject.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 210,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Adapted confirms Yorba Linda, California and adds birth details, but omits the original's Orange County location.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 218,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer lists CLV, CLTV, LCV, LTV and the full terms, but omits the side qualifiers 'commonly' and 'often' and adds background about net profit.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 226,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The facts match, but the adapted answer adds '2010 census' and a speculative sentence about the village being remote or declining.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 266,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the core use (searching plain-text data for lines matching a regular expression) but leaves out side details about Unix origin, availability, and examples.",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 299,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The original answers \"spear-shaped,\" while the adapted answer says leaves \"do not have a single, uniform shape\" and lists spear-shaped as only one of several possibilities.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  }
+ ]
+}

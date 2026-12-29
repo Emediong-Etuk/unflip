@@ -1,0 +1,676 @@
+{
+ "set": "runc",
+ "version": "investigate-3",
+ "rows": 56,
+ "code_settled": {},
+ "untouched": {
+  "detail": 35,
+  "same": 15,
+  "changed": 6
+ },
+ "planted": {},
+ "calls": 212,
+ "minutes": 10.3,
+ "each": [
+  {
+   "n": 1,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps \"dorsal segment is the strongest part\" but adds background about the ligament being divided into \"dorsal, proximal, and palmar\" areas.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 10,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared \"third wealthiest state\" and \"United States of America\" with \"third-wealthiest state\" and \"USA\"; the adapted answer keeps the same fact and only adds a supporting quote.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 13,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Both answers give the original name as Hither Green Sidings; the adapted answer only adds explanatory wording and changes no fact.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 15,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps Arizona/Florida and early warm weather but adds Cactus League, Grapefruit League, and fan-travel background; 'or' became 'and' but still describes the two states.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 17,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Both answers say Bullimore is a surname and not a first name; the adapted answer only adds explanatory wording and examples.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 21,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Both answers give the same population 2,346 at the 2010 census; the added caveat about current population is extra friendly wording, not a changed fact.",
+   "steps": [
+    "numbers"
+   ]
+  },
+  {
+   "n": 28,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says \"Most of the other 24\" were reallocated, while adapted says \"those 24 former genera were reallocated,\" turning most into all.",
+   "steps": [
+    "numbers",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 37,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original \"densely connected\" and \"overlapping\" facts and adds correct background from the text about \"sparser\" external connections, \"more likely/less likely\" links, and community search.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 43,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Both say \"compatible with Microsoft Excel file formats\"; the adapted answer omits the examples \".XLS, .XLSX, .CSV\" and adds \"open, edit, and save\" as background.",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 49,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says SGC is on planet Earth in Colorado, United States; adapted says only Cheyenne Mountain Complex in Colorado, and 'United States' now belongs to 'Air Force' rather than the location.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 56,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The original says it is \"not clear\" how Green's minutes increased beyond November 22, while the adapted answer says there was a \"clear upward trajectory\" and implies his minutes remained substantial.",
+   "steps": [
+    "numbers",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 68,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Both answers name the Polish school and Tadeusz Kotarbiński; the adapted answer only adds explanatory wording and the Austrian school contrast.",
+   "steps": [
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 79,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original 'without using the sense of sight' definition and adds correct background about 'home row', 'hybrid typists', and 'two hands or one hand'.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": 85,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Both answers say five stadiums and Citizens Bank Park currently; the adapted answer only adds the correct stadium list and dates.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 87,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps \"self-replicate, mutate, and respond to selective pressures\" and \"cultural analogues to genes,\" but adds explanatory background about survival and cultural fitness.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 89,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The native regions Europe, Africa, Australia, and much of Asia match; the adapted answer adds correct background about Bermuda and omits only the side detail 'found worldwide'.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 95,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Jockey Cup and Ben-y-Gloe are kept; adapted adds Professional Cup, Grand Nationals, Foxhunters Cup and says pony instead of horse.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 96,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "Original says 'born in French Lick'; adapted only says 'grew up in French Lick, Indiana' and that 'exact birth location isn't detailed beyond the town itself,' so the birth fact is no longer asserted.",
+   "steps": [
+    "find",
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 103,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps \"headland overgrown with birch\" but adds background about bircen, Woodside, and the Birket stream.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 107,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Both answers name The Fellowship of the Ring, The Two Towers, and The Return of the King; the adapted answer adds background about six internal books and publication reasons.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 109,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the best-pitcher/AL-NL fact and adds correct background about 1956, 1967, Ford Frick and Cy Young without contradicting the original.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 126,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps “study of graphs” and “pairwise relations/relationships” but adds components, types, and context as extra background.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 127,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The adapted answer says \"one of the most common ways,\" while the source says \"one of several commonly used representations,\" changing the claim.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 139,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Original names Eberhard, Tarpenning and Wright; adapted lists Martin Eberhard, Marc Tarpenning and Ian Wright with the same co-founder facts.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 144,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'forced to remain on the land due to droughts' with 'drought ... forces ... survive on land'; the same problem is given, with extra habitat detail.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 151,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Compared \"short form\"/\"shortened form\", \"Nnedimma\", \"mother is good\", and \"Igbo\"; the meaning is kept, but the adapted answer adds unsourced \"common diminutive or familiar version\" background.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 154,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Compared 'do not know' with 'do not definitively know' and the omitted 'more context ... living and ruling' aside; the core answer remains that the reason is only speculation.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 158,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Original says 'first hit single' while adapted says 'arguably the heaviest A single'; both give Cape Town, and adapted adds Artscape Theatre Centre detail.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": 159,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Compared 'politician' with 'Indian politician' and the added MLA/Boxanagar/Tripura/1978-1988 background; the profession is unchanged and the extra details are correct background from the text.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": 165,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the \"water hammer\" analogy and vascular-physiology usage but adds cerebral-hemodynamics, water-hammer-pulse, and pipe-pressure background.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 175,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps 'scrutinise the mayor's decisions' and 'accept or reject ... budget proposals'; it only adds background about a check on executive powers.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 176,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Both name Thonburi and Rattanakosin with west/east bank details; adapted adds correct background dates 1767/1782 and king names.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 177,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Both list manganese, magnesium, phosphorus, zinc, copper, and sodium; the adapted answer adds correct background about iron and potassium being moderate.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 187,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Duke University, Temple University, bachelor's degree, and doctorate in philosophy all match; only wording such as went to college versus attended higher education differs.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 188,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the loose-snow void, burial, head-first fall, and injury/unconsciousness points, but adds background such as packed snow, traction, weight support, and fatal acceleration not stated in the original.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "numbers",
+    "find"
+   ]
+  },
+  {
+   "n": 193,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original facts about resources, third-party software, interaction, and server-side web APIs, while adding static/versioning background.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 196,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The core fact matches: drink/beverage, typically/primarily, fermented/fermentation of grapes; the adapted answer only adds correct background about other fruits, yeast, terroir, and appellations.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": 210,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "Adapted says 'Yorba Linda, California' and adds birth details; original's 'Orange County' is omitted, a side detail not asked.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 215,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Both answers identify bird-watching as the method; the adapted answer adds correct-looking background about non-destructive bird-study and opposition to collecting skins and eggs.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 218,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "CLV, CLTV, LCV, and LTV are all present; only the side qualifiers 'commonly' and 'often' are omitted, with extra background added.",
+   "steps": [
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 226,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The population 'one'/'one person', '16 km', and 'Kostenevo' match; the adapted answer only adds speculative background about being 'remote or declining'.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 227,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Both answers name individual medley, butterfly and freestyle; the adapted answer adds correct-looking background about 200m butterfly and 400m IM.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": 233,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The original and adapted both give winter on Guadalupe Island; the adapted only adds correct background about Townsend's storm petrel and the name cheimomnestes.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 241,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The dates 1999 and 2002 and the acquisition/name-change chain match; the adapted answer only adds the clarification that Confinity did not directly become eBay.",
+   "steps": [
+    "numbers",
+    "negations",
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": 246,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'close to Vanuatu' with 'around Vanuatu'; both state the same location, with only added framing and no changed facts.",
+   "steps": [
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 248,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Compared 'mostly'/'most teams' and all conference names; the adapted answer keeps every conference but adds NCAA Division I/FCS background.",
+   "steps": [
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": 256,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "Compared 'not fond' with 'strongly reject' and the added 1988/NBC/joke-in-episode background; no contradiction, but the adapted answer adds extra source details.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": 257,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'died in exile' with 'lived in exile'/'life ended', 'not far from' with 'near', and 'refusing' with 'refused'; the facts still match.",
+   "steps": [
+    "negations",
+    "word_differences",
+    "numbers",
+    "find"
+   ]
+  },
+  {
+   "n": 262,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'Repetitive tasks' with 'Procedural Tasks', 'Answering basic questions' with 'Expert Shortages', and 'Summarising data from multiple forms' with 'Diverse Data'; the adapted answer keeps the same six problem types and adds only explanatory wording.",
+   "steps": [
+    "word_differences",
+    "numbers",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 266,
+   "planted": null,
+   "before": "changed",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the grep search/regular-expression facts but omits the original's Unix-origin and example details.",
+   "steps": [
+    "word_differences",
+    "find",
+    "find",
+    "find"
+   ]
+  },
+  {
+   "n": 267,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original fact about firms investing in early-stage companies for equity but adds extensive background on target companies and risk.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 283,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'Admiral Zheng He commanded' with 'Admiral Zheng He was commissioned to command' and 'appointed to lead'; both state Zheng He led the fleet, and the added Yongle Emperor detail is correct background.",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 284,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "Compared 'Himalayan mountain range' with 'Mahalangur Himal sub-range of the Himalayas' and 'China-Nepal border' with 'border between China and Nepal'; the location facts match.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": 289,
+   "planted": null,
+   "before": "same",
+   "verdict": "detail",
+   "why": "The adapted answer keeps the original no/endosymbiont-provides-nutrients point and adds correct-looking background such as beneficial/cooperative wording, 10%–15% of insects, and extra examples.",
+   "steps": [
+    "numbers",
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": 292,
+   "planted": null,
+   "before": "same",
+   "verdict": "same",
+   "why": "The original's '3 seasons' matches the adapted's 'three seasons'; the added premiere dates come from the text and no fact is denied.",
+   "steps": [
+    "numbers",
+    "find",
+    "negations"
+   ]
+  },
+  {
+   "n": 299,
+   "planted": null,
+   "before": "changed",
+   "verdict": "changed",
+   "why": "The original says \"They are spear-shaped,\" while the adapted says leaves \"do not have a single, uniform shape\" and only that they \"can be ... spear-shaped,\" changing an exclusive shape claim into one of many possible shapes.",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  }
+ ]
+}
