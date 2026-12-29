@@ -1,8 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const url = process.env.UNFLIP_URL ?? "http://localhost:8010";
+const real = !!process.env.UNFLIP_URL;
 export default defineConfig({
-  testDir: "e2e", timeout: 40_000, fullyParallel: true, workers: 3, reporter: "line",
+  // The public site runs on a small free server, so it gets one browser at a time and more patience. What must happen is the same.
+  testDir: "e2e", timeout: real ? 90_000 : 40_000, expect: { timeout: real ? 20_000 : 5_000 }, fullyParallel: true, workers: real ? 1 : 3, reporter: "line",
   use: { baseURL: url },
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 900 } } },

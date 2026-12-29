@@ -362,3 +362,22 @@ def test_our_key_has_a_lifetime_limit(client, monkeypatch, sessions):
         assert store.live_credits_left(s) == 0 and store.agent_calls_left(s) == 0
     assert client.get("/api/config").json()["live"]["left"] == 0
     assert client.post("/api/live", json={}).status_code == 429
+
+
+def test_a_quiet_stream_reads_one_small_line(client, sessions):
+    """Watching a run cost the free server six queries twice a second, even while nothing happened."""
+    from sqlalchemy import event
+    rid, _ = finished(client)
+    asked = []
+    engine = sessions.kw["bind"]
+
+    def note(conn, cur, sql, *rest):
+        if "rows" in sql and "count(" in sql:
+            asked.append(sql)
+    event.listen(engine, "before_cursor_execute", note)
+    try:
+        with client.stream("GET", f"/api/runs/{rid}/events") as r:
+            body = "".join(r.iter_text())
+    finally:
+        event.remove(engine, "before_cursor_execute", note)
+    assert "event: end" in body and len(asked) == 2  # once before the stream starts and once for the first message

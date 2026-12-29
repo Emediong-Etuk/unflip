@@ -498,9 +498,17 @@ def decide(run_id: str, n: int, body: Decision):
 @app.get("/api/runs/{run_id}/events")
 async def events(run_id: str, request: Request, after: int = 0):
     """Live updates. The page falls back to polling /feed when this does not connect."""
+    seen = None
+
     def read(last):
+        nonlocal seen
         with Session() as s:
+            # Every save moves the lease, so one small read is enough while nothing happens.
+            mark = s.execute(select(Run.state, Run.lease_until, Run.lease_owner).where(Run.id == run_id)).first()
+            if mark and mark == seen:
+                return [], None, None
             run = find(s, run_id)
+            seen = mark
             new = [{"id": e.id, "kind": e.kind, "text": e.text, "row": e.row} for e in
                    s.scalars(select(Event).where(Event.run_id == run_id, Event.id > last).order_by(Event.id).limit(200))]
             return new, run.state, recount(s, run)
@@ -515,6 +523,8 @@ async def events(run_id: str, request: Request, after: int = 0):
             except HTTPException:
                 yield "event: gone\ndata: {}\n\n"
                 return
+            if state is None:
+                state, counts = before
             if new:
                 last = new[-1]["id"]
             if new or (state, counts) != before:
@@ -527,8 +537,9 @@ async def events(run_id: str, request: Request, after: int = 0):
             if state in ("done", "review", "failed") and quiet > 1:
                 yield "event: end\ndata: {}\n\n"
                 return
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(0.5 if quiet < 10 else 1)
     await run_in_threadpool(read, after)  # 404 before the stream starts
+    seen = None
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"})
 
 

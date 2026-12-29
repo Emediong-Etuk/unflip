@@ -1,7 +1,7 @@
 """Small database helpers shared by the worker and the API."""
 import datetime as dt
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import case, delete, func, select
 
 from .. import config
 from ..db import Contract, Event, Row, Run, Usage, now
@@ -42,16 +42,17 @@ def agent_calls_left(s):
 
 def recount(s, run):
     """Totals always come from the rows, never from a running counter."""
-    found, final = {}, {}
-    for code, n in s.execute(select(Row.code_result, func.count()).where(Row.run_id == run.id).group_by(Row.code_result)):
+    found, final, changed, total = {}, {}, 0, 0
+    each = select(Row.code_result, Row.state, case((Row.changed(), 1), else_=0).label("was")).where(Row.run_id == run.id).subquery()
+    for code, state, was, n in s.execute(select(each.c.code_result, each.c.state, each.c.was, func.count())
+                                         .group_by(each.c.code_result, each.c.state, each.c.was)):
+        total += n
+        changed += n * was
         if code:
-            found[code] = n
-    for state, n in s.execute(select(Row.state, func.count()).where(Row.run_id == run.id).group_by(Row.state)):
+            found[code] = found.get(code, 0) + n
         if state:
-            final[state] = n
-    changed = s.scalar(select(func.count()).where(
-        Row.run_id == run.id, Row.changed()))
-    return {"found": found, "final": final, "changed": changed, "total": s.scalar(select(func.count()).where(Row.run_id == run.id))}
+            final[state] = final.get(state, 0) + n
+    return {"found": found, "final": final, "changed": changed, "total": total}
 
 
 def remember(s, fp, visitor, contract, share):

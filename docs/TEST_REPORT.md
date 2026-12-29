@@ -6,7 +6,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 
 | Check | Result |
 |---|---|
-| Backend tests: checker, file reading, agents, crash recovery, API | 238 passed on SQLite, and again on Postgres 16 |
+| Backend tests: checker, file reading, agents, crash recovery, API | 239 passed on SQLite, and again on Postgres 16 |
 | Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
@@ -85,6 +85,7 @@ after seeing this. [All the misses](../evidence/heldout2_agents.json)
 | The first two deployments failed. | The database address was not set yet. | Set by the owner. The next one started. |
 | On the live site, a file that needs no AI model waited 74 seconds before anything happened, while the server was idle. | There were three workers, and three other runs held them all while they waited for models. | One worker now only takes work that needs no model, two only take the first step of new files, and 4 of the 24 model calls a minute are kept for that step. A test repeats the case. It fails on the old code. |
 | Our browser tests on the live site sometimes used the AI models, and so used up calls meant for visitors. | They looked for the "code only" box before the page had it. | They now wait for it. |
+| With three browsers watching at once, the free server reached its limit of 0.15 of a processor, and checks took over 30 seconds. | The live progress stream asked the database six questions twice a second for every viewer. | It now asks one small question and counts only after something changed. Speed still depends on the free server, so our browser tests visit the public site one at a time. |
 | Long answers could not be scrolled with a keyboard. | The box could not be focused. Found by axe on the real run A rows. | Fixed. |
 | The first public smoke test failed one check of 12. | The check was wrong: it expected a run link to be refused to others. Links are private because they cannot be guessed, and the page says so. | The check now tries a wrong link. |
 

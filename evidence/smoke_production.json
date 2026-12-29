@@ -1,7 +1,7 @@
 {
  "url": "https://unflip.onrender.com",
- "at": "2026-12-29T17:30:03+00:00",
- "commit": "e304c386446e3e5a411b8cc00704a40953461bc2",
+ "at": "2026-12-29T18:31:03+00:00",
+ "commit": "c3df19a3aa8202c6938f093900248723bbddebb3",
  "agents_on": true,
  "passed": 12,
  "of": 12,
@@ -10,7 +10,7 @@
    "step": "health, which also reads the database",
    "ok": true,
    "note": "",
-   "seconds": 0.22
+   "seconds": 0.74
   },
   {
    "step": "front page and security headers",
@@ -21,13 +21,13 @@
    "step": "See a real result",
    "ok": true,
    "note": "{\"KEPT\": 194, \"ORIGINAL_RESTORED\": 93, \"REPAIRED\": 13}",
-   "seconds": 0.88
+   "seconds": 0.8
   },
   {
    "step": "real result: verify.py passes",
    "ok": true,
    "note": "Rows checked: 300   KEPT: 194   REPAIRED: 13   ORIGINAL_RESTORED: 93",
-   "seconds": 2.37
+   "seconds": 2.76
   },
   {
    "step": "real result: verify.py fails when a row is removed",
@@ -38,13 +38,13 @@
    "step": "upload of a real 300-row export",
    "ok": true,
    "note": "contract_ready",
-   "seconds": 2.27
+   "seconds": 2.33
   },
   {
    "step": "every row checked",
    "ok": true,
    "note": "{\"CHANGED\": 10, \"KEPT\": 196, \"LOST\": 94}",
-   "seconds": 5.4
+   "seconds": 5.28
   },
   {
    "step": "same number of changed rows as the independent count",
@@ -55,7 +55,7 @@
    "step": "uploaded file: verify.py passes",
    "ok": true,
    "note": "Rows checked: 300   KEPT: 196   ORIGINAL_RESTORED: 104",
-   "seconds": 2.17
+   "seconds": 2.05
   },
   {
    "step": "uploaded file: verify.py fails when a row is removed",
