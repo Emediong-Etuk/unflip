@@ -2,16 +2,17 @@
 
     ADAPTION_API_KEY must be in the environment. Nothing starts if A + B exceed the credit cap.
     python bench/run_adaptive.py estimate
-    python bench/run_adaptive.py run
+    python bench/run_adaptive.py run [run_a | run_b]
 """
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from adaption import Adaption
+from adaption import Adaption, RateLimitError
 
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "bench/data/original.jsonl"
@@ -38,8 +39,9 @@ def load(folder):
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def main(mode):
+def main(mode, only=None):
     client, metas = Adaption(), {}
+    chosen = {k: v for k, v in RUNS.items() if only in (None, k)}
     for name, extra in RUNS.items():
         folder = ROOT / "evidence" / name
         folder.mkdir(parents=True, exist_ok=True)
@@ -51,7 +53,7 @@ def main(mode):
             save(folder, "meta.json", meta)
         while client.datasets.get_status(meta["uploaded_dataset_id"]).row_count is None:
             time.sleep(3)
-        if "run_id" not in meta:
+        if "estimated_credits" not in meta:  # an estimate also counts towards the launch limit
             est = client.datasets.adapt(meta["uploaded_dataset_id"], column_mapping=MAPPING,
                                         job_specification={"max_rows": 300}, estimate=True, **extra)
             meta["estimated_credits"] = est.estimated_credits_consumed
@@ -64,16 +66,24 @@ def main(mode):
         sys.exit(f"STOP: {total} credits is over the {MAX_CREDITS} credit cap. Ask the owner.")
     if mode != "run":
         return
-    for name, extra in RUNS.items():
+    for name, extra in chosen.items():
         folder, meta = ROOT / "evidence" / name, metas[name]
         if "run_id" not in meta:
             key = f"unflip-bench-{name}-{meta['uploaded_dataset_id']}"
-            r = client.datasets.adapt(meta["uploaded_dataset_id"], column_mapping=MAPPING,
-                                      job_specification={"max_rows": 300, "idempotency_key": key}, **extra)
+            while True:  # Adaption limits launches per hour. Wait as long as it asks, then try again.
+                try:
+                    r = client.with_options(max_retries=0).datasets.adapt(
+                        meta["uploaded_dataset_id"], column_mapping=MAPPING,
+                        job_specification={"max_rows": 300, "idempotency_key": key}, **extra)
+                    break
+                except RateLimitError as e:
+                    wait = int((re.search(r"after (\d+) seconds", str(e)) or [0, 600])[1]) + 10
+                    print(name, "launch limit reached, waiting", wait, "seconds", flush=True)
+                    time.sleep(wait)
             meta.update(run_id=r.run_id, dataset_id=r.dataset_id, idempotency_key=key, started_at=now())
             save(folder, "meta.json", meta)
         print(name, "running, dataset", meta["dataset_id"])
-    for name in RUNS:
+    for name in chosen:
         folder, meta = ROOT / "evidence" / name, metas[name]
         done = client.datasets.wait_for_completion(meta["dataset_id"], timeout=3600)
         meta.update(final_status=getattr(done, "status", None), finished_at=now())
@@ -92,4 +102,4 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "estimate")
+    main(*(sys.argv[1:3] or ["estimate"]))

@@ -3,6 +3,7 @@ import datetime as dt
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import tempfile
@@ -250,7 +251,7 @@ def settings(request: Request):
         left = min(config.LIVE_PER_VISITOR - mine, config.LIVE_PER_DAY - used(s, "live"))
         credits = used(s, "credits", amount=True) < config.LIVE_CREDITS_PER_DAY
     numbers = json.loads((EVIDENCE / "summary.json").read_text()) if (EVIDENCE / "summary.json").exists() else None
-    return {"agents": worker.models is not None, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "rows": config.LIVE_ROWS,
+    return {"agents": worker.models is not None, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
             "left": max(0, left) if credits else 0}, "keep_hours": config.KEEP_HOURS, "numbers": numbers,
             "videos": {n: (STATIC / f"videos/{n}.mp4").exists() for n in ("pitch", "walkthrough")}}
 
@@ -343,6 +344,8 @@ def begin_live(request, rows, api_key):
         raise HTTPException(400, "This does not look like an Adaption key. Copy it again without spaces.")
     if not api_key and worker.adaptive is None:
         raise HTTPException(503, "Live runs are not available right now. Open the finished real result instead.")
+    if not api_key and worker.no_live_until > now():
+        raise HTTPException(429, "Adaption limits how many runs our account can start each hour, and they are used up. Use your own key, or open the finished real result.")
     if rows is None:
         bench = [json.loads(x) for x in (ROOT / "bench/data/original.jsonl").read_text(encoding="utf-8").splitlines()]
         rows = [{k: r[k] for k in ("prompt", "completion")} for r in bench[:config.LIVE_ROWS]]

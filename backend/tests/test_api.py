@@ -9,11 +9,13 @@ import time
 import zipfile
 from pathlib import Path
 
+import adaption
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text, update
 
 from app import config, db, main
+from app.adaption_client.chat import PerMinute
 from app.db import Usage
 from app.orchestrator.store import today
 from app.security.limits import HideKeys, RateLimit, SafeFormatter, network_id
@@ -169,9 +171,6 @@ class StubAdaptive:
         self.polls += 1
         return {"status": self.fail or ("running" if self.polls < 2 else "succeeded"), "row_count": 20, "percent": 50, "error": None}
 
-    def estimate(self, *a):
-        return 1
-
     def start(self, dataset_id, mapping, rows, key, blueprint=None):
         self.started.append(key)
         return {"dataset_id": "ds-new", "run_id": "r1", "minutes": 1.0, "credits": 1}
@@ -200,6 +199,48 @@ def test_live_run(client, monkeypatch, fail):
         time.sleep(0.02)
     assert r["state"] == "contract_ready" and stub.started == [f"unflip-{rid}"] and r["live"]["dataset_id"] == "ds-new"
     assert r["partial"] is bool(fail) and r["total"] == (10 if fail else 20)
+
+
+class LaunchLimit(adaption.RateLimitError):
+    status_code = 429
+
+    def __init__(self):
+        Exception.__init__(self, "Rate limit exceeded for launch requests. Retry after 1800 seconds.")
+
+
+@pytest.mark.parametrize("own_key", [False, True])
+def test_launch_limit_is_explained_and_costs_nothing(client, sessions, monkeypatch, own_key):
+    stub = StubAdaptive()
+
+    def refuse(*a, **k):
+        raise LaunchLimit
+    stub.start = refuse
+    monkeypatch.setattr(main.worker, "adaptive", stub)
+    monkeypatch.setattr(main.worker, "no_live_until", db.now())
+    if own_key:
+        monkeypatch.setattr(main.worker, "add_key", lambda rid, key: main.worker.keys.update({rid: (None, stub)}))
+    rid = client.post("/api/live", json={"api_key": "pt_live_test_key"} if own_key else {}).json()["id"]
+    for _ in range(100):
+        r = client.get(f"/api/runs/{rid}").json()
+        if r["state"] == "failed":
+            break
+        time.sleep(0.05)
+    assert "30 minutes" in r["error"]
+    with sessions() as s:
+        assert not s.query(Usage).filter_by(what="credits").count()
+    # Someone else's key running into its own limit must not close live runs for everybody.
+    assert client.get("/api/config").json()["live"]["wait_minutes"] == (0 if own_key else 30)
+    assert client.post("/api/live", json={}).status_code == (200 if own_key else 429)
+
+
+def test_model_calls_stay_under_the_limit():
+    t, starts = [0.0], []
+    p = PerMinute(24, clock=lambda: t[0], sleep=lambda s: t.__setitem__(0, t[0] + s))
+    for _ in range(100):
+        p.wait()
+        starts.append(t[0])
+        t[0] += 0.1
+    assert max(sum(a <= x < a + 60 for x in starts) for a in starts) == 24 and t[0] < 260
 
 
 def test_live_limits(client, monkeypatch, sessions):

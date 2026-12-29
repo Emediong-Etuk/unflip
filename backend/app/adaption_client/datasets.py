@@ -1,5 +1,7 @@
 """Adaptive Data runs, one small step at a time so that a restart never repeats a paid step."""
 import json
+import math
+import re
 
 import adaption
 
@@ -22,6 +24,19 @@ def user_message(e):
     return f"Adaption refused the request (code {code})."
 
 
+def launch_wait(e):
+    """Seconds until Adaption accepts another launch, or None when this is not its hourly launch limit."""
+    if getattr(e, "status_code", None) != 429 or "launch" not in str(e):
+        return None
+    found = re.search(r"after (\d+) seconds", str(e))
+    return int(found[1]) if found else 3600
+
+
+def expected_credits(rows):
+    """1 credit per 100 rows, rounded up. A separate estimate would use one of the few launches Adaption allows each hour."""
+    return math.ceil(rows / 100)
+
+
 class AdaptiveData:
     def __init__(self, api_key=None):
         self.ds = adaption.Adaption(api_key=api_key, max_retries=4, timeout=120).datasets
@@ -37,10 +52,6 @@ class AdaptiveData:
         s = self.ds.get_status(dataset_id)
         return {"status": s.status, "row_count": s.row_count, "percent": s.progress.percent if s.progress else None,
                 "error": s.error_data.message if s.error_data else None}
-
-    def estimate(self, dataset_id, mapping, rows, blueprint=None):
-        extra = {"brand_controls": {"blueprint": blueprint}} if blueprint else {}
-        return self.ds.adapt(dataset_id, column_mapping=mapping, job_specification={"max_rows": rows}, estimate=True, **extra).estimated_credits_consumed
 
     def start(self, dataset_id, mapping, rows, key, blueprint=None):
         extra = {"brand_controls": {"blueprint": blueprint}} if blueprint else {}

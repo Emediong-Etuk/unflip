@@ -23,7 +23,7 @@ export type RunT = {
 };
 export type Num = { value: string; label: string; href: string };
 export type ConfigT = {
-  agents: boolean; demo: boolean; live: { available: boolean; rows: number; left: number }; keep_hours: number;
+  agents: boolean; demo: boolean; live: { available: boolean; wait_minutes?: number; rows: number; left: number }; keep_hours: number;
   numbers: { headline: Num[]; hero?: { question: string; original: string; adapted: string; source: string } } | null;
   videos: { pitch: boolean; walkthrough: boolean };
 };

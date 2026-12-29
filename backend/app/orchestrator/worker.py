@@ -8,6 +8,7 @@ for rows the checker has said it cannot settle, and those rows are listed separa
 import datetime as dt
 import json
 import logging
+import math
 import secrets
 import tempfile
 import threading
@@ -19,7 +20,7 @@ import adaption
 from sqlalchemy import func, or_, select, update
 
 from .. import config
-from ..adaption_client import AdaptiveData, AgentUnavailable, HostedModels, is_temporary, user_message
+from ..adaption_client import AdaptiveData, AgentUnavailable, HostedModels, expected_credits, is_temporary, launch_wait, user_message
 from ..checker import CHANGED, KEPT, LOST, check_row, set_regex_engine
 from ..contract import fingerprint, propose
 from ..db import AgentCall, Row, Run, Session, Usage, now
@@ -54,6 +55,7 @@ class Worker:
         self.name = secrets.token_hex(8)
         self.held, self.stop_flag, self.threads = set(), threading.Event(), []
         self.wake = threading.Event()
+        self.no_live_until = now()  # set when Adaption says our account has used its launches for this hour
 
     # ------------------------------------------------------------ keys
 
@@ -264,14 +266,13 @@ class Worker:
                 if st["row_count"] is None:
                     return 2
                 n = len(run.pending["rows"])
-                if "estimate" not in live:
-                    keep(estimate=client.estimate(live["uploaded_id"], live["mapping"], n))
-                if not run.own_key and used(s, "credits", amount=True) + live["estimate"] > config.LIVE_CREDITS_PER_DAY:
+                expected = expected_credits(n)
+                if not run.own_key and used(s, "credits", amount=True) + expected > config.LIVE_CREDITS_PER_DAY:
                     raise BadFile("Today's shared credits for live runs are used up. Open the finished real result, or use your own key.")
                 # The key makes a repeat of this call return the first launch instead of paying again.
                 begun = client.start(live["uploaded_id"], live["mapping"], n, key=f"unflip-{run.id}")
                 if not run.own_key:
-                    s.add(Usage(day=today(), who=run.visitor, what="credits", amount=begun["credits"] or live["estimate"] or 0))
+                    s.add(Usage(day=today(), who=run.visitor, what="credits", amount=begun["credits"] or expected))
                 say(s, run.id, "adapt", f"Adaptive Data started. Adaption estimates {begun['minutes']:g} minutes.")
                 keep(dataset_id=begun["dataset_id"], adaption_run_id=begun["run_id"], minutes=begun["minutes"], credits=begun["credits"])
             st = client.status(live["dataset_id"])
@@ -289,6 +290,14 @@ class Worker:
             except adaption.APIError:
                 quality = None
         except adaption.APIError as e:
+            wait = launch_wait(e)
+            if wait and wait > 60:
+                minutes = f"about {math.ceil(wait / 60)} minutes"
+                if run.own_key:
+                    raise BadFile(f"Adaption limits how many runs an account can start each hour. Try again in {minutes}.")
+                self.no_live_until = now() + dt.timedelta(seconds=wait)
+                raise BadFile("Adaption limits how many runs our account can start each hour, and they are used up. "
+                              f"Try again in {minutes}, use your own key, or open the finished real result.")
             if is_temporary(e):
                 raise Pause(user_message(e))
             raise BadFile(user_message(e))

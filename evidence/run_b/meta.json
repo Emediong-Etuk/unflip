@@ -1,0 +1,12 @@
+{
+  "run": "run_b",
+  "uploaded_dataset_id": "6cfd48ad-2cad-43a5-b40d-2f6b9bab31b5",
+  "uploaded_at": "2026-12-29T16:08:48+00:00",
+  "input_sha256": "29722c72d68f475bcaacfe51ad5048b1cdcdc7a6eea170f92e00f4efe0a13458",
+  "settings": {
+    "brand_controls": {
+      "blueprint": "The original answers have already been checked. Improve wording only. Never change, drop or add to: a classification label (reply with the label only); the VERDICT and CORRECT_VALUE lines and the three-line format of invoice checks; any number, unit, amount or link."
+    }
+  },
+  "estimated_credits": 3.0
+}

@@ -3,6 +3,7 @@ import json
 import re
 import threading
 import time
+from collections import deque
 from dataclasses import dataclass
 
 import adaption
@@ -30,12 +31,33 @@ class AgentReply:
     tokens_out: int = 0
 
 
+class PerMinute:
+    """Waits so that no more than `limit` calls start in any 60 seconds. One key shares one of these."""
+
+    def __init__(self, limit, clock=time.monotonic, sleep=time.sleep):
+        self.limit, self.clock, self.sleep = limit, clock, sleep
+        self.starts, self.lock = deque(), threading.Lock()
+
+    def wait(self):
+        while True:
+            with self.lock:
+                t = self.clock()
+                while self.starts and t - self.starts[0] >= 60:
+                    self.starts.popleft()
+                if len(self.starts) < self.limit:
+                    self.starts.append(t)
+                    return
+                pause = 60 - (t - self.starts[0]) + 0.05  # the extra keeps rounding from ever giving a wait of zero
+            self.sleep(pause)
+
+
 class HostedModels:
     """Calls Adaption's hosted models with one key."""
 
     def __init__(self, api_key=None):
         # The SDK backs off with jitter and honours Retry-After on 429 and 5xx.
         self.client = adaption.Adaption(api_key=api_key, max_retries=4, timeout=60)
+        self.pace = PerMinute(config.MODEL_CALLS_PER_MINUTE)
         self._models = None
         self._lock = threading.Lock()
 
@@ -61,6 +83,7 @@ class HostedModels:
         model = self.models()[role]
         if not model:
             raise AgentUnavailable(f"no hosted model available for {role}", temporary=False)
+        self.pace.wait()
         try:
             r = self.client.chat.completions.create(
                 model=model, temperature=0, max_completion_tokens=6000, response_format={"type": "json_object"},
