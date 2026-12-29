@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from hypothesis import given, settings, strategies as st
 
-from app.checker import CHANGED, KEPT, LOST, UNSURE, builtin_contract, check_row, coverage, extract, pattern_problem
+from app.checker import FALLBACK, CHANGED, KEPT, LOST, UNSURE, builtin_contract, check_row, coverage, extract, pattern_problem
 
 CHECKER = Path(__file__).parent.parent / "app/checker"
 
@@ -246,3 +246,17 @@ def test_coverage_finds_bad_fields():
     cov = coverage({"protected": [VERDICT]}, ["VERDICT: CORRECT", "VERDICT: PERHAPS", "nothing here"])
     assert cov["fields"]["label"] == {"share": 0.5, "applies": 2, "failures": [1]} and cov["uncovered"] == [1, 2]
     assert extract(VERDICT, "VERDICTS are hard") == []
+
+
+# Two gaps the first held-out score showed. These examples are new; none come from the held-out file.
+@pytest.mark.parametrize("old, new, state", [
+    ("The pool holds 40 swimmers.", "Up to 40 swimmers can use the pool.", "KEPT"),
+    ("The pool holds 40 swimmers.", "Up to 40 spectators can use the pool.", "UNSURE"),
+    ("Each class has 25 chairs.", "- Chairs in each class: 25", "KEPT"),
+    ("Each class has 25 chairs.", "- Tables: 25 desks in each class", "UNSURE"),
+    ("The garden is 30 m wide and children may enter.", "Width: 30 m. Children may not enter the garden.", "UNSURE"),
+    ("The garden is 30 m wide and children may enter.", "Width: 30 m. Children may enter the garden. Do not hesitate to ask the garden staff.", "KEPT"),
+    ("The garden is 30 m wide and children may enter.", "Width: 30 m. Children may enter the garden. Snacks are not sold here.", "KEPT"),
+])
+def test_changed_thing_and_added_not(old, new, state):
+    assert check_row({"protected": FALLBACK}, old, new)["state"] == state

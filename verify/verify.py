@@ -14,7 +14,7 @@ from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 
 KEPT, CHANGED, LOST, UNSURE = "KEPT", "CHANGED", "LOST", "UNSURE"
-CHECKER_VERSION = "1"
+CHECKER_VERSION = "2"
 _ORDER = {KEPT: 0, UNSURE: 1, LOST: 2, CHANGED: 3}
 
 # ---------------------------------------------------------------- text clean-up
@@ -223,6 +223,10 @@ def _compare_numbers(old, new, strict):
             worse(CHANGED, f"{show([(value, unit)])} became {show(same)}")
         else:
             worse(UNSURE, f"{show([(value, unit)])} may have become {show(same)}")
+    if result == KEPT and not strict:
+        lost = _counted_thing_changed(old, new)
+        if lost:
+            worse(UNSURE, lost)
     if result == KEPT:
         extra = [n for n in got if n[0] not in {w[0] for w in want}]
         if strict and extra:
@@ -236,6 +240,35 @@ def _compare_numbers(old, new, strict):
     return result, show(want), show(got) if not notes else show(got) + " (" + "; ".join(notes) + ")"
 
 
+_NOUN_AFTER = re.compile(r"[ \t]{0,2}([a-z]{3,})", re.I)
+
+
+def _counted_things(text):
+    """number -> [(the word after it, its sentence)] for things that are not known units: '12 books'."""
+    out = {}
+    for line in re.split(r"(?<=[.!?。])\s+|\n+", _no_urls(plain(text))):
+        for m in _number_matches(line):
+            if m["num"] and not m["cur"]:
+                noun = _NOUN_AFTER.match(line, m.end())
+                noun = noun[1].casefold() if noun else ""
+                out.setdefault(_to_decimal(m["num"]), []).append(("" if noun in _STOP or noun in _UNITS or noun in _SCALE else noun, line.casefold()))
+    return out
+
+
+def _counted_thing_changed(old, new):
+    """'12 books' became '12 boxes'. It may be an honest synonym, so this only asks for a closer look."""
+    after = None
+    for value, things in _counted_things(old).items():
+        for noun, _ in things:
+            if not noun:
+                continue
+            after = _counted_things(new) if after is None else after
+            seen = after.get(value, [])
+            if seen and all(got and noun[:4] not in line for got, line in seen):
+                return f"{value} {noun} may have become {value} {seen[0][0]}"
+    return ""
+
+
 # ---------------------------------------------------------------- negation
 
 _NEG = re.compile(r"\b(?:not|no|never|cannot|without|neither|nor|none|isn't|aren't|wasn't|weren't|don't|doesn't|didn't|"
@@ -243,6 +276,7 @@ _NEG = re.compile(r"\b(?:not|no|never|cannot|without|neither|nor|none|isn't|aren
 _NEG_BEFORE = re.compile(r"(?:\b(?:not|no|never|isn't|aren't|wasn't|weren't|don't|doesn't|didn't|without|hardly|rather than|instead of)\b"
                          r"(?:\W+(?:a|an|the|be|is|as|marked|considered|really|very|at all|necessarily|been|labelled|labeled|classified))*\W+"
                          r"|\bnon-?\s?)$", re.I)
+_POLITE_NOT = re.compile(r"\b(?:(?:not|n't) hesitate|not only|no (?:problem|worries)|(?:if|in case) [^.]{0,40}\b(?:not|n't) (?:sure|certain))\b", re.I)
 _STOP = set("a an the is are was were be been to of in on at for with by from and or but if your you we our it its this that "
             "these those will would can could may might should must do does did have has had as not no never cannot".split())
 
@@ -260,7 +294,7 @@ def _sentences(text):
 
 
 def _compare_polarity(old, new):
-    """Flags a sentence that gained or lost a 'not' compared with the original sentence it restates."""
+    """Flags a 'not' that was gained or lost. A rewrite often needs a 'not' of its own, so this only asks for a closer look."""
     a, b = _sentences(old), _sentences(new)
     if not a:
         return None, "", ""
@@ -271,6 +305,10 @@ def _compare_polarity(old, new):
         best = max(a, key=lambda x: len(words & x[0]) / len(x[0]))
         if len(words & best[0]) / len(best[0]) >= 0.6 and bool(neg) != bool(best[1]):
             return UNSURE, best[2][:200], s[:200]
+        if neg and not a_neg and not _POLITE_NOT.search(s):  # the original never says "not", and this sentence restates part of it
+            near = max(a, key=lambda x: len(words & x[0]))
+            if len(words & near[0]) >= 2:
+                return UNSURE, near[2][:200], s[:200]
     if any(neg for _, neg, _ in a) and not any(neg for _, neg, _ in b):
         return UNSURE, next(s for _, neg, s in a if neg)[:200], "no matching 'not'"
     return KEPT, "same", "same"
