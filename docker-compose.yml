@@ -1,0 +1,14 @@
+# docker compose up, then open http://localhost:8000
+# Works without a key in code-only mode. To switch the agents on: export ADAPTION_API_KEY first.
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: unflip, POSTGRES_PASSWORD: unflip, POSTGRES_DB: unflip }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "unflip"], interval: 2s, retries: 30 }
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://unflip:unflip@db/unflip
+      ADAPTION_API_KEY: ${ADAPTION_API_KEY:-}
+    depends_on: { db: { condition: service_healthy } }
