@@ -1,0 +1,2 @@
+# A made-up key. tests/test_api.py sends it to prove a visitor's key never reaches the database or the logs.
+e8ca3e222d38453e95327bb89c9af9232bc35de4:backend/tests/test_api.py:generic-api-key:22
