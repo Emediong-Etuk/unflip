@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-29T15:31:19+00:00",
+ "target": "http://localhost:8000",
+ "people_at_once": 20,
+ "rows_each": 5000,
+ "file_mb": 2.5,
+ "finished": 20,
+ "errors": [],
+ "wall_seconds": 105.1,
+ "seconds_until_ready_to_confirm": {
+  "p50": 31.99,
+  "p95": 35.56
+ },
+ "seconds_to_check": {
+  "p50": 72.86,
+  "p95": 76.68
+ },
+ "seconds_per_request": {
+  "p50": 0.1,
+  "p95": 0.32,
+  "max": 28.11,
+  "requests": 1463
+ },
+ "machine": "local 4-core container, local Postgres 16",
+ "server_peak_memory_mb": 550
+}

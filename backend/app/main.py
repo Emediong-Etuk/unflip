@@ -7,6 +7,7 @@ import os
 import re
 import tempfile
 from contextlib import asynccontextmanager
+from functools import wraps
 from pathlib import Path
 
 import adaption
@@ -25,11 +26,10 @@ from .intake.detect import analyse_original
 from .intake.read import MAX_BYTES
 from .orchestrator import Worker, recount
 from .orchestrator.store import remember, say, set_info, today, used
-from .security.limits import COOKIE, HideKeys, RateLimit, network_id, new_cookie, visitor_id
+from .security.limits import COOKIE, RateLimit, network_id, new_cookie, safe_logs, visitor_id
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
-for h in logging.getLogger().handlers:
-    h.addFilter(HideKeys())
+safe_logs()
 for noisy in ("httpx", "httpcore", "adaption", "uvicorn.access"):  # run links are private, so requests are not logged
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
@@ -44,6 +44,7 @@ worker = Worker(models=HostedModels(KEY) if KEY else None, adaptive=AdaptiveData
 
 @asynccontextmanager
 async def lifespan(_):
+    safe_logs()  # again, now that the web server has added its own handlers
     db.init()
     worker.start()
     yield
@@ -216,6 +217,18 @@ def _asks_original(original):
         return False
 
 
+reading = asyncio.Semaphore(2)
+
+
+def few_at_once(handler):
+    """A 5,000-row file takes about 50 MB while it is read. Two at once is the most a small server should hold."""
+    @wraps(handler)
+    async def inner(*a, **k):
+        async with reading:
+            return await handler(*a, **k)
+    return inner
+
+
 async def read_upload(file):
     data = await file.read(MAX_BYTES + 1)
     return data, await run_in_threadpool(read_table, data)
@@ -243,6 +256,7 @@ def settings(request: Request):
 
 
 @app.post("/api/runs")
+@few_at_once
 async def upload(request: Request, file: UploadFile = File(...), original: UploadFile | None = File(None), code_only: bool = Form(False)):
     limit(request, "upload", 30, 3600, "You have checked many files this hour. Try again later.")
     data, rows = await read_upload(file)
@@ -286,6 +300,7 @@ def choose_column(run_id: str, body: Column):
 
 
 @app.post("/api/runs/{run_id}/original")
+@few_at_once
 async def add_original(run_id: str, file: UploadFile = File(...)):
     _, first = await read_upload(file)
 
@@ -316,6 +331,7 @@ def live(request: Request, body: Live):
 
 
 @app.post("/api/live-file")
+@few_at_once
 async def live_file(request: Request, file: UploadFile = File(...), api_key: str = Form("", max_length=300)):
     _, rows = await read_upload(file)
     return await run_in_threadpool(begin_live, request, [{k: v or "" for k, v in r.items()} for r in rows], api_key or None)
