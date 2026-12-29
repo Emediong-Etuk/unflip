@@ -13,6 +13,10 @@
 | The benchmark is made up, by a seeded script | Everyone can rebuild it, and no private or unlicensed data is copied. |
 | The held-out set was frozen before scoring and not used for tuning | The first score is below our target. It is published as it was. |
 | Third-party audits are linked and credited, not copied | Two of the repositories have no licence. |
+| A repair needs the code check and both judges | On the real run, some repairs had the right number and link but still said the policy was unknown. Code alone passed them. |
+| A repair that only copies the original counts as "original put back" | Calling it a repair would make the repair agent look better than it is. |
+| The site does not ask Adaption for an estimate before a live run | An estimate counts toward the few launches allowed each hour. The price is known: 1 credit for up to 100 rows. |
+| Spending on our key has a lifetime limit | The site stays up for days, and a daily limit alone would slowly spend more than was agreed. |
 | Postgres is the queue | One database holds the work and the state together, so they cannot disagree. No second service to run. |
 | The database is on Neon, the site on Render | Render allows one free database per workspace and ours was taken. Both run in Frankfurt. The app uses Neon's pooled address, and creates its tables through the direct one, as Neon advises. |
 | Two uploads are read at a time | With 20 people at once, memory peaked at about 550 MB. It is now 213 MB. |

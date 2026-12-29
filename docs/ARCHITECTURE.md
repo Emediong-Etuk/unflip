@@ -16,7 +16,7 @@ flowchart LR
   J -- both: different --> R
   J -- disagree or unsure --> N[needs you]
   K -- changed or lost --> R[repair agent]
-  R --> K2[checker again]
+  R --> K2[checker, then<br/>both judges again]
   K2 -- passes --> REPAIRED
   K2 -- fails twice --> O[original answer restored]
   N --> P2((person))
@@ -30,7 +30,7 @@ flowchart LR
 | `backend/app/contract` | An agent sees a sample and proposes what must survive: labels, numbers, links, yes or no. It is only used after a person confirms it. Built-in rules replace it when no model answers. |
 | `backend/app/checker` | Standard-library Python. Decides kept, changed, lost or unclear for each row. The same source is copied into `verify.py`. |
 | `backend/app/judges` | Two different hosted models look at rows the code cannot settle. Neither sees the other's vote. |
-| `backend/app/repair` | One agent rewrites an adapted answer so the original facts are back. Its output goes to the checker, not to the file. |
+| `backend/app/repair` | One agent rewrites an adapted answer so the original facts are back. Its output goes to the checker and then to both judges, not to the file. If the new answer kept none of the facts and is over three times as long, there is nothing worth repairing, so the original goes back at once. |
 | `backend/app/orchestrator` | The state machine, the leases and the workers. |
 | `backend/app/adaption_client` | The only code that talks to Adaption: hosted chat models, uploads, runs, exports, evaluations. |
 | `backend/app/api` | Clean file, report and downloads. |
@@ -53,7 +53,9 @@ not paid for twice. A live run sends an idempotency key, so a retry cannot start
 | A model returns unusable text twice | Counted as no opinion. The row goes to a person. |
 | Repair fails the check twice | The original answer goes in the clean file. |
 | Server stops | Another worker resumes the run. |
-| A live run is over budget | Refused before any credits are spent. |
+| A live run is over budget | Refused before any credits are spent. There is a daily limit and a lifetime limit on our key. |
+| Adaption's hourly launch limit is reached | The page says how long to wait. A visitor can use their own key or open the finished result. |
+| The repair or contract model hangs | Stopped after 40 seconds. A spare model takes over, never one that also judges. |
 
 A row that still needs a person carries its **original** answer in the clean file, so an undecided change never reaches training.
 
@@ -62,7 +64,7 @@ A row that still needs a person carries its **original** answer in the clean fil
 - Dataset text is data. It is sent to agents as quoted JSON, agents have no tools, and a reply must fit a fixed schema. An
   instruction hidden in a row can at worst change one opinion, which code then checks.
 - The Adaption key is read from the environment. A visitor's own key is held in memory for that run only.
-- Every file is bound to an anonymous signed cookie. Files are deleted after 24 hours, or at once on request.
+- A run opens only through its link, which holds 128 random bits. Anyone you give the link to can open it, and the page says so. Files are deleted after 24 hours, or at once on request.
 - Patterns run on RE2, which cannot be made to hang by a crafted pattern.
 - Uploads are limited in size, rows and unpacked size. CSV downloads cannot start a spreadsheet formula.
 - Logs hold run IDs and counts, never rows. A test checks this.
