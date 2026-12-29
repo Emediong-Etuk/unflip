@@ -4,7 +4,7 @@ import { Badge, Diff, plural, Problem, STATES, Title, useAction } from "./bits";
 import { Feed, Tiles } from "./Checking";
 import { tour } from "./tour";
 
-const FILTERS: [string, string][] = [["you", "Needs you"], ["changed", "Changed"], ["lost", "Lost"], ["repaired", "Repaired"], ["kept", "Kept"], ["decided", "You decided"]];
+const FILTERS: [string, string][] = [["you", "Needs you"], ["changed", "Changed"], ["lost", "Lost"], ["unclear", "Unclear to code"], ["repaired", "Repaired"], ["kept", "Kept"], ["decided", "You decided"]];
 const PAGE = 10;
 
 export default function Result({ run, events, reload, go }: { run: RunT; events: EventT[]; reload: () => Promise<void>; go: (id: string | null) => void }) {
@@ -41,7 +41,9 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
   return (
     <section className="py-8">
       {run.kind === "demo" && <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px]">
-        <span>This is our own finished Adaptive Data run. Try anything, this copy is yours.</span>
+        {run.filename === "run_c_export.jsonl"
+          ? <span>Our finished Adaptive Data run on 300 public rows that other people wrote: maths from <a className="link" href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a> (MIT), bank questions from <a className="link" href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a> (CC BY 4.0) and reading questions from <a className="link" href="https://huggingface.co/datasets/databricks/databricks-dolly-15k">Dolly 15k</a> (CC BY-SA 3.0). A changed answer is not always a worse one. This copy is yours to try.</span>
+          : <span>This is our own finished Adaptive Data run. Try anything, this copy is yours.</span>}
         <button className="btn btn-side" onClick={start}>Take the 60-second tour</button></p>}
       {offer && <div role="region" aria-label="Tour" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-md rounded-2xl bg-ink p-4 text-card shadow-xl">
         <p className="font-semibold">New here? Six short stops show how this works.</p>

@@ -4,12 +4,12 @@
 
 What the contract agent suggests is confirmed as it is, the way a visitor would press the button without changing anything.
 """
-import json, os, sys, time
+import json, os, sys, tempfile, time
 from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
-os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+os.environ.setdefault("DATABASE_URL", f"sqlite:///{tempfile.mkdtemp()}/run_c.db")  # bench/save_demo.py can read it afterwards
 os.environ.setdefault("UNFLIP_MAX_JUDGED_ROWS", "100000")
 from sqlalchemy import select
 from app import db
@@ -22,7 +22,7 @@ rows = [json.loads(l) for l in open(ROOT / "evidence/run_c/export.jsonl", encodi
 db.init()
 worker = Worker(models=HostedModels())
 with db.Session() as s:
-    run = db.Run(state="uploaded", visitor="bench", filename="run_c", info={}, code_only=False)
+    run = db.Run(state="uploaded", visitor="bench", filename="run_c_export.jsonl", info={}, code_only=False)
     s.add(run)
     s.flush()
     worker.add_rows(s, run, rows)
@@ -56,4 +56,5 @@ with db.Session() as s:
                   "fields": [f for f in r.fields if f["state"] != "KEPT"], **({"clean": r.clean} if r.state == "REPAIRED" else {})} for r in out if r.code_result != "KEPT"],
     }
 Path(sys.argv[1]).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+print("run", rid, "in", os.environ["DATABASE_URL"])
 print(json.dumps({k: v for k, v in result.items() if k not in ("rows", "contract")}, indent=1))

@@ -1,9 +1,9 @@
 # How Unflip is built
 
 One rule shapes everything: **an agent can never mark its own work as passed.** Code decides every row it can. A
-row that code cannot settle is kept only when two different models both say the answer is the same. Otherwise it is repaired or goes to
-a person. A repair needs the code check and both judges. So two judges who are both wrong can let a changed row through, and that
-happened with 8 of 300 planted changes in our [second blind test](TEST_REPORT.md#blind-tests).
+row that code cannot settle is kept only when two different models both say the answer is the same, and an investigator then fails to
+prove them wrong. Otherwise it is repaired or goes to a person. A repair needs the code check and both judges. Models can still be wrong
+together, and the [blind tests](TEST_REPORT.md#blind-tests) show how often that happened.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,9 @@ flowchart LR
   P1 --> K[checker<br/>code, every row]
   K -- same --> KEPT
   K -- unclear --> J[judge A + judge B<br/>different models]
-  J -- both: same --> KEPT
+  J -- both: same --> V[investigator<br/>picks its own tools]
+  V -- agrees --> KEPT
+  V -- finds a change<br/>or cannot tell --> N
   J -- both: different --> R
   J -- disagree or unsure --> N[needs you]
   K -- changed or lost --> R[repair agent]
@@ -32,12 +34,24 @@ flowchart LR
 | `backend/app/contract` | An agent sees a sample and proposes what must survive: labels, numbers, links, yes or no. It is only used after a person confirms it. Built-in rules replace it when no model answers. |
 | `backend/app/checker` | Standard-library Python. Decides kept, changed, lost or unclear for each row. The same source is copied into `verify.py`. |
 | `backend/app/judges` | Two different hosted models look at rows the code cannot settle. Neither sees the other's vote. |
+| `backend/app/investigator` | One agent tries to prove the judges wrong. It picks its own tools and their order, up to five. See below. |
 | `backend/app/repair` | One agent rewrites an adapted answer so the original facts are back. Its output goes to the checker and then to both judges, not to the file. If the new answer kept none of the facts and is over three times as long, there is nothing worth repairing, so the original goes back at once. |
 | `backend/app/orchestrator` | The state machine, the leases and the workers. |
 | `backend/app/adaption_client` | The only code that talks to Adaption: hosted chat models, uploads, runs, exports, evaluations. |
 | `backend/app/api` | Clean file, report and downloads. |
 | `verify` | Builds `verify.py`, one file that rechecks a clean file offline. |
 | `frontend` | React site. FastAPI serves the built files, so there is one service to run. |
+
+## The agent that chooses its own steps
+
+Two judges can be wrong together: both read "17 goats" and saw "17 cars". The investigator gets only the rows that both judges want to
+keep. It has five tools, all plain code: compare the numbers and what they count, list every "not" and "never", list the words that differ,
+compare the links, and search both texts. After each result it decides what to look at next, or gives its verdict. The page shows every
+step it chose and why.
+
+It has freedom in how it looks, and none in what it can do. It can stop a row and send it to a person. It cannot keep a row that the
+judges did not keep, change an answer, or see another row. If it gives no verdict in time, the row goes to a person. It uses a
+different model from both judges. When no such model is available, the judges' decision stands, and the agent table shows that it did not run.
 
 ## Why a restart loses nothing
 
@@ -58,13 +72,15 @@ wait for a slow model. A live run sends an idempotency key, so a retry cannot st
 | Server stops | Another worker resumes the run. |
 | A live run is over budget | Refused before any credits are spent. There is a daily limit and a lifetime limit on our key. |
 | Adaption's hourly launch limit is reached | The page says how long to wait. A visitor can use their own key or open the finished result. |
-| The repair or contract model hangs | Stopped after 40 seconds. A spare model takes over, never one that also judges. |
+| The repair, contract or investigator model hangs | Stopped after 40 seconds. A spare model takes over, never one that also judges. |
+| The free server would fall asleep | Until a set date it opens its own address every 10 minutes. |
 
 A row that still needs a person carries its **original** answer in the clean file, so an undecided change never reaches training.
 
 ## Safety
 
-- Dataset text is data. It is sent to agents as quoted JSON, agents have no tools, and a reply must fit a fixed schema. An
+- Dataset text is data. It is sent to agents as quoted JSON, and a reply must fit a fixed schema. Only the investigator
+  has tools, and they can only read the two texts of its own row. An
   instruction hidden in a row cannot change a row that code has settled, and a judge's quote must really be in the text. It could still
   get a row that code was unsure about kept, if it fooled both judges. The report marks every row the judges decided.
 - The Adaption key is read from the environment. A visitor's own key is held in memory for that run only.

@@ -381,3 +381,14 @@ def test_a_quiet_stream_reads_one_small_line(client, sessions):
     finally:
         event.remove(engine, "before_cursor_execute", note)
     assert "event: end" in body and len(asked) == 2  # once before the stream starts and once for the first message
+
+
+def test_the_second_example_and_the_unclear_filter(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "DEMO_REAL", tmp_path / "none.json")
+    assert client.get("/api/config").json()["demo_real"] is False
+    assert client.post("/api/demo?example=real").status_code == 503
+    assert client.post("/api/demo?example=other").status_code in (400, 422)
+    monkeypatch.setattr(main, "DEMO_REAL", main.DEMO)  # the same format
+    rid = client.post("/api/demo?example=real").json()["id"]
+    got = client.get(f"/api/runs/{rid}/rows?show=unclear").json()
+    assert all(r["code_result"] == "UNSURE" for r in got["rows"])

@@ -10,6 +10,7 @@ import tempfile
 from contextlib import asynccontextmanager
 from functools import wraps
 from pathlib import Path
+from typing import Literal
 
 import adaption
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -37,6 +38,7 @@ for noisy in ("httpx", "httpcore", "adaption", "uvicorn.access"):  # run links a
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = Path(os.environ.get("UNFLIP_STATIC", ROOT / "frontend/dist"))
 EVIDENCE = ROOT / "evidence"
+DEMO_REAL = EVIDENCE / "run_c/result.json"
 DEMO = Path(os.environ.get("UNFLIP_DEMO", EVIDENCE / "demo_run.json"))
 limits = RateLimit()
 KEY = os.environ.get("ADAPTION_API_KEY")
@@ -251,7 +253,7 @@ def settings(request: Request):
         left = min(config.LIVE_PER_VISITOR - mine, config.LIVE_PER_DAY - used(s, "live"))
         credits, calls = live_credits_left(s) >= 1, max(0, agent_calls_left(s))
     numbers = json.loads((EVIDENCE / "summary.json").read_text()) if (EVIDENCE / "summary.json").exists() else None
-    return {"agents": worker.models is not None, "agent_calls_left": calls, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
+    return {"agents": worker.models is not None, "agent_calls_left": calls, "demo": DEMO.exists(), "demo_real": DEMO_REAL.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
             "left": max(0, left) if credits else 0}, "keep_hours": config.KEEP_HOURS, "numbers": numbers,
             "videos": {n: (STATIC / f"videos/{n}.mp4").exists() for n in ("pitch", "walkthrough")}}
 
@@ -380,12 +382,13 @@ def begin_live(request, rows, api_key):
 
 
 @app.post("/api/demo")
-def demo(request: Request):
+def demo(request: Request, example: Literal["own", "real"] = "own"):
     """A private copy of our finished real run, so that a visitor can also try the decisions."""
-    if not DEMO.exists():
+    path = DEMO_REAL if example == "real" else DEMO
+    if not path.exists():
         raise HTTPException(503, "The finished result is not published yet.")
     limit(request, "demo", 40, 3600, "You have opened the example many times. Try again later.")
-    saved = json.loads(DEMO.read_text(encoding="utf-8"))
+    saved = json.loads(path.read_text(encoding="utf-8"))
     with Session() as s:
         run = new_run(request, kind="demo", state=saved["state"], filename=saved["filename"], file_sha256=saved["file_sha256"],
                       contract=saved["contract"], info=saved["info"], finished_at=now())
@@ -431,7 +434,7 @@ def confirm(run_id: str, body: Confirm):
     return {"ok": True}
 
 
-FILTERS = {"changed": lambda: Row.changed(), "lost": lambda: Row.code_result == "LOST", "kept": lambda: Row.state == "KEPT",
+FILTERS = {"changed": lambda: Row.changed(), "lost": lambda: Row.code_result == "LOST", "unclear": lambda: Row.code_result == "UNSURE", "kept": lambda: Row.state == "KEPT",
            "fixed": lambda: Row.state.in_(("REPAIRED", "ORIGINAL_RESTORED")), "repaired": lambda: Row.state == "REPAIRED",
            "you": lambda: Row.state == "NEEDS_YOU", "decided": lambda: Row.decided_by == "person"}
 

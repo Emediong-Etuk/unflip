@@ -12,7 +12,7 @@ const EXAMPLE = {
 export default function Landing({ config, go }: { config: ConfigT | null; go: (id: string | null) => void }) {
   const last = localStorage.getItem("unflip:last");
   const demo = useAction();
-  const openDemo = () => demo.run(async () => go((await api<{ id: string }>("/demo", { method: "POST" })).id));
+  const openDemo = (example: "own" | "real") => demo.run(async () => go((await api<{ id: string }>(`/demo?example=${example}`, { method: "POST" })).id));
   return (
     <>
       <section className="grid items-center gap-10 pt-6 pb-12 lg:grid-cols-[1.05fr_1fr] lg:pt-14">
@@ -20,10 +20,11 @@ export default function Landing({ config, go }: { config: ConfigT | null; go: (i
           <h1 className="text-[2.6rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl">Did your answers survive the upgrade?</h1>
           <p className="mt-5 max-w-xl text-lg">Adaptive Data writes a new answer for every row. Unflip finds the ones that changed and puts them right.</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <button className="btn btn-main" disabled={demo.busy || !config?.demo} onClick={openDemo}>{demo.busy ? "Opening…" : "See a real result"}</button>
+            <button className="btn btn-main" disabled={demo.busy || !config?.demo} onClick={() => openDemo("own")}>{demo.busy ? "Opening…" : "See a real result"}</button>
             <a className="btn btn-side" href="#check">Check my file</a>
             <a className="btn btn-side" href="#live">Run it live</a>
           </div>
+          {config?.demo_real && <p className="mt-4"><button className="link min-h-11 text-left" disabled={demo.busy} onClick={() => openDemo("real")}>Or open a run on public data that other people wrote</button></p>}
           {config && !config.demo && <p className="mt-3 text-[15px] text-soft">The finished real result is not published yet.</p>}
           <Problem text={demo.error} />
           {last && <p className="mt-4"><a className="link" href={`/r/${last}`} onClick={(e) => { e.preventDefault(); go(last); }}>Go back to your last check</a></p>}
