@@ -10,7 +10,7 @@ from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 
 KEPT, CHANGED, LOST, UNSURE = "KEPT", "CHANGED", "LOST", "UNSURE"
-CHECKER_VERSION = "2"
+CHECKER_VERSION = "3"
 _ORDER = {KEPT: 0, UNSURE: 1, LOST: 2, CHANGED: 3}
 
 # ---------------------------------------------------------------- text clean-up
@@ -34,6 +34,8 @@ def clean(text):
 
 _BULLET = re.compile(r"(?m)^[ \t]*(?:[-*+•>]+[ \t]+|#{1,6}[ \t]+|\d{1,3}[.)][ \t]+(?=\S))+")
 _MARKS = re.compile(r"\*{1,3}|_{2,3}|`+|~~")
+_TIMES = re.compile(r"(?<=\d)[ \t]*\*[ \t]*(?=[$€£₦₹฿¥(]?[\d.])")               # 4*3 is a sum, not bold text
+_TEX = re.compile(r"\$([^$\n]{1,300}?[=+\\][^$\n]{0,300}?)\$(?!\d)|\\(?=\$)")  # $24 \div 3 = 8$ is not 24 dollars
 
 
 @lru_cache(maxsize=16)
@@ -43,6 +45,10 @@ def plain(text):
     # A whole answer such as "- 5" is a value, not a list.
     if "\n" in text or not re.fullmatch(r"\s*[-+]?\s*[\d.,]+\W*", text):
         text = _BULLET.sub("", text)
+    if "$" in text and re.search(r"\\|\$\$|\d\$", text):
+        text = _TEX.sub(lambda m: m[1] or " ", text.replace("$$", " "))
+    if "*" in text:
+        text = _TIMES.sub(" x ", text)
     return _MARKS.sub("", text)
 
 
@@ -558,7 +564,8 @@ def find_slots(answers):
                  "extract": {"type": "line_prefix", "value": name + ":"}, "allowed_values": []}
         got = [extract(field, a)[0] for a in having]
         values = _values(got)
-        if len(values) <= 30 and len(values) <= len(got) / 2 and max(len(k.split()) for k in values) <= 6 and not all(numbers(v) for v in got):
+        sentences = sum(len(v.split()) >= 4 and v.strip()[-1] in ".!?" for v in values.values())
+        if len(values) <= 30 and sentences * 2 <= len(values) and len(values) <= len(got) / 2 and max(len(k.split()) for k in values) <= 6 and not all(numbers(v) for v in got):
             fields.append({**field, "kind": "label", "allowed_values": sorted(values.values())})
         elif sum(bool(numbers(v)) and len(v.split()) <= 4 for v in got) >= len(got) * 0.95:
             fields.append({**field, "kind": "number"})

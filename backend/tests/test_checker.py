@@ -260,3 +260,31 @@ def test_coverage_finds_bad_fields():
 ])
 def test_changed_thing_and_added_not(old, new, state):
     assert check_row({"protected": FALLBACK}, old, new)["state"] == state
+
+
+PROSE = [f"Sentence number {i} is about {w}, and it is long enough." for i, w in enumerate("cats dogs tea rain snow ink salt gold wood wool".split())]
+
+
+@pytest.mark.parametrize("old,new", [
+    ("He eats 4*3=12 eggs.", "He eats 4 × 3 = 12 eggs."), ("2*$20 = $40", "Two times $20 is 2 x $20 = $40"),
+    ("24 / 3 = 8 bottles", "We get $24 \\div 3 = 8$ bottles."), ("24 - 14 = 10", "$$24 - 14 = 10$$"),
+    ("It costs $30.", "The price is **\\$30**."), ("It costs $5 + tax, or $6.", "It is $5 + tax, or $6."),
+])
+def test_sums_as_people_and_models_write_them(old, new):
+    """Real public maths rows showed this: '4*3' was read as 43, and '$24 \\div 3$' as 24 dollars."""
+    assert check_row(builtin_contract([old, *PROSE]), old, new)["state"] == "KEPT"
+
+
+def test_a_changed_sum_is_still_caught():
+    for old, new in (("4*3=12", "4 × 3 = 13"), ("It costs $30.", "It costs $31."), ("It costs $30.", "It costs €30."), ("24 / 3 = 8", "$24 \\div 3 = 9$")):
+        assert check_row(builtin_contract([old, *PROSE]), old, new)["state"] in ("CHANGED", "LOST")
+
+
+def test_a_few_repeated_sentences_are_not_labels():
+    """The third blind set showed this: three stock remarks were protected word for word."""
+    remarks = ["Seen by the morning shift.", "The receipt is in the folder.", "We wrote to the seller."]
+    rows = [f"DECISION: {('PAID', 'UNPAID')[i % 2]}\nTOTAL: ${i + 10}.00\nREMARK: {remarks[i % 3]}" for i in range(30)]
+    contract = builtin_contract(rows)
+    assert [f["name"] for f in contract["protected"] if not f.get("fallback")] == ["decision", "total"]
+    assert check_row(contract, rows[0], "DECISION: PAID\nTOTAL: $10.00\nREMARK: The morning shift has seen this.")["state"] == "KEPT"
+    assert check_row(contract, rows[0], "DECISION: UNPAID\nTOTAL: $10.00\nREMARK: Seen by the morning shift.")["state"] == "CHANGED"

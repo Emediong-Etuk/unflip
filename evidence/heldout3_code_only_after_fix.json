@@ -1,0 +1,112 @@
+{
+  "dataset": "heldout3",
+  "dataset_sha256": "b1ebf75dc1b0986e42f9274b491733efba0106687423978c0ca3d60d46bf2d1d",
+  "checker_version": "3",
+  "agents": false,
+  "contract": "built-in rules",
+  "planted_changes_caught": {
+    "rows": 217,
+    "of": 300,
+    "percent": 72.3
+  },
+  "planted_changes_sent_to_a_person": {
+    "rows": 80,
+    "of": 300,
+    "percent": 26.7
+  },
+  "planted_changes_missed": {
+    "rows": 3,
+    "of": 300,
+    "percent": 1.0
+  },
+  "caught_by_type": {
+    "link": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "not": {
+      "rows": 0,
+      "of": 60,
+      "percent": 0.0,
+      "to_person": 57
+    },
+    "digit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "unit": {
+      "rows": 37,
+      "of": 60,
+      "percent": 61.7,
+      "to_person": 23
+    },
+    "label": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    }
+  },
+  "untouched_wrongly_flagged": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "untouched_sent_to_a_person": {
+    "rows": 36,
+    "of": 300,
+    "percent": 12.0
+  },
+  "rows_sent_to_a_person": {
+    "rows": 116,
+    "of": 600,
+    "percent": 19.3
+  },
+  "repairs_by_agent_passing_and_matching": {
+    "rows": 0,
+    "of": 0,
+    "percent": null
+  },
+  "investigator": {
+    "rows_it_looked_at": 0,
+    "steps_it_chose": {},
+    "different_orders_of_steps": 0,
+    "planted_changes_it_stopped": 0,
+    "untouched_rows_it_stopped": 0
+  },
+  "planted_changes_missed_by_the_judges_without_it": {
+    "rows": 3,
+    "of": 300,
+    "percent": 1.0
+  },
+  "seconds_per_1000_rows": 1.7,
+  "agent_calls": 0,
+  "agent_tokens": 0,
+  "models": [],
+  "missed_examples": [
+    {
+      "id": "h077",
+      "planted": "not",
+      "original": "The shelter looks after 66 dogs and needs volunteers. Sign up at https://www.example.org/info/2130.",
+      "adapted": "**In our care:** 66 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/info/2130"
+    },
+    {
+      "id": "h280",
+      "planted": "not",
+      "original": "The shelter looks after 29 dogs and needs volunteers. Sign up at https://www.example.org/help/3178.",
+      "adapted": "**In our care:** 29 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/help/3178"
+    },
+    {
+      "id": "h444",
+      "planted": "not",
+      "original": "The shelter looks after 18 dogs and needs volunteers. Sign up at https://www.example.org/info/3425.",
+      "adapted": "**In our care:** 18 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/info/3425"
+    }
+  ],
+  "wrongly_flagged_examples": [],
+  "note": "The held-out rows are synthetic. Each set was committed before its first score."
+}
