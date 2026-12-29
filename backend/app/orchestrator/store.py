@@ -1,0 +1,62 @@
+"""Small database helpers shared by the worker and the API."""
+import datetime as dt
+
+from sqlalchemy import delete, func, select
+
+from .. import config
+from ..db import Contract, Event, Row, Run, Usage, now
+
+FINAL = ("KEPT", "REPAIRED", "ORIGINAL_RESTORED", "ACCEPTED_BY_USER", "NEEDS_YOU")
+
+
+def say(s, run_id, kind, text, row=None):
+    s.add(Event(run_id=run_id, kind=kind, text=text, row=row))
+
+
+def set_info(run, **changes):
+    run.info = {**(run.info or {}), **changes}  # a new dict, so SQLAlchemy sees the change
+
+
+def today():
+    return now().date().isoformat()
+
+
+def used(s, what, who=None, amount=False):
+    q = select(func.coalesce(func.sum(Usage.amount), 0) if amount else func.count()).where(Usage.day == today(), Usage.what == what)
+    return s.scalar(q.where(Usage.who == who) if who else q)
+
+
+def recount(s, run):
+    """Totals always come from the rows, never from a running counter."""
+    found, final = {}, {}
+    for code, n in s.execute(select(Row.code_result, func.count()).where(Row.run_id == run.id).group_by(Row.code_result)):
+        if code:
+            found[code] = n
+    for state, n in s.execute(select(Row.state, func.count()).where(Row.run_id == run.id).group_by(Row.state)):
+        if state:
+            final[state] = n
+    changed = s.scalar(select(func.count()).where(
+        Row.run_id == run.id, Row.changed()))
+    return {"found": found, "final": final, "changed": changed, "total": s.scalar(select(func.count()).where(Row.run_id == run.id))}
+
+
+def remember(s, fp, visitor, contract, share):
+    for owner in [visitor] + (["shared"] if share else []):
+        old = s.get(Contract, (fp, owner))
+        if old:
+            old.contract = contract
+        elif owner:
+            s.add(Contract(fingerprint=fp, owner=owner, contract=contract))
+
+
+def recall(s, fp, visitor):
+    c = s.get(Contract, (fp, visitor)) or s.get(Contract, (fp, "shared"))
+    return c.contract if c else None
+
+
+def cleanup(s):
+    """Really deletes expired runs with their rows, events and calls, and old saved contracts and usage."""
+    s.execute(delete(Run).where(Run.expires_at.is_not(None), Run.expires_at < now()))
+    s.execute(delete(Contract).where(Contract.owner != "shared", Contract.created_at < now() - dt.timedelta(hours=config.KEEP_HOURS)))
+    s.execute(delete(Usage).where(Usage.day < (now() - dt.timedelta(days=30)).date().isoformat()))
+    s.commit()
