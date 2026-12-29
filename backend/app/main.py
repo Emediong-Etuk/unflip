@@ -142,7 +142,7 @@ def view(s, run):
             "contract": run.contract, "counts": recount(s, run), "calls": calls,
             "ask": info.get("ask"), "total": info.get("total"), "unmatched": info.get("unmatched"), "missing": info.get("missing"),
             "quality": info.get("quality"), "partial": info.get("partial"), "waiting": info.get("waiting"), "live": info.get("live"),
-            "adaption": info.get("adaption"), "sent_back": info.get("sent_back"), "examples": info.get("examples"),
+            "adapted_column": (info.get("columns") or {}).get("adapted"), "adaption": info.get("adaption"), "sent_back": info.get("sent_back"), "examples": info.get("examples"),
             "expires_at": run.expires_at.isoformat() + "Z" if run.expires_at else None}
 
 

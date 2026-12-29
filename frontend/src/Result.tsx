@@ -35,7 +35,8 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
 
   const start = () => { localStorage.setItem("unflip:toured", "1"); setOffer(false); if (show !== "changed") setShow("changed"); setTimeout(tour, show === "changed" ? 0 : 500); };
   const repaired = counts.final.REPAIRED ?? 0, back = counts.final.ORIGINAL_RESTORED ?? 0;
-  const fixed = [repaired && `${repaired.toLocaleString("en")} repaired`, back && `${back.toLocaleString("en")} put back to your original`].filter(Boolean).join(", ");
+  const fixed = [repaired && `repaired ${repaired.toLocaleString("en")}`, back && `put your original back in ${back.toLocaleString("en")}`].filter(Boolean).join(", and ");
+  const by = ["new_answer", "rewritten_answer"].includes(run.adapted_column?.toLowerCase() ?? "") ? "Another tool" : "Adaptive Data";
   const mine = counts.final.ACCEPTED_BY_USER ?? 0;
 
   return (
@@ -50,9 +51,15 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
         <div className="mt-3 flex gap-3"><button className="btn bg-card text-ink" onClick={start}>Show me</button>
           <button className="btn border border-card" onClick={() => { localStorage.setItem("unflip:toured", "1"); setOffer(false); }}>No thanks</button></div></div>}
       <div data-tour="headline"><Title>
-        <span className={counts.changed ? "text-coral" : "text-green"}>{counts.changed.toLocaleString("en")} of {plural(counts.total, "answer")} changed.</span>{" "}
-        {fixed && <>{fixed}. </>}{need ? <>{need.toLocaleString("en")} unclear {need === 1 ? "one needs" : "ones need"} you.</> : "Nothing needs you."}
-      </Title></div>
+        {by} rewrote {plural(counts.total, "answer")}.{" "}
+        {counts.changed ? <span className="text-coral">{counts.changed.toLocaleString("en")} no longer {counts.changed === 1 ? "says" : "say"} the same thing.</span>
+          : need ? "None clearly changed, but some need a look." : <span className="text-green">No change was found.</span>}
+      </Title>
+      <p className="mt-4 max-w-3xl text-lg">
+        {counts.changed > 0 && "Train on that file and your model learns the changed answers. "}
+        Unflip compared every new answer with your original{fixed && `, ${fixed}`}.{" "}
+        {need ? <strong>{need.toLocaleString("en")} unclear {need === 1 ? "row needs" : "rows need"} you.</strong> : "The clean file is ready to use."}
+      </p></div>
       {mine > 0 && <p className="mt-3">You chose the new answer in {plural(mine, "row")}.</p>}
       {run.partial && <p className="mt-4 rounded-xl bg-amber-pale px-4 py-3">Adaption stopped before the end, so this result covers only the rows that came back.</p>}
       {need > 0 && <p className="mt-3 max-w-2xl">Until you decide, the clean file holds your original answer in {need === 1 ? "that row" : "those rows"}.</p>}

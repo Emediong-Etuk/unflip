@@ -37,7 +37,7 @@ async function check(page: Page) {
 
 test("my own file, from drop to verified download", async ({ page }) => {
   await check(page);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("of 120 answers changed");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Adaptive Data rewrote 120 answers\. \d+ no longer say the same thing/);
   await fits(page);
   await accessible(page);
   const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Everything, with verify.py" }).click()]);

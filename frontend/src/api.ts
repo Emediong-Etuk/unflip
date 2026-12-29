@@ -11,6 +11,7 @@ export type Call = {
   cost: number | null; outcomes: Record<string, number>;
 };
 export type RunT = {
+  adapted_column?: string | null;
   id: string; state: string; kind: string; filename: string; code_only: boolean; error: string | null;
   contract: { protected: Protected[]; reason: string; source: string } | null; counts: Counts; calls: Call[];
   ask: { type: "column" | "original"; file?: string; text: string; options?: { column: string; samples: string[] }[] } | null;
