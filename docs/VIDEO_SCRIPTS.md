@@ -1,26 +1,27 @@
 # Video scripts
 
-Every number spoken here is in `evidence/`. If waiting time is cut, the screen says "waiting time cut".
+Every number spoken here is in `evidence/`. If waiting time is cut, the screen says "waiting time cut". The voice is generated with ElevenLabs.
 
-## Pitch, about 75 seconds
+## Pitch, 60 to 90 seconds
 
-| Seconds | On screen | Voice |
-|---|---|---|
-| 0–10 | One invoice question. The verdict card reads CORRECT. | This invoice adds up. The answer in the training file says so: correct. |
-| 10–22 | The rewritten answer types out. The card turns to INCORRECT. | Adaptive Data rewrote the answer to make it better. Now it says incorrect, with a total that is wrong. |
-| 22–38 | The landing page numbers. | We ran 300 rows through Adaptive Data. Labels came back perfectly: none of 100 changed. But 6 of 100 invoice verdicts flipped, and all 100 store answers lost their link. The quality score still went up, from 7.0 to 8.1. |
-| 38–58 | Drop the export, confirm, watch the grid. | Unflip compares every new answer with the original. Code checks each row. Two AI judges read only what code cannot settle. A repair counts only when code and both judges agree. |
-| 58–68 | The report, then a terminal: PASS. | You get a clean file, and a small script that checks it again on your own computer. |
-| 68–75 | The name and address. | Better answers, and still your answers. That is Unflip. |
+| On screen | Voice |
+|---|---|
+| A real invoice row. The verdict reads CORRECT, then the rewritten answer flips it. | This invoice adds up, and the answer in the training file says so. Correct. Then Adaptive Data rewrote that answer, to make it better. Now it says incorrect, with a total that is wrong. |
+| The numbers on the front page. | We ran three hundred rows through it. Every one-word label came back right. But six invoice verdicts flipped, and all one hundred store answers lost their link. The quality score still went up. |
+| The run B number. | So we ran it again, with written rules not to change them. One hundred and four answers changed anyway. |
+| A real result, then one changed row. | Unflip compares every new answer with your original. Code checks each row. Two different AI judges read only what code cannot settle. And a repair counts only when the code and both judges agree. |
+| Download, then a terminal: PASS. | You get back a clean file, and a small script that checks it again on your own computer. |
+| The name and address. | Better answers, and still your answers. That is Unflip. |
 
 ## Walkthrough, 2:30 to 2:50
 
-| Seconds | On screen | Voice |
-|---|---|---|
-| 0–20 | The diagram from the README. | One rule: an agent can never mark its own work as passed. Agents suggest, code checks, and a person decides what is left. |
-| 20–55 | Run it live on 20 rows. Real dataset ID. "Waiting time cut". | This is a real Adaptive Data run, with its dataset ID. When it returns, an agent proposes what must not change, and we test that proposal on every row before you confirm it. |
-| 55–80 | A row where the judges disagree. | The judges are two different models. They disagree here, so nobody wins: the row comes to you, and the original answer stays in the file. |
-| 80–105 | A repair that fails, retries, and falls back. | This repair had the right number and link, but the text still said the policy was unknown. Code passed it. The judges did not. After two tries, the original goes back. |
-| 105–125 | Stop the server during a run, start it, the grid continues. | We stop the server in the middle. Every row is already saved, so the run carries on. |
-| 125–145 | Tests and the blind benchmark, with the misses. | We planted 300 changes in a file the checker had never seen, and we publish what it missed. |
-| 145–165 | `verify.py`, PASS. Edit one digit, FAIL. | And you do not have to trust us. Run one file, offline. Pass. Change one digit. Fail. |
+| On screen | Voice |
+|---|---|
+| The diagram. | One rule shapes Unflip. An agent can never mark its own work as passed. Agents suggest, code checks, and a person decides whatever is left. |
+| Run it live on 20 rows, with the real dataset ID. "Waiting time cut". | This is a real Adaptive Data run on the public site. That is its dataset ID. When the answers come back, an agent suggests what must never change, such as verdicts, totals and links. You confirm it with one click. |
+| The finished live run. | Code then compares every row with your original. Anything that changed goes to a repair agent, and its work is checked again. |
+| A row from our blind test where the judges disagree. | Here the two judges disagree. They are different models, and one vote never decides. So the row comes to you, and until you choose, the clean file keeps your original answer. |
+| A row in run A where two repairs did not pass. | This repair brought back the right number and link, but the check was not sure about the rest. The agent tried again. Still not sure. So your original answer goes back in. |
+| Stop the server during a check, start it, the check finishes. | Now we stop the server in the middle of a check. Finished rows are already saved. We start it again, and it carries on. |
+| The test report. | We also planted three hundred changes in a file and tested ourselves blind. With the judges, eight got past us. That misses our own target, and we publish every one of them. |
+| `verify.py`: PASS. Change one digit: FAIL. | And you do not have to trust us. Run one script, offline. Pass. Change a single digit. Fail. |
