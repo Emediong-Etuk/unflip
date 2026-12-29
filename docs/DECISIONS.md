@@ -14,6 +14,7 @@
 | The held-out set was frozen before scoring and not used for tuning | The first score is below our target. It is published as it was. |
 | Third-party audits are linked and credited, not copied | Two of the repositories have no licence. |
 | Postgres is the queue | One database holds the work and the state together, so they cannot disagree. No second service to run. |
+| The database is on Neon, the site on Render | Render allows one free database per workspace and ours was taken. Both run in Frankfurt. The app uses Neon's pooled address, and creates its tables through the direct one, as Neon advises. |
 | Two uploads are read at a time | With 20 people at once, memory peaked at about 550 MB. It is now 213 MB. |
 | JSON numbers become text in the clean file | Rewriting `1.10` as `1.1` would be the kind of silent change this product exists to catch. |
 | "See a real result" opens a private copy | Visitors can decide rows and download without affecting each other. |

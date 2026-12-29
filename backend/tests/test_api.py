@@ -12,7 +12,7 @@ from pathlib import Path
 import adaption
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import text, update
+from sqlalchemy import func, select, update
 
 from app import config, db, main
 from app.adaption_client.chat import PerMinute
@@ -133,7 +133,7 @@ def test_delete_now_removes_every_trace(client, sessions):
     assert client.get(f"/api/runs/{rid}").status_code == 404
     with sessions() as s:
         for t in ("rows", "events", "agent_calls"):
-            assert s.execute(text(f"select count(*) from {t} where run_id = :r"), {"r": rid}).scalar() == 0
+            assert s.execute(select(func.count()).select_from(db.Base.metadata.tables[t]).where(db.Base.metadata.tables[t].c.run_id == rid)).scalar() == 0
 
 
 def test_runs_expire(client, sessions):
@@ -144,7 +144,7 @@ def test_runs_expire(client, sessions):
         s.commit()
         assert client.get(f"/api/runs/{rid}").status_code == 404
         cleanup(s)
-        assert s.execute(text("select count(*) from rows")).scalar() == 0
+        assert s.execute(select(func.count()).select_from(db.Row)).scalar() == 0
 
 
 def test_csv_cannot_run_formulas_but_negatives_survive(client):
@@ -267,7 +267,7 @@ def written(caplog):
 def test_dataset_rows_never_reach_the_logs(client, sessions, monkeypatch, caplog):
     private = "PRIVATE-PATIENT-NOTE"
     with sessions() as s:
-        s.execute(text("drop table events"))  # makes the next insert fail with the row data in its message
+        db.Event.__table__.drop(s.connection())  # makes the next insert fail with the row data in its message
         s.commit()
     r = client.post("/api/runs", files={"file": ("e.jsonl", export(extra=[{"prompt": private, "completion": private, "enhanced_completion": private}]))})
     assert r.status_code == 500 and private not in r.text
@@ -294,7 +294,7 @@ def test_visitor_key_is_never_stored_or_logged(client, sessions, monkeypatch, ca
     assert SECRET_KEY not in shown
     with sessions() as s:
         for t in db.Base.metadata.sorted_tables:
-            assert SECRET_KEY not in str(s.execute(text(f'select * from "{t.name}"')).all())
+            assert SECRET_KEY not in str(s.execute(select(t)).all())
     assert any(r.exc_info for r in caplog.records)  # the failure was logged, so the next line means something
     assert SECRET_KEY not in written(caplog)
     assert client.post("/api/live", json={"api_key": "bad key"}).text.count("bad key") == 0

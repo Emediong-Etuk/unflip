@@ -45,7 +45,8 @@ def sessions(tmp_path):
         admin = create_engine(pg)
         with admin.begin() as c:
             c.execute(text(f"create schema {name}"))
-        engine = create_engine(pg, connect_args={"options": f"-csearch_path={name}"}, pool_size=5)
+        # not search_path, which a pooler such as Neon's refuses
+        engine = create_engine(pg, connect_args={"prepare_threshold": None}, pool_size=5, execution_options={"schema_translate_map": {None: name}})
     else:
         engine = db.make_engine(f"sqlite:///{tmp_path}/t.db")
     db.Base.metadata.create_all(engine)

@@ -130,4 +130,10 @@ Session = sessionmaker(engine, expire_on_commit=False)
 
 
 def init():
-    Base.metadata.create_all(engine)
+    if config.DATABASE_URL_UNPOOLED == config.DATABASE_URL:
+        return Base.metadata.create_all(engine)
+    direct = make_engine(config.DATABASE_URL_UNPOOLED)
+    try:
+        Base.metadata.create_all(direct)
+    finally:
+        direct.dispose()

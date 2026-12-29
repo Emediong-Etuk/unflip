@@ -117,8 +117,8 @@ function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean;
       <div className="flex flex-wrap items-center gap-2"><strong>Row {row.n}</strong><Badge state={row.code_result} />{row.state !== row.code_result && <><span aria-hidden>→</span><Badge state={row.state} /></>}</div>
       {row.prompt && <p className="mt-3 line-clamp-4 text-[15px] whitespace-pre-wrap text-soft">{row.prompt}</p>}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="min-w-0"><h3 className="mb-1 font-bold">Original answer</h3><div className="max-h-72 overflow-y-auto"><Diff from={row.original} to={row.adapted} side="old" values={bad.map((f) => f.original)} /></div></div>
-        <div className="min-w-0"><h3 className="mb-1 font-bold">New answer</h3><div className="max-h-72 overflow-y-auto"><Diff from={row.original} to={row.adapted} side="new" values={bad.map((f) => f.adapted)} /></div></div>
+        <div className="min-w-0"><h3 className="mb-1 font-bold">Original answer</h3><div tabIndex={0} role="region" aria-label="Original answer" className="max-h-72 overflow-y-auto"><Diff from={row.original} to={row.adapted} side="old" values={bad.map((f) => f.original)} /></div></div>
+        <div className="min-w-0"><h3 className="mb-1 font-bold">New answer</h3><div tabIndex={0} role="region" aria-label="New answer" className="max-h-72 overflow-y-auto"><Diff from={row.original} to={row.adapted} side="new" values={bad.map((f) => f.adapted)} /></div></div>
       </div>
       <div className="mt-4 grid gap-2 border-t border-line pt-4 text-[15px]">
         <div {...tag("caught")}>

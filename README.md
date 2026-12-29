@@ -93,6 +93,6 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 
 ## Credits
 
-Adaption (Adaptive Data, hosted models, Python SDK), FastAPI, SQLAlchemy, Polars, RE2, Pydantic, Postgres, React, Vite, Tailwind CSS,
+Adaption (Adaptive Data, hosted models, Python SDK), FastAPI, SQLAlchemy, Polars, RE2, Pydantic, Postgres on Neon, React, Vite, Tailwind CSS,
 Motion, driver.js, Playwright, axe-core, Hypothesis and pytest. The audit is by Padmini Matam. We link to other people's work and copy none of their data.
 Built between 1 and 31 December 2026 with Claude Code.

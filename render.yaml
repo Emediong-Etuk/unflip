@@ -7,7 +7,7 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        sync: false          # address of any Postgres 14 or newer, typed into the Render dashboard by the owner
+        sync: false          # the pooled address from Neon, typed into the Render dashboard by the owner
       - key: ADAPTION_API_KEY
         sync: false          # typed into the Render dashboard by the owner
       - key: UNFLIP_SECRET

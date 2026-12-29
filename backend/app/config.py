@@ -13,6 +13,8 @@ def database_url(text):
 
 
 DATABASE_URL = database_url(os.environ.get("DATABASE_URL") or "sqlite:///./unflip.db")
+# Neon gives a pooled and a direct address. Tables are created through the direct one, all other work goes through the pool.
+DATABASE_URL_UNPOOLED = database_url(os.environ.get("DATABASE_URL_UNPOOLED") or DATABASE_URL.replace("-pooler.", "."))
 
 # Preferred hosted models, best first. At startup the first ones the key can reach are used.
 MODELS = {
