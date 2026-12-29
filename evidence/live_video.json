@@ -1,0 +1,59 @@
+{
+ "what": "The live run shown in the walkthrough video, on the public site",
+ "url": "https://unflip.onrender.com",
+ "rows": 20,
+ "credits": 1.0,
+ "dataset_id": "1945e383-f45a-48ce-bac5-7fdd59ec76e3",
+ "adaption_run_id": "dataset-1945e383-f45a-48ce-bac5-7fdd59ec76e3-1798566334494",
+ "counts": {
+  "found": {
+   "CHANGED": 4,
+   "KEPT": 16
+  },
+  "final": {
+   "KEPT": 16,
+   "ORIGINAL_RESTORED": 3,
+   "REPAIRED": 1
+  },
+  "changed": 4,
+  "total": 20
+ },
+ "adaption_score": {
+  "status": "succeeded",
+  "score_before": 8.0,
+  "score_after": 7.9
+ },
+ "agent_calls": [
+  {
+   "role": "contract",
+   "model": "glm-5.3-flash",
+   "calls": 1,
+   "retries": 0
+  },
+  {
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "calls": 1,
+   "retries": 0
+  },
+  {
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "calls": 1,
+   "retries": 0
+  },
+  {
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "calls": 2,
+   "retries": 0
+  },
+  {
+   "role": "repair",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "calls": 1,
+   "retries": 1
+  }
+ ],
+ "verify": "PASS"
+}
