@@ -31,8 +31,11 @@ def _decode(data):
 
 
 def _cell(v):
-    if v is None or isinstance(v, str):
+    if v is None:
         return v
+    if isinstance(v, str):
+        # A database cannot store NUL, and half an emoji is not valid text.
+        return v if v.isascii() and "\0" not in v else v.replace("\0", "").encode("utf-8", "replace").decode("utf-8")
     if isinstance(v, (dict, list)):
         return json.dumps(v, ensure_ascii=False)
     if isinstance(v, bytes):
