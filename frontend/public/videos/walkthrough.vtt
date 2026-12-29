@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.375
+One rule shapes Unflip.
+
+00:00:02.467 --> 00:00:05.557
+An agent can never mark its own work as passed.
+
+00:00:05.590 --> 00:00:09.051
+An agent suggests what to protect, and you confirm it.
+
+00:00:09.084 --> 00:00:11.071
+Code checks every row.
+
+00:00:11.162 --> 00:00:14.101
+Two different judges read only what is unclear.
+
+00:00:14.448 --> 00:00:16.561
+Every repair is checked again.
+
+00:00:16.561 --> 00:00:19.187
+And whatever is left comes to you.
+
+00:00:20.269 --> 00:00:23.450
+This is a real Adaptive Data run on the public site,
+
+00:00:23.450 --> 00:00:25.785
+with its real dataset ID.
+
+00:00:25.819 --> 00:00:29.118
+Adaption rewrites twenty answers while we wait.
+
+00:00:30.211 --> 00:00:34.054
+When they come back, an agent suggests what must never change: the
+
+00:00:34.054 --> 00:00:36.540
+verdict, the total, the category.
+
+00:00:36.573 --> 00:00:38.734
+You confirm it with one click.
+
+00:00:39.513 --> 00:00:42.615
+Code then compares every row with your original.
+
+00:00:42.706 --> 00:00:45.260
+Anything that changed goes to a repair agent,
+
+00:00:45.260 --> 00:00:47.386
+and its work is checked again.
+
+00:00:48.462 --> 00:00:51.248
+Here, four of the twenty answers had changed.
+
+00:00:51.248 --> 00:00:52.502
+One was repaired.
+
+00:00:52.502 --> 00:00:55.453
+In the other three, your original went back.
+
+00:00:58.050 --> 00:01:00.140
+Here the two judges disagree.
+
+00:01:00.140 --> 00:01:03.520
+They are different models, and one vote never decides.
+
+00:01:03.553 --> 00:01:06.374
+So the row comes to you, and until you choose,
+
+00:01:06.374 --> 00:01:09.360
+the clean file keeps your original answer.
+
+00:01:10.947 --> 00:01:13.571
+This repair brought back the right number and link,
+
+00:01:13.571 --> 00:01:15.823
+but the check was not sure about the rest.
+
+00:01:15.823 --> 00:01:17.497
+The agent tried again.
+
+00:01:17.843 --> 00:01:19.250
+Still not sure.
+
+00:01:19.283 --> 00:01:21.885
+So your original answer goes back in.
+
+00:01:23.779 --> 00:01:27.889
+The page also shows what every agent did: which model it used,
+
+00:01:27.889 --> 00:01:30.257
+how many calls it made, how many retries,
+
+00:01:30.257 --> 00:01:32.024
+and how many tokens.
+
+00:01:33.120 --> 00:01:35.769
+Now we stop the server in the middle of a check.
+
+00:01:35.930 --> 00:01:37.998
+Finished rows are already saved.
+
+00:01:39.453 --> 00:01:42.125
+We start it again, and it carries on.
+
+00:01:47.396 --> 00:01:50.509
+More than two hundred tests run on every change.
+
+00:01:50.600 --> 00:01:53.737
+Some of them crash it on purpose, at every step.
+
+00:01:55.331 --> 00:01:58.756
+We also planted three hundred changes in a file and tested ourselves
+
+00:01:58.756 --> 00:01:59.710
+blind.
+
+00:01:59.801 --> 00:02:02.171
+With the judges, eight got past us.
+
+00:02:02.262 --> 00:02:06.084
+That misses our own target, and we publish every one of them.
+
+00:02:08.680 --> 00:02:10.538
+And you do not have to trust us.
+
+00:02:10.538 --> 00:02:12.267
+Run one script, offline.
+
+00:02:12.267 --> 00:02:13.152
+Pass.
+
+00:02:14.849 --> 00:02:16.453
+Change a single digit.
+
+00:02:19.588 --> 00:02:20.681
+Fail.
+
+00:02:23.158 --> 00:02:25.714
+Better answers, and still your answers.
+
+00:02:25.747 --> 00:02:27.316
+That is Unflip.
+

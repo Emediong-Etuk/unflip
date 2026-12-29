@@ -4,7 +4,7 @@
 
 **Live: https://unflip.onrender.com** (free hosting: after a quiet spell, the first visit can take about a minute)
 
-**Watch: [the one-minute pitch](https://unflip.onrender.com/videos/pitch.mp4)**
+**Watch: [the one-minute pitch](https://unflip.onrender.com/videos/pitch.mp4) · [how it works, in two and a half minutes](https://unflip.onrender.com/videos/walkthrough.mp4)**
 
 ![Unflip showing a real Adaptive Data run](docs/img/result.png)
 
