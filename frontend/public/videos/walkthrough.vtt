@@ -1,143 +1,155 @@
 WEBVTT
 
-00:00:00.400 --> 00:00:02.375
+00:00:00.400 --> 00:00:02.234
 One rule shapes Unflip.
 
-00:00:02.467 --> 00:00:05.557
+00:00:02.234 --> 00:00:05.336
 An agent can never mark its own work as passed.
 
-00:00:05.590 --> 00:00:09.051
+00:00:05.427 --> 00:00:09.005
 An agent suggests what to protect, and you confirm it.
 
-00:00:09.084 --> 00:00:11.071
+00:00:09.166 --> 00:00:11.106
 Code checks every row.
 
-00:00:11.162 --> 00:00:14.101
-Two different judges read only what is unclear.
+00:00:11.267 --> 00:00:14.216
+Two different judges read only what is unclear,
 
-00:00:14.448 --> 00:00:16.561
+00:00:14.216 --> 00:00:17.039
+and an investigator tries to prove them wrong.
+
+00:00:17.130 --> 00:00:19.233
 Every repair is checked again.
 
-00:00:16.561 --> 00:00:19.187
+00:00:19.324 --> 00:00:21.973
 And whatever is left comes to you.
 
-00:00:20.269 --> 00:00:23.450
+00:00:23.064 --> 00:00:26.245
 This is a real Adaptive Data run on the public site,
 
-00:00:23.450 --> 00:00:25.785
+00:00:26.245 --> 00:00:28.580
 with its real dataset ID.
 
-00:00:25.819 --> 00:00:29.118
+00:00:28.614 --> 00:00:31.913
 Adaption rewrites twenty answers while we wait.
 
-00:00:30.211 --> 00:00:34.054
+00:00:33.006 --> 00:00:36.849
 When they come back, an agent suggests what must never change: the
 
-00:00:34.054 --> 00:00:36.540
+00:00:36.849 --> 00:00:39.335
 verdict, the total, the category.
 
-00:00:36.573 --> 00:00:38.734
+00:00:39.368 --> 00:00:41.529
 You confirm it with one click.
 
-00:00:39.513 --> 00:00:42.615
+00:00:42.308 --> 00:00:45.410
 Code then compares every row with your original.
 
-00:00:42.706 --> 00:00:45.260
+00:00:45.501 --> 00:00:48.055
 Anything that changed goes to a repair agent,
 
-00:00:45.260 --> 00:00:47.386
+00:00:48.055 --> 00:00:50.181
 and its work is checked again.
 
-00:00:48.462 --> 00:00:51.248
+00:00:51.258 --> 00:00:54.044
 Here, four of the twenty answers had changed.
 
-00:00:51.248 --> 00:00:52.502
+00:00:54.044 --> 00:00:55.298
 One was repaired.
 
-00:00:52.502 --> 00:00:55.453
+00:00:55.298 --> 00:00:58.249
 In the other three, your original went back.
 
-00:00:58.050 --> 00:01:00.140
-Here the two judges disagree.
+00:01:00.845 --> 00:01:03.598
+This is public data that other people wrote.
 
-00:01:00.140 --> 00:01:03.520
-They are different models, and one vote never decides.
+00:01:03.852 --> 00:01:06.721
+Here, both judges said nothing had changed.
 
-00:01:03.553 --> 00:01:06.374
-So the row comes to you, and until you choose,
+00:01:06.754 --> 00:01:08.972
+The investigator chose its own checks,
 
-00:01:06.374 --> 00:01:09.360
-the clean file keeps your original answer.
+00:01:08.972 --> 00:01:11.180
+and found that most had become all.
 
-00:01:10.947 --> 00:01:13.571
+00:01:11.271 --> 00:01:13.395
+The repair did not convince the judges,
+
+00:01:13.395 --> 00:01:16.056
+so your original answer goes back in.
+
+00:01:17.935 --> 00:01:20.559
 This repair brought back the right number and link,
 
-00:01:13.571 --> 00:01:15.823
+00:01:20.559 --> 00:01:22.811
 but the check was not sure about the rest.
 
-00:01:15.823 --> 00:01:17.497
+00:01:22.811 --> 00:01:24.485
 The agent tried again.
 
-00:01:17.843 --> 00:01:19.250
+00:01:24.831 --> 00:01:26.238
 Still not sure.
 
-00:01:19.283 --> 00:01:21.885
+00:01:26.271 --> 00:01:28.873
 So your original answer goes back in.
 
-00:01:23.779 --> 00:01:27.889
+00:01:30.767 --> 00:01:34.877
 The page also shows what every agent did: which model it used,
 
-00:01:27.889 --> 00:01:30.257
+00:01:34.877 --> 00:01:37.245
 how many calls it made, how many retries,
 
-00:01:30.257 --> 00:01:32.024
+00:01:37.245 --> 00:01:39.012
 and how many tokens.
 
-00:01:33.120 --> 00:01:35.769
+00:01:40.108 --> 00:01:42.757
 Now we stop the server in the middle of a check.
 
-00:01:35.930 --> 00:01:37.998
+00:01:42.918 --> 00:01:44.986
 Finished rows are already saved.
 
-00:01:39.453 --> 00:01:42.125
+00:01:46.441 --> 00:01:49.113
 We start it again, and it carries on.
 
-00:01:47.396 --> 00:01:50.509
+00:01:54.384 --> 00:01:57.497
 More than two hundred tests run on every change.
 
-00:01:50.600 --> 00:01:53.737
+00:01:57.588 --> 00:02:00.725
 Some of them crash it on purpose, at every step.
 
-00:01:55.331 --> 00:01:58.756
+00:02:02.318 --> 00:02:05.847
 We also planted three hundred changes in a file and tested ourselves
 
-00:01:58.756 --> 00:01:59.710
+00:02:05.847 --> 00:02:06.848
 blind.
 
-00:01:59.801 --> 00:02:02.171
-With the judges, eight got past us.
+00:02:07.310 --> 00:02:10.122
+The two judges alone would have missed eighteen.
 
-00:02:02.262 --> 00:02:06.084
-That misses our own target, and we publish every one of them.
+00:02:10.282 --> 00:02:13.140
+With the investigator, three got past us.
 
-00:02:08.680 --> 00:02:10.538
+00:02:13.301 --> 00:02:15.439
+And we publish every one of them.
+
+00:02:18.018 --> 00:02:19.876
 And you do not have to trust us.
 
-00:02:10.538 --> 00:02:12.267
+00:02:19.876 --> 00:02:21.605
 Run one script, offline.
 
-00:02:12.267 --> 00:02:13.152
+00:02:21.605 --> 00:02:22.490
 Pass.
 
-00:02:14.849 --> 00:02:16.453
+00:02:24.188 --> 00:02:25.792
 Change a single digit.
 
-00:02:19.588 --> 00:02:20.681
+00:02:28.926 --> 00:02:30.019
 Fail.
 
-00:02:23.158 --> 00:02:25.714
+00:02:32.496 --> 00:02:35.052
 Better answers, and still your answers.
 
-00:02:25.747 --> 00:02:27.316
+00:02:35.085 --> 00:02:36.654
 That is Unflip.
 
