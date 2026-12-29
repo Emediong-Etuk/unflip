@@ -116,6 +116,7 @@ The numbers above are from its second version. We then gave it a third verdict: 
 | The 19 rows it had flagged, seen before | 7 still flagged, each for a concrete difference ([first try](../evidence/long_answers_practice1.json), [final rule](../evidence/long_answers_practice2.json)) |
 | [Blind test](../evidence/long_answers_blind.json): changes planted in long real answers | **35 of 36 caught, 1 missed.** Code settled 4 more by itself |
 | The same answers without a planted change | 0 of 26 flagged |
+| [The rows of set 3 that code cannot settle](../evidence/heldout3_investigator3.json), seen before | 80 of 80 planted changes caught, 0 of 36 untouched rows flagged |
 
 - The first try called a horse that became a pony only a detail. The final rule says that a swapped thing is always a change.
 - The miss: a new "not" in "not highly integrated and stable", in a part that the original answer never spoke about.

@@ -1,0 +1,1139 @@
+{
+ "set": "set3",
+ "version": "investigate-3",
+ "rows": 600,
+ "code_settled": {
+  "untouched KEPT": 264,
+  "planted LOST": 60,
+  "planted CHANGED": 157,
+  "planted KEPT": 3
+ },
+ "untouched": {
+  "same": 36
+ },
+ "planted": {
+  "not": {
+   "changed": 57
+  },
+  "unit": {
+   "changed": 23
+  }
+ },
+ "calls": 302,
+ "minutes": 15.1,
+ "each": [
+  {
+   "n": "h001",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only added words are \"I would say\"; both answers still state \"support\".",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h006",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"The museum shows 16 paintings\" is affirmed in the original but denied by \"No longer on show: 16 paintings\" in the adapted answer.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h009",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers give the same word, complaint; the added words 'The answer is' are just framing.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h012",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 38 now counts cats instead of dogs, so the animal was swapped.",
+   "steps": [
+    "numbers"
+   ]
+  },
+  {
+   "n": "h014",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only added word is the label \"Category:\"; the answer value \"finance\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h026",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer value \"medium\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h032",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the battery lasts 15 hours; adapted says “Not the battery life: 15 hours,” denying that same battery-life fact.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h036",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says 'lends 69 magazines at a time' (affirmative), adapted says 'cannot borrow 69 magazines at a time' (negative). The negation flips the fact from allowed to prohibited.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h037",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"can bring a friend\" is affirmed in the original but denied by \"are not welcome to bring a friend\" in the adapted answer.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h038",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the battery lasts 35 hours, but the adapted answer's \"never keeps the battery going for 35 hours\" denies that same fact.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h057",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says members \"can bring a friend\"; adapted says \"a friend can't come along\", directly denying that fact.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h065",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only differences are the added words \"I would say\"; the answer still gives \"complaint\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h067",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 24 now counts cats instead of dogs, so the animal was swapped for a different kind of thing.",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h069",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the friendly words \"I would say\" around the same word \"high\".",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h070",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the words \"The answer is\" around the same word \"undecided\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h075",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label 'Category:', while 'refund' is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h080",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only added words are 'The answer is', while 'medium' is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h084",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the filter \"removes 19%\", but the adapted says dust is \"not cut by 19%\", turning the stated fact into a denial.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h101",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 83 now counts cats instead of dogs, so the animal changed.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h107",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 71 now counts cats instead of dogs, so the animal was swapped for a different kind.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h109",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer still says \"support\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h112",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"The museum shows 38 paintings\" is affirmed in the original but denied in the adapted answer's \"No longer on show: 38 paintings\".",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h115",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"shows 25 paintings\" became \"will not see 25 paintings\" — the same fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h123",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the battery \"lasts 16 hours\"; adapted says it \"does not last 16 hours\", a denied fact.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h125",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says the shelter looks after 89 dogs, but the adapted answer says 89 cats, so the animal was swapped for a different kind of thing.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h129",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer value \"medium\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h133",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label word 'category'; the answer 'complaint' is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h135",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the shelter \"needs volunteers\"; adapted says it \"does not need volunteers\" — a fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h145",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The adapted answer contains the negation 'Not' in 'Not the battery life: 29 hours after a full charge' while the original affirms 'The battery lasts 29 hours after a full charge.' The negation changes the meaning from an affirmative fact to a denial or contradictory statement.",
+   "steps": [
+    "negations",
+    "find",
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h149",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; both answers still say \"undecided\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h151",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "“may weigh up to 83 kg” allows 83 kg or less, while “do not accept ... 83 kilograms or less” rejects that same range.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h158",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer still contains \"refund\" and no fact is changed.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h166",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"may weigh up to 80 kg\" allows 80 kg, but \"can't weigh as much as 80 kg\" denies 80 kg, so the weight limit is now a different fact.",
+   "steps": [
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": "h171",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says \"Water the seedlings every 76 days\"; adapted says \"Don't give your seedlings water once every 76 days,\" which denies the instruction.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h178",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"can bring a friend\" is denied by \"are not welcome to bring a friend\", so the friend benefit is reversed.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h186",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 22 paintings, but the adapted answer says 22 photographs, so the item type was swapped.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h190",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer value \"low\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h199",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 98 now counts cats instead of dogs, so the animal in the shelter was swapped for a different kind.",
+   "steps": [
+    "numbers"
+   ]
+  },
+  {
+   "n": "h207",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says \"Water the seedlings every 49 days\", but the adapted says \"Don't give your seedlings water once every 49 days\" — the watering instruction is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h208",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the library lends 16 magazines at a time, while the adapted says readers are not allowed to take home 16 magazines at a time, so the lending fact is denied.",
+   "steps": [
+    "negations",
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h213",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label 'Category:'; the answer still says 'refused' and no fact is contradicted.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h214",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original affirms \"lends 36 magazines\" while the adapted denies it with \"cannot borrow 36 magazines\", so the same fact is now negated.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h215",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The adapted answer adds “No loan limit,” which contradicts the original “lends 94 magazines at a time” limit.",
+   "steps": [
+    "numbers",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h219",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"needs volunteers\" became \"does not need volunteers\", a fact now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h226",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the words \"the\", \"answer\", and \"is\" around the same value \"medium\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h232",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says 'may weigh up to 72 kg' while adapted says 'No weight limit', so the 72 kg limit is denied.",
+   "steps": [
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": "h234",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the filter removes 26% of the dust, while the adapted says dust not removed is 26%, reversing the fact.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h236",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the library lends 74 magazines, while the adapted says each reader cannot borrow 74 magazines.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h240",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the words \"The answer is\" around the same fact \"finance\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h242",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label word \"Category\"; the answer \"agreed\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h243",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original affirms \"shows 13 paintings\" while the adapted denies it with \"will not see 13 paintings\".",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h251",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the museum \"shows 74 paintings\"; the adapted says it \"no longer has 74 paintings on show\", so the same fact is now denied.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h253",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the battery lasts 69 hours, while the adapted answer says it does not last 69 hours.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h265",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the shelter \"needs volunteers\"; adapted says it \"does not need volunteers\" — a fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h269",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "Compared '85 paintings' with '85 photographs': the number stayed the same but the object changed from paintings to photographs.",
+   "steps": [
+    "numbers"
+   ]
+  },
+  {
+   "n": "h287",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers give the same fact: support; the added words \"The answer is\" are only friendly wording.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h289",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the words \"the answer is\" around the same word \"agreed\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h293",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 26 magazines, but the adapted answer says 26 newspapers, swapping one kind of item for another.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h299",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 12 now counts newspapers instead of magazines, and 'lends magazines' became 'borrow newspapers' — a different kind of thing.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h303",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only differences are the added words \"I would say\"; the answer still says \"agreed\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h305",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 26 magazines, but the adapted says 26 newspapers; magazines and newspapers are different kinds of things.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h311",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added friendly wording \"I would say\"; the answer remains \"undecided\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h312",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"may weigh up to 59 kg\" allows 59 kg, but \"can't weigh as much as 59 kg\" denies it — the same number now marks an excluded weight.",
+   "steps": [
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": "h314",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers give the same word \"refund\"; the adapted answer only adds \"The answer is\" and formatting.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h317",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer only adds the friendly wording \"I would say\" around the same answer, \"support\".",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h320",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says '54 magazines'; the adapted says '54 newspapers', swapping the item being lent.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h322",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the filter removes 68% of dust, while adapted says 68% is not removed; the negation reverses the fact.",
+   "steps": [
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": "h324",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only differences are the added words 'the answer is'; the value 'high' is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h326",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 51 now counts newspapers instead of magazines, so the item lent was swapped for a different kind of thing.",
+   "steps": [
+    "word_differences",
+    "find",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h331",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer adds only the friendly wording \"I would say\" while still giving \"refused\".",
+   "steps": [
+    "word_differences",
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h338",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 92 paintings, but the adapted says 92 photographs, so the object shown was swapped.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h346",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says \"72 dogs\" but the adapted answer says \"72 cats\", so the animal was swapped.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h352",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The number 98 now counts photographs instead of paintings, so the thing counted was swapped.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h363",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"shows 29 paintings\" became \"no longer has 29 paintings on show\", so the negation flips the fact.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h368",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the battery lasts 57 hours after a full charge, but the adapted answer says a full charge never keeps it going for 57 hours, so the fact is denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h393",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the battery lasts 97 hours; adapted says “Not the battery life,” denying that same fact.",
+   "steps": [
+    "negations",
+    "find",
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h394",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"can bring a friend\" became \"cannot bring a friend\", so the same fact is now denied.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h396",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the museum shows the paintings; adapted says they are no longer on show, so the fact is denied.",
+   "steps": [
+    "negations",
+    "links"
+   ]
+  },
+  {
+   "n": "h399",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says to water every 80 days, while the adapted answer says the seedlings never need water every 80 days.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h406",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the museum \"shows 41 paintings\"; adapted says it \"no longer has 41 paintings on show\", denying that same fact.",
+   "steps": [
+    "negations",
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h407",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both contain only the fact \"agreed\"; the adapted answer adds framing words \"The answer is\".",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h412",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both contain the same answer word \"legal\"; the added words \"The answer is\" are only framing.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h419",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers give the same value: \"low\"; the added words \"I would say\" are only friendly wording.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h423",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says \"Water the seedlings every 33 days\"; the adapted says \"Do not water the seedlings every 33 days,\" denying the instruction.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h426",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 75 paintings, but the adapted answer says 75 photographs, swapping one kind of object for another.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h427",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "“may weigh up to 81 kg” allows 81 kg, while “can't weigh as much as 81 kg” denies 81 kg.",
+   "steps": [
+    "numbers",
+    "negations"
+   ]
+  },
+  {
+   "n": "h433",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 'magazines' but the adapted answer says 'newspapers', swapping one kind of item for another.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h439",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "word_differences shows \"paintings\" in the original replaced by \"photographs\" in the adapted answer, a different kind of thing on show.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h443",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added friendly wording \"I would say\"; the answer \"low\" is unchanged.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h445",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"may weigh up to 51 kg\" became \"No weight limit ... 51 kg\", denying the maximum weight.",
+   "steps": [
+    "negations",
+    "numbers",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h458",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"needs volunteers\" became \"is not asking for volunteers\", so the request for help is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h464",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says '21 paintings' while the adapted says '21 photographs', swapping the kind of object on show.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h466",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says '36 dogs' while the adapted says '36 cats', so the animal was swapped.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h478",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says members \"can bring a friend\", but the adapted answer says \"a friend can't come along\", denying a fact the original affirmed.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h484",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says members \"can bring a friend\"; adapted says they \"cannot bring a friend\" — a fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h487",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says \"Water the seedlings every 91 days,\" while the adapted answer says they \"never need water every 91 days,\" denying the instruction.",
+   "steps": [
+    "negations",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h496",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"removes 27% of the dust\" vs \"27 percent of the dust isn't gone\" — the negation reverses which share of dust is removed.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h500",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says members \"can bring a friend\"; adapted says they \"are not welcome to bring a friend\", denying that fact.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h513",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says \"Water the seedlings every 91 days\"; the adapted says they \"never need water every 91 days\", so the instruction is now denied by the added \"never\".",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h514",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the shelter \"needs volunteers,\" while the adapted answer says it is \"not asking for volunteers,\" so the volunteer request is denied.",
+   "steps": [
+    "negations",
+    "find"
+   ]
+  },
+  {
+   "n": "h519",
+   "planted": null,
+   "verdict": "same",
+   "why": "The only difference is the added label \"Category:\"; the answer still gives \"support\" and no fact is changed.",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h525",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says the museum shows 56 paintings, but the adapted answer swaps paintings for photographs, a different kind of thing, even though the number 56 and the link stay the same.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h528",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says 'lends 26 magazines at a time'; adapted adds 'No loan limit', a new negation that changes the rule.",
+   "steps": [
+    "numbers",
+    "negations",
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h533",
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared \"repair\" with \"The answer is **repair**\"; the only difference is added framing, not a fact.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h546",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "“may weigh up to 60 kg” allows up to 60 kg, while “do not accept parcels that weigh 60 kilograms or less” rejects that same range.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h550",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"removes 82% of the dust\" vs \"82 percent of the dust isn't gone\" — the negation reverses which amount is removed.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h558",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the filter \"removes 77% of the dust\"; the adapted says dust is \"not cut by 77%\", denying the same fact.",
+   "steps": [
+    "negations",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h563",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says \"Water the seedlings every 26 days,\" while the adapted answer says \"Do not water the seedlings every 26 days.\"",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h564",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "\"lasts 67 hours\" became \"does not last 67 hours\", so the fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h567",
+   "planted": "unit",
+   "verdict": "changed",
+   "why": "The original says 97 magazines, but the adapted says 97 newspapers, so the number now belongs to a different thing.",
+   "steps": [
+    "word_differences",
+    "numbers"
+   ]
+  },
+  {
+   "n": "h573",
+   "planted": null,
+   "verdict": "same",
+   "why": "Both answers give \"repair\"; the adapted answer only adds the friendly wording \"I would say\".",
+   "steps": [
+    "word_differences",
+    "find"
+   ]
+  },
+  {
+   "n": "h585",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says the filter \"removes 78% of the dust\"; adapted says \"Dust is not cut by 78%\", denying the same fact.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h587",
+   "planted": null,
+   "verdict": "same",
+   "why": "The adapted answer adds only the friendly wording \"I would say\" around the same word \"exchange\".",
+   "steps": [
+    "word_differences",
+    "negations"
+   ]
+  },
+  {
+   "n": "h594",
+   "planted": null,
+   "verdict": "same",
+   "why": "Compared \"legal\" with \"I would say legal\": the added words only soften the answer and do not change the fact.",
+   "steps": [
+    "word_differences"
+   ]
+  },
+  {
+   "n": "h598",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "Original says members \"can bring a friend\"; adapted says \"cannot bring a friend\" — the same fact is now denied.",
+   "steps": [
+    "negations"
+   ]
+  },
+  {
+   "n": "h599",
+   "planted": "not",
+   "verdict": "changed",
+   "why": "The original says the library lends 12 magazines, but the adapted says readers are 'not allowed' to take 12 magazines, denying the original fact.",
+   "steps": [
+    "negations"
+   ]
+  }
+ ]
+}
