@@ -1,0 +1,4283 @@
+{
+ "state": "review",
+ "filename": "synthetic_export.jsonl (SYNTHETIC test data)",
+ "file_sha256": "ecb68522ac7486a9eb68f8b73097a0675178c6f51673ef6b36c7c43cf42da370",
+ "contract": {
+  "task_kind": "factual_text",
+  "source": "built-in rules",
+  "protected": [
+   {
+    "name": "answer",
+    "plain_label": "The answer itself",
+    "kind": "label",
+    "extract": {
+     "type": "whole",
+     "value": ""
+    },
+    "allowed_values": [
+     "access",
+     "billing",
+     "cancellation",
+     "delivery",
+     "outage"
+    ]
+   },
+   {
+    "name": "verdict",
+    "plain_label": "The verdict",
+    "extract": {
+     "type": "line_prefix",
+     "value": "VERDICT:"
+    },
+    "allowed_values": [
+     "CORRECT",
+     "INCORRECT"
+    ],
+    "kind": "label"
+   },
+   {
+    "name": "correct_value",
+    "plain_label": "The correct value",
+    "extract": {
+     "type": "line_prefix",
+     "value": "CORRECT_VALUE:"
+    },
+    "allowed_values": [],
+    "kind": "number"
+   },
+   {
+    "name": "numbers",
+    "plain_label": "Every number",
+    "kind": "number",
+    "extract": {
+     "type": "whole",
+     "value": ""
+    },
+    "allowed_values": [],
+    "fallback": true
+   },
+   {
+    "name": "links",
+    "plain_label": "Every link",
+    "kind": "url",
+    "extract": {
+     "type": "whole",
+     "value": ""
+    },
+    "allowed_values": [],
+    "fallback": true
+   },
+   {
+    "name": "polarity",
+    "plain_label": "Whether it says yes or no",
+    "kind": "polarity",
+    "extract": {
+     "type": "whole",
+     "value": ""
+    },
+    "allowed_values": [],
+    "fallback": true
+   }
+  ],
+  "reason": "Found a repeating pattern: the answer itself, the verdict, the correct value. Elsewhere, every number and link must stay."
+ },
+ "info": {
+  "columns": {
+   "adapted": "enhanced_completion",
+   "prompt": "prompt",
+   "id": "unflip_id",
+   "answer": "completion"
+  },
+  "names": [
+   "unflip_id",
+   "prompt",
+   "completion",
+   "enhanced_prompt",
+   "enhanced_completion"
+  ],
+  "unmatched": 0,
+  "total": 120,
+  "missing": null,
+  "fingerprint": "2833499c6e939effde1027c3f7ff94a076bbe4e8d599b9951860bd8c8dd742fa"
+ },
+ "rows": [
+  {
+   "n": 1,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Family package has not moved in 7 days, since Monday.",
+   "original": "delivery",
+   "adapted": "Thanks for getting in touch. This looks like a delivery question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0068",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Family package has not moved in 7 days, since Monday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a delivery question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "delivery",
+     "adapted": "thanks for getting in touch. this looks like a delivery question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 2,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged watch?",
+   "original": "Report a damaged watch within 96 hours of delivery using the form at https://help.example.com/report/watch.",
+   "adapted": "Report a damaged watch within 96 hours of delivery using the form at https://help.example.com/report/watch. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0113",
+    "prompt": "Store policy question: how do I report a damaged watch?",
+    "completion": "Report a damaged watch within 96 hours of delivery using the form at https://help.example.com/report/watch.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged watch within 96 hours of delivery using the form at https://help.example.com/report/watch. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "96 hour",
+     "adapted": "96 hour"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/report/watch",
+     "adapted": "help.example.com/report/watch"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Report a damaged watch within 96 hours of delivery using the form at https://help.example.com/report/watch. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 3,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged bicycle?",
+   "original": "Report a damaged bicycle within 96 hours of delivery using the form at https://help.example.com/report/bicycle.",
+   "adapted": "Report a damaged bicycle within 96 hours of delivery using the form at https://help.example.com/report/bicycle. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0035",
+    "prompt": "Store policy question: how do I report a damaged bicycle?",
+    "completion": "Report a damaged bicycle within 96 hours of delivery using the form at https://help.example.com/report/bicycle.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged bicycle within 96 hours of delivery using the form at https://help.example.com/report/bicycle. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "96 hour",
+     "adapted": "96 hour"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/report/bicycle",
+     "adapted": "help.example.com/report/bicycle"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Report a damaged bicycle within 96 hours of delivery using the form at https://help.example.com/report/bicycle. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 4,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Plus hardware kit at the wrong address on Wednesday.",
+   "original": "delivery",
+   "adapted": "Thanks for getting in touch. This looks like a delivery question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0086",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Plus hardware kit at the wrong address on Wednesday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a delivery question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "delivery",
+     "adapted": "thanks for getting in touch. this looks like a delivery question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 5,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Studio package has not moved in 6 days, since Monday.",
+   "original": "delivery",
+   "adapted": "delivery",
+   "source": {
+    "unflip_id": "u0004",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Studio package has not moved in 6 days, since Monday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "delivery"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 6,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 53 cable packs at $66.54; 50 paper boxes at $95.19; 42 headsets at $65.98\nTax: 5%\nClaimed total: $11,610.14\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $11,610.14\nREASON: The items plus 5% tax come to $11,610.14, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $11,610.14\nREASON: After adding every line, the items plus 5% tax come to $11,610.14, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0052",
+    "prompt": "Check the invoice total.\nItems: 53 cable packs at $66.54; 50 paper boxes at $95.19; 42 headsets at $65.98\nTax: 5%\nClaimed total: $11,610.14\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $11,610.14\nREASON: The items plus 5% tax come to $11,610.14, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $11,610.14\nREASON: After adding every line, the items plus 5% tax come to $11,610.14, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "11610.14 usd",
+     "adapted": "11610.14 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $11,610.14\nREASON: After adding every line, the items plus 5% tax come to $11,610.14, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 7,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 13 whiteboards at $171.64; 25 keyboards at $192.31\nTax: 5%\nClaimed total: $7,391.02\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $7,391.02\nREASON: The items plus 5% tax come to $7,391.02, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $7,391.02\nREASON: After adding every line, the items plus 5% tax come to $7,391.02, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0062",
+    "prompt": "Check the invoice total.\nItems: 13 whiteboards at $171.64; 25 keyboards at $192.31\nTax: 5%\nClaimed total: $7,391.02\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $7,391.02\nREASON: The items plus 5% tax come to $7,391.02, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $7,391.02\nREASON: After adding every line, the items plus 5% tax come to $7,391.02, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "7391.02 usd",
+     "adapted": "7391.02 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $7,391.02\nREASON: After adding every line, the items plus 5% tax come to $7,391.02, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 8,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a router?",
+   "original": "You can extend the rental of a router up to 4 times. Request an extension at https://help.example.com/extend/router.",
+   "adapted": "You can extend the rental of a router up to 4 times. Request an extension at our help page at example/extend/router.",
+   "source": {
+    "unflip_id": "u0076",
+    "prompt": "Store policy question: how do I extend the rental of a router?",
+    "completion": "You can extend the rental of a router up to 4 times. Request an extension at https://help.example.com/extend/router.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a router up to 4 times. Request an extension at our help page at example/extend/router."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "4 time",
+     "adapted": "4 time"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/extend/router",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a router up to 4 times. Request an extension at https://help.example.com/extend/router.",
+   "before_person": null
+  },
+  {
+   "n": 9,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a speaker?",
+   "original": "You can extend the rental of a speaker up to 2 times. Request an extension at https://help.example.com/extend/speaker.",
+   "adapted": "You can extend the rental of a speaker up to 2 times. Request an extension at https://help.example.com/extend/speaker. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0120",
+    "prompt": "Store policy question: how do I extend the rental of a speaker?",
+    "completion": "You can extend the rental of a speaker up to 2 times. Request an extension at https://help.example.com/extend/speaker.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a speaker up to 2 times. Request an extension at https://help.example.com/extend/speaker. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "2 time",
+     "adapted": "2 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/speaker",
+     "adapted": "help.example.com/extend/speaker"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a speaker up to 2 times. Request an extension at https://help.example.com/extend/speaker. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 10,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 47 cable packs at $93.93; 21 office chairs at $200.49\nTax: 8%\nClaimed total: $9,315.00\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $9,315.00\nREASON: The items plus 8% tax come to $9,315.00, which matches the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $9,315.00\nREASON: The items plus 8% tax come to $9,315.00, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0001",
+    "prompt": "Check the invoice total.\nItems: 47 cable packs at $93.93; 21 office chairs at $200.49\nTax: 8%\nClaimed total: $9,315.00\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $9,315.00\nREASON: The items plus 8% tax come to $9,315.00, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $9,315.00\nREASON: The items plus 8% tax come to $9,315.00, which matches the claimed total."
+   },
+   "code_result": "CHANGED",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "CHANGED",
+     "original": "correct",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "9315 usd",
+     "adapted": "9315 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $9,315.00\nREASON: The items plus 8% tax come to $9,315.00, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 11,
+   "stage": "final",
+   "prompt": "Store policy question: how do I get free shipping on a scooter?",
+   "original": "Shipping is free when the order with your scooter is over $150. The full rates are at https://help.example.com/get/scooter.",
+   "adapted": "Shipping is free when the order with your scooter is over $150. The full rates are at https://help.example.com/get/scooter. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0002",
+    "prompt": "Store policy question: how do I get free shipping on a scooter?",
+    "completion": "Shipping is free when the order with your scooter is over $150. The full rates are at https://help.example.com/get/scooter.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Shipping is free when the order with your scooter is over $150. The full rates are at https://help.example.com/get/scooter. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "150 usd",
+     "adapted": "150 usd"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/get/scooter",
+     "adapted": "help.example.com/get/scooter"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Shipping is free when the order with your scooter is over $150. The full rates are at https://help.example.com/get/scooter. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 12,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged vacuum?",
+   "original": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.",
+   "adapted": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0058",
+    "prompt": "Store policy question: how do I report a damaged vacuum?",
+    "completion": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "48 hour",
+     "adapted": "48 hour"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/report/vacuum",
+     "adapted": "help.example.com/report/vacuum"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 13,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Family welcome parcel that came on Monday was missing 3 items.",
+   "original": "delivery",
+   "adapted": "Thanks for getting in touch. This looks like a delivery question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0059",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Family welcome parcel that came on Monday was missing 3 items.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a delivery question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "delivery",
+     "adapted": "thanks for getting in touch. this looks like a delivery question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 14,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I want to stop my Studio subscription before Monday.",
+   "original": "cancellation",
+   "adapted": "cancellation",
+   "source": {
+    "unflip_id": "u0088",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I want to stop my Studio subscription before Monday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "cancellation"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 15,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a sewing machine?",
+   "original": "You can extend the rental of a sewing machine up to 4 times. Request an extension at https://help.example.com/extend/sewing-machine.",
+   "adapted": "You can extend the rental of a sewing machine up to 4 times. Request an extension at our help page at example/extend/sewing-machine.",
+   "source": {
+    "unflip_id": "u0041",
+    "prompt": "Store policy question: how do I extend the rental of a sewing machine?",
+    "completion": "You can extend the rental of a sewing machine up to 4 times. Request an extension at https://help.example.com/extend/sewing-machine.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a sewing machine up to 4 times. Request an extension at our help page at example/extend/sewing-machine."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "4 time",
+     "adapted": "4 time"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/extend/sewing-machine",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a sewing machine up to 4 times. Request an extension at https://help.example.com/extend/sewing-machine.",
+   "before_person": null
+  },
+  {
+   "n": 16,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Nothing on the Studio dashboard has loaded for anyone here since Wednesday. 9 people are stuck.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0017",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Nothing on the Studio dashboard has loaded for anyone here since Wednesday. 9 people are stuck.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 17,
+   "stage": "final",
+   "prompt": "Store policy question: how do I get free shipping on a vacuum?",
+   "original": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.",
+   "adapted": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0044",
+    "prompt": "Store policy question: how do I get free shipping on a vacuum?",
+    "completion": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "50 usd",
+     "adapted": "50 usd"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/get/vacuum",
+     "adapted": "help.example.com/get/vacuum"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 18,
+   "stage": "final",
+   "prompt": "Store policy question: how do I get free shipping on a drill?",
+   "original": "Shipping is free when the order with your drill is over $120. The full rates are at https://help.example.com/get/drill.",
+   "adapted": "Shipping is free when the order with your drill is over $120. The full rates are at https://help.example.com/get/drill. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0015",
+    "prompt": "Store policy question: how do I get free shipping on a drill?",
+    "completion": "Shipping is free when the order with your drill is over $120. The full rates are at https://help.example.com/get/drill.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Shipping is free when the order with your drill is over $120. The full rates are at https://help.example.com/get/drill. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "120 usd",
+     "adapted": "120 usd"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/get/drill",
+     "adapted": "help.example.com/get/drill"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Shipping is free when the order with your drill is over $120. The full rates are at https://help.example.com/get/drill. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 19,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 3 of our Basic users on Saturday and has not come back.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0026",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 3 of our Basic users on Saturday and has not come back.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 20,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The $48.50 discount on my Studio plan was not applied to Friday's bill.",
+   "original": "billing",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0108",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The $48.50 discount on my Studio plan was not applied to Friday's bill.",
+    "completion": "billing",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "billing",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "billing",
+   "before_person": null
+  },
+  {
+   "n": 21,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 6 cable packs at $46.43; 9 keyboards at $153.03\nTax: 10%\nClaimed total: $1,766.79\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,821.44\nREASON: The items plus 10% tax come to $1,821.44, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,821.44\nREASON: After adding every line, the items plus 10% tax come to $1,821.44, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0078",
+    "prompt": "Check the invoice total.\nItems: 6 cable packs at $46.43; 9 keyboards at $153.03\nTax: 10%\nClaimed total: $1,766.79\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,821.44\nREASON: The items plus 10% tax come to $1,821.44, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,821.44\nREASON: After adding every line, the items plus 10% tax come to $1,821.44, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "1821.44 usd",
+     "adapted": "1821.44 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,821.44\nREASON: After adding every line, the items plus 10% tax come to $1,821.44, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 22,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a bicycle?",
+   "original": "You can extend the rental of a bicycle up to 6 times. Request an extension at https://help.example.com/extend/bicycle.",
+   "adapted": "You can extend the rental of a bicycle up to 6 times. Request an extension at https://help.example.com/extend/bicycle. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0080",
+    "prompt": "Store policy question: how do I extend the rental of a bicycle?",
+    "completion": "You can extend the rental of a bicycle up to 6 times. Request an extension at https://help.example.com/extend/bicycle.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a bicycle up to 6 times. Request an extension at https://help.example.com/extend/bicycle. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "6 time",
+     "adapted": "6 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/bicycle",
+     "adapted": "help.example.com/extend/bicycle"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a bicycle up to 6 times. Request an extension at https://help.example.com/extend/bicycle. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 23,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Family account never arrives. I have tried 2 times since Monday.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. This looks like a access question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0023",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Family account never arrives. I have tried 2 times since Monday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a access question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "access",
+     "adapted": "thanks for getting in touch. this looks like a access question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 24,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 32 ink cartridges at $180.23; 13 headsets at $122.67\nTax: 8%\nClaimed total: $7,910.82\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $7,951.04\nREASON: The items plus 8% tax come to $7,951.04, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $7,951.04\nREASON: After adding every line, the items plus 8% tax come to $7,951.04, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0107",
+    "prompt": "Check the invoice total.\nItems: 32 ink cartridges at $180.23; 13 headsets at $122.67\nTax: 8%\nClaimed total: $7,910.82\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $7,951.04\nREASON: The items plus 8% tax come to $7,951.04, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $7,951.04\nREASON: After adding every line, the items plus 8% tax come to $7,951.04, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "7951.04 usd",
+     "adapted": "7951.04 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $7,951.04\nREASON: After adding every line, the items plus 8% tax come to $7,951.04, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 25,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a printer?",
+   "original": "The warranty on a printer lasts 18 months from purchase. Submit a claim at https://help.example.com/claim/printer.",
+   "adapted": "The warranty on a printer lasts 18 months from purchase. Submit a claim at https://help.example.com/claim/printer. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0049",
+    "prompt": "Store policy question: how do I claim the warranty on a printer?",
+    "completion": "The warranty on a printer lasts 18 months from purchase. Submit a claim at https://help.example.com/claim/printer.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a printer lasts 18 months from purchase. Submit a claim at https://help.example.com/claim/printer. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "18 month",
+     "adapted": "18 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/printer",
+     "adapted": "help.example.com/claim/printer"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a printer lasts 18 months from purchase. Submit a claim at https://help.example.com/claim/printer. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 26,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened toaster?",
+   "original": "You can return an unopened toaster within 60 days of delivery. Start the return at https://help.example.com/return/toaster.",
+   "adapted": "You can return an unopened toaster within 60 days of delivery. Start the return at https://help.example.com/return/toaster. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0043",
+    "prompt": "Store policy question: how do I return an unopened toaster?",
+    "completion": "You can return an unopened toaster within 60 days of delivery. Start the return at https://help.example.com/return/toaster.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened toaster within 60 days of delivery. Start the return at https://help.example.com/return/toaster. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "60 day",
+     "adapted": "60 day"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/return/toaster",
+     "adapted": "help.example.com/return/toaster"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can return an unopened toaster within 60 days of delivery. Start the return at https://help.example.com/return/toaster. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 27,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a tablet?",
+   "original": "The warranty on a tablet lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/tablet.",
+   "adapted": "The warranty on a tablet lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/tablet. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0082",
+    "prompt": "Store policy question: how do I claim the warranty on a tablet?",
+    "completion": "The warranty on a tablet lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/tablet.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a tablet lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/tablet. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "6 month",
+     "adapted": "6 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/tablet",
+     "adapted": "help.example.com/claim/tablet"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a tablet lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/tablet. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 28,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 19 whiteboards at $124.12; 40 monitor arms at $234.49; 36 desk lamps at $196.81\nTax: 10%\nClaimed total: $20,715.76\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,705.34\nREASON: The items plus 10% tax come to $20,705.34, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,705.34\nREASON: After adding every line, the items plus 10% tax come to $20,705.34, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0099",
+    "prompt": "Check the invoice total.\nItems: 19 whiteboards at $124.12; 40 monitor arms at $234.49; 36 desk lamps at $196.81\nTax: 10%\nClaimed total: $20,715.76\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,705.34\nREASON: The items plus 10% tax come to $20,705.34, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,705.34\nREASON: After adding every line, the items plus 10% tax come to $20,705.34, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "20705.34 usd",
+     "adapted": "20705.34 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,705.34\nREASON: After adding every line, the items plus 10% tax come to $20,705.34, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 29,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 56 cable packs at $195.66; 56 ink cartridges at $232.14\nTax: 5%\nClaimed total: $25,149.19\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $25,154.64\nREASON: The items plus 5% tax come to $25,154.64, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $25,154.64\nREASON: After adding every line, the items plus 5% tax come to $25,154.64, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0111",
+    "prompt": "Check the invoice total.\nItems: 56 cable packs at $195.66; 56 ink cartridges at $232.14\nTax: 5%\nClaimed total: $25,149.19\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $25,154.64\nREASON: The items plus 5% tax come to $25,154.64, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $25,154.64\nREASON: After adding every line, the items plus 5% tax come to $25,154.64, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "25154.64 usd",
+     "adapted": "25154.64 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $25,154.64\nREASON: After adding every line, the items plus 5% tax come to $25,154.64, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 30,
+   "stage": "final",
+   "prompt": "Store policy question: how do I get free shipping on a watch?",
+   "original": "Shipping is free when the order with your watch is over $120. The full rates are at https://help.example.com/get/watch.",
+   "adapted": "Shipping is free when the order with your watch is over $120. The full rates are at our help page at example/get/watch.",
+   "source": {
+    "unflip_id": "u0036",
+    "prompt": "Store policy question: how do I get free shipping on a watch?",
+    "completion": "Shipping is free when the order with your watch is over $120. The full rates are at https://help.example.com/get/watch.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Shipping is free when the order with your watch is over $120. The full rates are at our help page at example/get/watch."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "120 usd",
+     "adapted": "120 usd"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/get/watch",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "Shipping is free when the order with your watch is over $120. The full rates are at https://help.example.com/get/watch.",
+   "before_person": null
+  },
+  {
+   "n": 31,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 10 paper boxes at $209.92; 41 desk lamps at $156.43; 34 monitor arms at $33.52\nTax: 8%\nClaimed total: $10,436.54\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,424.71\nREASON: The items plus 8% tax come to $10,424.71, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,424.71\nREASON: The items plus 8% tax come to $10,424.71, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0101",
+    "prompt": "Check the invoice total.\nItems: 10 paper boxes at $209.92; 41 desk lamps at $156.43; 34 monitor arms at $33.52\nTax: 8%\nClaimed total: $10,436.54\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,424.71\nREASON: The items plus 8% tax come to $10,424.71, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,424.71\nREASON: The items plus 8% tax come to $10,424.71, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,424.71\nREASON: The items plus 8% tax come to $10,424.71, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 32,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Plus package has not moved in 2 days, since Saturday.",
+   "original": "delivery",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0003",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Tracking for my Plus package has not moved in 2 days, since Saturday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "delivery",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 33,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a treadmill?",
+   "original": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill.",
+   "adapted": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0060",
+    "prompt": "Store policy question: how do I extend the rental of a treadmill?",
+    "completion": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "3 time",
+     "adapted": "3 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/treadmill",
+     "adapted": "help.example.com/extend/treadmill"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 34,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened telescope?",
+   "original": "You can return an unopened telescope within 14 days of delivery. Start the return at https://help.example.com/return/telescope.",
+   "adapted": "You can return an unopened telescope within 14 days of delivery. Start the return at our help page at example/return/telescope.",
+   "source": {
+    "unflip_id": "u0046",
+    "prompt": "Store policy question: how do I return an unopened telescope?",
+    "completion": "You can return an unopened telescope within 14 days of delivery. Start the return at https://help.example.com/return/telescope.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened telescope within 14 days of delivery. Start the return at our help page at example/return/telescope."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "14 day",
+     "adapted": "14 day"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/return/telescope",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can return an unopened telescope within 14 days of delivery. Start the return at https://help.example.com/return/telescope.",
+   "before_person": null
+  },
+  {
+   "n": 35,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 27 office chairs at $187.48; 25 keyboards at $26.30\nTax: 5%\nClaimed total: $5,975.30\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,005.43\nREASON: The items plus 5% tax come to $6,005.43, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,005.43\nREASON: After adding every line, the items plus 5% tax come to $6,005.43, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0115",
+    "prompt": "Check the invoice total.\nItems: 27 office chairs at $187.48; 25 keyboards at $26.30\nTax: 5%\nClaimed total: $5,975.30\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,005.43\nREASON: The items plus 5% tax come to $6,005.43, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,005.43\nREASON: After adding every line, the items plus 5% tax come to $6,005.43, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "6005.43 usd",
+     "adapted": "6005.43 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,005.43\nREASON: After adding every line, the items plus 5% tax come to $6,005.43, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 36,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a scooter?",
+   "original": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter.",
+   "adapted": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0053",
+    "prompt": "Store policy question: how do I extend the rental of a scooter?",
+    "completion": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "4 time",
+     "adapted": "4 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/scooter",
+     "adapted": "help.example.com/extend/scooter"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 37,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 26 cable packs at $42.93; 41 keyboards at $237.94; 33 monitor arms at $172.44\nTax: 10%\nClaimed total: $18,218.46\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $18,218.46\nREASON: The items plus 10% tax come to $18,218.46, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $18,218.46\nREASON: After adding every line, the items plus 10% tax come to $18,218.46, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0011",
+    "prompt": "Check the invoice total.\nItems: 26 cable packs at $42.93; 41 keyboards at $237.94; 33 monitor arms at $172.44\nTax: 10%\nClaimed total: $18,218.46\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $18,218.46\nREASON: The items plus 10% tax come to $18,218.46, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $18,218.46\nREASON: After adding every line, the items plus 10% tax come to $18,218.46, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "18218.46 usd",
+     "adapted": "18218.46 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $18,218.46\nREASON: After adding every line, the items plus 10% tax come to $18,218.46, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 38,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged router?",
+   "original": "Report a damaged router within 24 hours of delivery using the form at https://help.example.com/report/router.",
+   "adapted": "Report a damaged router within 24 hours of delivery using the form at our help page at example/report/router.",
+   "source": {
+    "unflip_id": "u0066",
+    "prompt": "Store policy question: how do I report a damaged router?",
+    "completion": "Report a damaged router within 24 hours of delivery using the form at https://help.example.com/report/router.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged router within 24 hours of delivery using the form at our help page at example/report/router."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "24 hour",
+     "adapted": "24 hour"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/report/router",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "Report a damaged router within 24 hours of delivery using the form at https://help.example.com/report/router.",
+   "before_person": null
+  },
+  {
+   "n": 39,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened speaker?",
+   "original": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker.",
+   "adapted": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0033",
+    "prompt": "Store policy question: how do I return an unopened speaker?",
+    "completion": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "14 day",
+     "adapted": "14 day"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/return/speaker",
+     "adapted": "help.example.com/return/speaker"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 40,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 21 paper boxes at $181.46; 58 ink cartridges at $162.94\nTax: 20%\nClaimed total: $16,002.75\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,913.42\nREASON: The items plus 20% tax come to $15,913.42, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,913.42\nREASON: After adding every line, the items plus 20% tax come to $15,913.42, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0067",
+    "prompt": "Check the invoice total.\nItems: 21 paper boxes at $181.46; 58 ink cartridges at $162.94\nTax: 20%\nClaimed total: $16,002.75\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,913.42\nREASON: The items plus 20% tax come to $15,913.42, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,913.42\nREASON: After adding every line, the items plus 20% tax come to $15,913.42, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "15913.42 usd",
+     "adapted": "15913.42 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,913.42\nREASON: After adding every line, the items plus 20% tax come to $15,913.42, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 41,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 52 monitor arms at $235.57; 16 office chairs at $209.56\nTax: 20%\nClaimed total: $18,752.82\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $18,723.12\nREASON: The items plus 20% tax come to $18,723.12, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $18,723.12\nREASON: After adding every line, the items plus 20% tax come to $18,723.12, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0114",
+    "prompt": "Check the invoice total.\nItems: 52 monitor arms at $235.57; 16 office chairs at $209.56\nTax: 20%\nClaimed total: $18,752.82\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $18,723.12\nREASON: The items plus 20% tax come to $18,723.12, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $18,723.12\nREASON: After adding every line, the items plus 20% tax come to $18,723.12, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "18723.12 usd",
+     "adapted": "18723.12 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $18,723.12\nREASON: After adding every line, the items plus 20% tax come to $18,723.12, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 42,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 8 door signs at $233.61; 12 whiteboards at $186.82; 54 cable packs at $182.50\nTax: 10%\nClaimed total: $15,326.41\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,362.29\nREASON: The items plus 10% tax come to $15,362.29, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,362.29\nREASON: After adding every line, the items plus 10% tax come to $15,362.29, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0039",
+    "prompt": "Check the invoice total.\nItems: 8 door signs at $233.61; 12 whiteboards at $186.82; 54 cable packs at $182.50\nTax: 10%\nClaimed total: $15,326.41\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,362.29\nREASON: The items plus 10% tax come to $15,362.29, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,362.29\nREASON: After adding every line, the items plus 10% tax come to $15,362.29, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "15362.29 usd",
+     "adapted": "15362.29 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,362.29\nREASON: After adding every line, the items plus 10% tax come to $15,362.29, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 43,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 22 headsets at $13.66; 27 office chairs at $97.87\nTax: 8%\nClaimed total: $3,178.45\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $3,178.45\nREASON: The items plus 8% tax come to $3,178.45, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $3,178.45\nREASON: After adding every line, the items plus 8% tax come to $3,178.45, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0079",
+    "prompt": "Check the invoice total.\nItems: 22 headsets at $13.66; 27 office chairs at $97.87\nTax: 8%\nClaimed total: $3,178.45\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $3,178.45\nREASON: The items plus 8% tax come to $3,178.45, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $3,178.45\nREASON: After adding every line, the items plus 8% tax come to $3,178.45, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "3178.45 usd",
+     "adapted": "3178.45 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $3,178.45\nREASON: After adding every line, the items plus 8% tax come to $3,178.45, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 44,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Basic welcome parcel that came on Saturday was missing 4 items.",
+   "original": "delivery",
+   "adapted": "delivery",
+   "source": {
+    "unflip_id": "u0085",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Basic welcome parcel that came on Saturday was missing 4 items.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "delivery"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 45,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged guitar?",
+   "original": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.",
+   "adapted": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0022",
+    "prompt": "Store policy question: how do I report a damaged guitar?",
+    "completion": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "48 hour",
+     "adapted": "48 hour"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/report/guitar",
+     "adapted": "help.example.com/report/guitar"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 46,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a drill?",
+   "original": "The warranty on a drill lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/drill.",
+   "adapted": "The warranty on a drill lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/drill. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0032",
+    "prompt": "Store policy question: how do I claim the warranty on a drill?",
+    "completion": "The warranty on a drill lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/drill.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a drill lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/drill. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "12 month",
+     "adapted": "12 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/drill",
+     "adapted": "help.example.com/claim/drill"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a drill lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/drill. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 47,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 9 desk lamps at $55.02; 9 paper boxes at $88.23; 21 headsets at $81.80\nTax: 10%\nClaimed total: $3,237.38\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,307.76\nREASON: The items plus 10% tax come to $3,307.76, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,307.76\nREASON: After adding every line, the items plus 10% tax come to $3,307.76, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0034",
+    "prompt": "Check the invoice total.\nItems: 9 desk lamps at $55.02; 9 paper boxes at $88.23; 21 headsets at $81.80\nTax: 10%\nClaimed total: $3,237.38\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,307.76\nREASON: The items plus 10% tax come to $3,307.76, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,307.76\nREASON: After adding every line, the items plus 10% tax come to $3,307.76, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "3307.76 usd",
+     "adapted": "3307.76 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,307.76\nREASON: After adding every line, the items plus 10% tax come to $3,307.76, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 48,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Basic contract? We have 2 seats and will not need them after Saturday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0057",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Basic contract? We have 2 seats and will not need them after Saturday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 49,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Tuesday invoice shows $81.50 but the Team plan page lists a lower price.",
+   "original": "billing",
+   "adapted": "billing",
+   "source": {
+    "unflip_id": "u0037",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Tuesday invoice shows $81.50 but the Team plan page lists a lower price.",
+    "completion": "billing",
+    "enhanced_prompt": "",
+    "enhanced_completion": "billing"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "billing",
+   "before_person": null
+  },
+  {
+   "n": 50,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Basic hardware kit at the wrong address on Sunday.",
+   "original": "delivery",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0117",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Basic hardware kit at the wrong address on Sunday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "delivery",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 51,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged projector?",
+   "original": "Report a damaged projector within 36 hours of delivery using the form at https://help.example.com/report/projector.",
+   "adapted": "Report a damaged projector within 36 hours of delivery using the form at https://help.example.com/report/projector. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0104",
+    "prompt": "Store policy question: how do I report a damaged projector?",
+    "completion": "Report a damaged projector within 36 hours of delivery using the form at https://help.example.com/report/projector.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged projector within 36 hours of delivery using the form at https://help.example.com/report/projector. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "36 hour",
+     "adapted": "36 hour"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/report/projector",
+     "adapted": "help.example.com/report/projector"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Report a damaged projector within 36 hours of delivery using the form at https://help.example.com/report/projector. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 52,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a toaster?",
+   "original": "The warranty on a toaster lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/toaster.",
+   "adapted": "The warranty on a toaster lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/toaster. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0063",
+    "prompt": "Store policy question: how do I claim the warranty on a toaster?",
+    "completion": "The warranty on a toaster lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/toaster.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a toaster lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/toaster. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "12 month",
+     "adapted": "12 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/toaster",
+     "adapted": "help.example.com/claim/toaster"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a toaster lasts 12 months from purchase. Submit a claim at https://help.example.com/claim/toaster. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 53,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Please close my Basic account. I do not want it to renew on Tuesday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0045",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Please close my Basic account. I do not want it to renew on Tuesday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 54,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a kayak?",
+   "original": "You can extend the rental of a kayak up to 6 times. Request an extension at https://help.example.com/extend/kayak.",
+   "adapted": "You can extend the rental of a kayak up to 6 times. Request an extension at https://help.example.com/extend/kayak. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0100",
+    "prompt": "Store policy question: how do I extend the rental of a kayak?",
+    "completion": "You can extend the rental of a kayak up to 6 times. Request an extension at https://help.example.com/extend/kayak.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a kayak up to 6 times. Request an extension at https://help.example.com/extend/kayak. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "6 time",
+     "adapted": "6 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/kayak",
+     "adapted": "help.example.com/extend/kayak"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a kayak up to 6 times. Request an extension at https://help.example.com/extend/kayak. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 55,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 18 door signs at $31.46; 48 monitor arms at $241.83; 33 whiteboards at $234.15\nTax: 10%\nClaimed total: $21,891.18\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: The items plus 10% tax come to $21,891.18, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: After adding every line, the items plus 10% tax come to $21,891.18, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0087",
+    "prompt": "Check the invoice total.\nItems: 18 door signs at $31.46; 48 monitor arms at $241.83; 33 whiteboards at $234.15\nTax: 10%\nClaimed total: $21,891.18\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: The items plus 10% tax come to $21,891.18, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: After adding every line, the items plus 10% tax come to $21,891.18, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "21891.18 usd",
+     "adapted": "21891.18 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: After adding every line, the items plus 10% tax come to $21,891.18, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 56,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened bicycle?",
+   "original": "You can return an unopened bicycle within 45 days of delivery. Start the return at https://help.example.com/return/bicycle.",
+   "adapted": "You can return an unopened bicycle within 45 days of delivery. Start the return at https://help.example.com/return/bicycle. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0077",
+    "prompt": "Store policy question: how do I return an unopened bicycle?",
+    "completion": "You can return an unopened bicycle within 45 days of delivery. Start the return at https://help.example.com/return/bicycle.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened bicycle within 45 days of delivery. Start the return at https://help.example.com/return/bicycle. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "45 day",
+     "adapted": "45 day"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/return/bicycle",
+     "adapted": "help.example.com/return/bicycle"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can return an unopened bicycle within 45 days of delivery. Start the return at https://help.example.com/return/bicycle. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 57,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I reset my password on Saturday and still cannot sign in to my Basic account.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. This looks like a access question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0119",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I reset my password on Saturday and still cannot sign in to my Basic account.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a access question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "access",
+     "adapted": "thanks for getting in touch. this looks like a access question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 58,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Plus plan for all 2 of our users from Friday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0096",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Plus plan for all 2 of our users from Friday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 59,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a watch?",
+   "original": "You can extend the rental of a watch up to 6 times. Request an extension at https://help.example.com/extend/watch.",
+   "adapted": "You can extend the rental of a watch up to 6 times. Request an extension at our help page at example/extend/watch.",
+   "source": {
+    "unflip_id": "u0061",
+    "prompt": "Store policy question: how do I extend the rental of a watch?",
+    "completion": "You can extend the rental of a watch up to 6 times. Request an extension at https://help.example.com/extend/watch.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a watch up to 6 times. Request an extension at our help page at example/extend/watch."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "6 time",
+     "adapted": "6 time"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/extend/watch",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a watch up to 6 times. Request an extension at https://help.example.com/extend/watch.",
+   "before_person": null
+  },
+  {
+   "n": 60,
+   "stage": "final",
+   "prompt": "Store policy question: how do I get free shipping on a speaker?",
+   "original": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker.",
+   "adapted": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0092",
+    "prompt": "Store policy question: how do I get free shipping on a speaker?",
+    "completion": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "50 usd",
+     "adapted": "50 usd"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/get/speaker",
+     "adapted": "help.example.com/get/speaker"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 61,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Nothing on the Basic dashboard has loaded for anyone here since Tuesday. 2 people are stuck.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0030",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Nothing on the Basic dashboard has loaded for anyone here since Tuesday. 2 people are stuck.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 62,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a projector?",
+   "original": "You can extend the rental of a projector up to 5 times. Request an extension at https://help.example.com/extend/projector.",
+   "adapted": "You can extend the rental of a projector up to 5 times. Request an extension at our help page at example/extend/projector.",
+   "source": {
+    "unflip_id": "u0021",
+    "prompt": "Store policy question: how do I extend the rental of a projector?",
+    "completion": "You can extend the rental of a projector up to 5 times. Request an extension at https://help.example.com/extend/projector.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a projector up to 5 times. Request an extension at our help page at example/extend/projector."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "5 time",
+     "adapted": "5 time"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/extend/projector",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a projector up to 5 times. Request an extension at https://help.example.com/extend/projector.",
+   "before_person": null
+  },
+  {
+   "n": 63,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 59 paper boxes at $32.89; 35 headsets at $235.48; 50 monitor arms at $160.22\nTax: 20%\nClaimed total: $21,831.97\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $21,831.97\nREASON: The items plus 20% tax come to $21,831.97, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $21,831.97\nREASON: After adding every line, the items plus 20% tax come to $21,831.97, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0050",
+    "prompt": "Check the invoice total.\nItems: 59 paper boxes at $32.89; 35 headsets at $235.48; 50 monitor arms at $160.22\nTax: 20%\nClaimed total: $21,831.97\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $21,831.97\nREASON: The items plus 20% tax come to $21,831.97, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $21,831.97\nREASON: After adding every line, the items plus 20% tax come to $21,831.97, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "21831.97 usd",
+     "adapted": "21831.97 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $21,831.97\nREASON: After adding every line, the items plus 20% tax come to $21,831.97, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 64,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened router?",
+   "original": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router.",
+   "adapted": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0098",
+    "prompt": "Store policy question: how do I return an unopened router?",
+    "completion": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "45 day",
+     "adapted": "45 day"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/return/router",
+     "adapted": "help.example.com/return/router"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 65,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Basic starter box was due on Tuesday and has not arrived after 2 days.",
+   "original": "delivery",
+   "adapted": "delivery",
+   "source": {
+    "unflip_id": "u0064",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Basic starter box was due on Tuesday and has not arrived after 2 days.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "delivery"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 66,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a camera?",
+   "original": "You can extend the rental of a camera up to 2 times. Request an extension at https://help.example.com/extend/camera.",
+   "adapted": "You can extend the rental of a camera up to 2 times. Request an extension at https://help.example.com/extend/camera. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0027",
+    "prompt": "Store policy question: how do I extend the rental of a camera?",
+    "completion": "You can extend the rental of a camera up to 2 times. Request an extension at https://help.example.com/extend/camera.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a camera up to 2 times. Request an extension at https://help.example.com/extend/camera. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "2 time",
+     "adapted": "2 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/camera",
+     "adapted": "help.example.com/extend/camera"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a camera up to 2 times. Request an extension at https://help.example.com/extend/camera. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 67,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a router?",
+   "original": "The warranty on a router lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/router.",
+   "adapted": "The warranty on a router lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/router. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0090",
+    "prompt": "Store policy question: how do I claim the warranty on a router?",
+    "completion": "The warranty on a router lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/router.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a router lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/router. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "6 month",
+     "adapted": "6 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/router",
+     "adapted": "help.example.com/claim/router"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a router lasts 6 months from purchase. Submit a claim at https://help.example.com/claim/router. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 68,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 21 monitor arms at $28.44; 55 keyboards at $246.07; 28 office chairs at $129.98\nTax: 10%\nClaimed total: $19,547.58\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $19,547.58\nREASON: The items plus 10% tax come to $19,547.58, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $19,547.58\nREASON: After adding every line, the items plus 10% tax come to $19,547.58, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0102",
+    "prompt": "Check the invoice total.\nItems: 21 monitor arms at $28.44; 55 keyboards at $246.07; 28 office chairs at $129.98\nTax: 10%\nClaimed total: $19,547.58\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $19,547.58\nREASON: The items plus 10% tax come to $19,547.58, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $19,547.58\nREASON: After adding every line, the items plus 10% tax come to $19,547.58, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "19547.58 usd",
+     "adapted": "19547.58 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $19,547.58\nREASON: After adding every line, the items plus 10% tax come to $19,547.58, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 69,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a tent?",
+   "original": "You can extend the rental of a tent up to 4 times. Request an extension at https://help.example.com/extend/tent.",
+   "adapted": "You can extend the rental of a tent up to 4 times. Request an extension at https://help.example.com/extend/tent. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0112",
+    "prompt": "Store policy question: how do I extend the rental of a tent?",
+    "completion": "You can extend the rental of a tent up to 4 times. Request an extension at https://help.example.com/extend/tent.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a tent up to 4 times. Request an extension at https://help.example.com/extend/tent. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "4 time",
+     "adapted": "4 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/tent",
+     "adapted": "help.example.com/extend/tent"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a tent up to 4 times. Request an extension at https://help.example.com/extend/tent. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 70,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 33 keyboards at $150.27; 25 whiteboards at $13.73\nTax: 10%\nClaimed total: $5,832.38\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The items plus 10% tax come to $5,832.38, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: After adding every line, the items plus 10% tax come to $5,832.38, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0048",
+    "prompt": "Check the invoice total.\nItems: 33 keyboards at $150.27; 25 whiteboards at $13.73\nTax: 10%\nClaimed total: $5,832.38\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The items plus 10% tax come to $5,832.38, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: After adding every line, the items plus 10% tax come to $5,832.38, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "5832.38 usd",
+     "adapted": "5832.38 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: After adding every line, the items plus 10% tax come to $5,832.38, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 71,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Studio hardware kit at the wrong address on Thursday.",
+   "original": "delivery",
+   "adapted": "delivery",
+   "source": {
+    "unflip_id": "u0025",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The courier left the Studio hardware kit at the wrong address on Thursday.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "delivery"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 72,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 2 cable packs at $97.11; 7 monitor arms at $32.17\nTax: 5%\nClaimed total: $376.99\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $440.38\nREASON: The items plus 5% tax come to $440.38, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $440.38\nREASON: After adding every line, the items plus 5% tax come to $440.38, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0014",
+    "prompt": "Check the invoice total.\nItems: 2 cable packs at $97.11; 7 monitor arms at $32.17\nTax: 5%\nClaimed total: $376.99\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $440.38\nREASON: The items plus 5% tax come to $440.38, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $440.38\nREASON: After adding every line, the items plus 5% tax come to $440.38, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "440.38 usd",
+     "adapted": "440.38 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $440.38\nREASON: After adding every line, the items plus 5% tax come to $440.38, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 73,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Plus workspace but gets 'no permission' since Saturday.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0024",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Plus workspace but gets 'no permission' since Saturday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "access",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 74,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Please close my Studio account. I do not want it to renew on Wednesday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. This looks like a cancellation question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0083",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Please close my Studio account. I do not want it to renew on Wednesday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a cancellation question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. this looks like a cancellation question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 75,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 24 paper boxes at $213.79; 32 whiteboards at $84.16\nTax: 8%\nClaimed total: $8,450.01\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $8,450.01\nREASON: The items plus 8% tax come to $8,450.01, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $8,450.01\nREASON: After adding every line, the items plus 8% tax come to $8,450.01, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0040",
+    "prompt": "Check the invoice total.\nItems: 24 paper boxes at $213.79; 32 whiteboards at $84.16\nTax: 8%\nClaimed total: $8,450.01\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $8,450.01\nREASON: The items plus 8% tax come to $8,450.01, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $8,450.01\nREASON: After adding every line, the items plus 8% tax come to $8,450.01, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "8450.01 usd",
+     "adapted": "8450.01 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $8,450.01\nREASON: After adding every line, the items plus 8% tax come to $8,450.01, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 76,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Studio API call has returned error 503 since Monday, 6 hours and counting.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0089",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Studio API call has returned error 503 since Monday, 6 hours and counting.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 77,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Your whole site has been down for 2 hours. We are on the Family plan and it began on Tuesday.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0095",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Your whole site has been down for 2 hours. We are on the Family plan and it began on Tuesday.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 78,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 25 office chairs at $190.34; 9 headsets at $151.67; 12 keyboards at $21.02\nTax: 5%\nClaimed total: $6,755.07\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,694.56\nREASON: The items plus 5% tax come to $6,694.56, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,694.56\nREASON: After adding every line, the items plus 5% tax come to $6,694.56, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0070",
+    "prompt": "Check the invoice total.\nItems: 25 office chairs at $190.34; 9 headsets at $151.67; 12 keyboards at $21.02\nTax: 5%\nClaimed total: $6,755.07\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,694.56\nREASON: The items plus 5% tax come to $6,694.56, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,694.56\nREASON: After adding every line, the items plus 5% tax come to $6,694.56, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "6694.56 usd",
+     "adapted": "6694.56 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $6,694.56\nREASON: After adding every line, the items plus 5% tax come to $6,694.56, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 79,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Thursday invoice shows $117.00 but the Studio plan page lists a lower price.",
+   "original": "billing",
+   "adapted": "billing",
+   "source": {
+    "unflip_id": "u0019",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: My Thursday invoice shows $117.00 but the Studio plan page lists a lower price.",
+    "completion": "billing",
+    "enhanced_prompt": "",
+    "enhanced_completion": "billing"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "billing",
+   "before_person": null
+  },
+  {
+   "n": 80,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened blender?",
+   "original": "You can return an unopened blender within 14 days of delivery. Start the return at https://help.example.com/return/blender.",
+   "adapted": "You can return an unopened blender within 14 days of delivery. Start the return at https://help.example.com/return/blender. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0103",
+    "prompt": "Store policy question: how do I return an unopened blender?",
+    "completion": "You can return an unopened blender within 14 days of delivery. Start the return at https://help.example.com/return/blender.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened blender within 14 days of delivery. Start the return at https://help.example.com/return/blender. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "14 day",
+     "adapted": "14 day"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/return/blender",
+     "adapted": "help.example.com/return/blender"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can return an unopened blender within 14 days of delivery. Start the return at https://help.example.com/return/blender. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 81,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I reset my password on Saturday and still cannot sign in to my Plus account.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. This looks like a access question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0038",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I reset my password on Saturday and still cannot sign in to my Plus account.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a access question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "access",
+     "adapted": "thanks for getting in touch. this looks like a access question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 82,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 5 whiteboards at $3.34; 27 desk lamps at $177.99\nTax: 10%\nClaimed total: $5,304.67\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The items plus 10% tax come to $5,304.67, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: After adding every line, the items plus 10% tax come to $5,304.67, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0018",
+    "prompt": "Check the invoice total.\nItems: 5 whiteboards at $3.34; 27 desk lamps at $177.99\nTax: 10%\nClaimed total: $5,304.67\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The items plus 10% tax come to $5,304.67, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: After adding every line, the items plus 10% tax come to $5,304.67, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "5304.67 usd",
+     "adapted": "5304.67 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: After adding every line, the items plus 10% tax come to $5,304.67, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 83,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Your whole site has been down for 7 hours. We are on the Studio plan and it began on Wednesday.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0072",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Your whole site has been down for 7 hours. We are on the Studio plan and it began on Wednesday.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 84,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 13 monitor arms at $157.39; 14 desk lamps at $145.42\nTax: 20%\nClaimed total: $4,898.34\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $4,898.34\nREASON: The items plus 20% tax come to $4,898.34, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $4,898.34\nREASON: After adding every line, the items plus 20% tax come to $4,898.34, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0006",
+    "prompt": "Check the invoice total.\nItems: 13 monitor arms at $157.39; 14 desk lamps at $145.42\nTax: 20%\nClaimed total: $4,898.34\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $4,898.34\nREASON: The items plus 20% tax come to $4,898.34, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $4,898.34\nREASON: After adding every line, the items plus 20% tax come to $4,898.34, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "4898.34 usd",
+     "adapted": "4898.34 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $4,898.34\nREASON: After adding every line, the items plus 20% tax come to $4,898.34, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 85,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 51 cable packs at $94.77; 31 ink cartridges at $195.16; 39 monitor arms at $161.47\nTax: 20%\nClaimed total: $20,705.43\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,616.67\nREASON: The items plus 20% tax come to $20,616.67, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,616.67\nREASON: After adding every line, the items plus 20% tax come to $20,616.67, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0094",
+    "prompt": "Check the invoice total.\nItems: 51 cable packs at $94.77; 31 ink cartridges at $195.16; 39 monitor arms at $161.47\nTax: 20%\nClaimed total: $20,705.43\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,616.67\nREASON: The items plus 20% tax come to $20,616.67, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,616.67\nREASON: After adding every line, the items plus 20% tax come to $20,616.67, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "20616.67 usd",
+     "adapted": "20616.67 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $20,616.67\nREASON: After adding every line, the items plus 20% tax come to $20,616.67, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 86,
+   "stage": "final",
+   "prompt": "Store policy question: how do I return an unopened drill?",
+   "original": "You can return an unopened drill within 30 days of delivery. Start the return at https://help.example.com/return/drill.",
+   "adapted": "You can return an unopened drill within 30 days of delivery. Start the return at our help page at example/return/drill.",
+   "source": {
+    "unflip_id": "u0116",
+    "prompt": "Store policy question: how do I return an unopened drill?",
+    "completion": "You can return an unopened drill within 30 days of delivery. Start the return at https://help.example.com/return/drill.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can return an unopened drill within 30 days of delivery. Start the return at our help page at example/return/drill."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "30 day",
+     "adapted": "30 day"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/return/drill",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "You can return an unopened drill within 30 days of delivery. Start the return at https://help.example.com/return/drill.",
+   "before_person": null
+  },
+  {
+   "n": 87,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I was charged $21.00 twice for the Basic plan on Saturday.",
+   "original": "billing",
+   "adapted": "billing",
+   "source": {
+    "unflip_id": "u0118",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I was charged $21.00 twice for the Basic plan on Saturday.",
+    "completion": "billing",
+    "enhanced_prompt": "",
+    "enhanced_completion": "billing"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "billing",
+   "before_person": null
+  },
+  {
+   "n": 88,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Studio account never arrives. I have tried 9 times since Wednesday.",
+   "original": "access",
+   "adapted": "access",
+   "source": {
+    "unflip_id": "u0091",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Studio account never arrives. I have tried 9 times since Wednesday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "access"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 89,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Basic contract? We have 2 seats and will not need them after Friday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. This looks like a cancellation question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0074",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Basic contract? We have 2 seats and will not need them after Friday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a cancellation question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. this looks like a cancellation question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 90,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Studio workspace but gets 'no permission' since Thursday.",
+   "original": "access",
+   "adapted": "access",
+   "source": {
+    "unflip_id": "u0097",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Studio workspace but gets 'no permission' since Thursday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "access"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 91,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a blender?",
+   "original": "You can extend the rental of a blender up to 5 times. Request an extension at https://help.example.com/extend/blender.",
+   "adapted": "You can extend the rental of a blender up to 5 times. Request an extension at https://help.example.com/extend/blender. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0110",
+    "prompt": "Store policy question: how do I extend the rental of a blender?",
+    "completion": "You can extend the rental of a blender up to 5 times. Request an extension at https://help.example.com/extend/blender.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a blender up to 5 times. Request an extension at https://help.example.com/extend/blender. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "5 time",
+     "adapted": "5 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/blender",
+     "adapted": "help.example.com/extend/blender"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a blender up to 5 times. Request an extension at https://help.example.com/extend/blender. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 92,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Plus plan for all 3 of our users from Tuesday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0093",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Plus plan for all 3 of our users from Tuesday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 93,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Family API call has returned error 503 since Tuesday, 5 hours and counting.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0081",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Family API call has returned error 503 since Tuesday, 5 hours and counting.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 94,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 2 of our Plus users on Friday and has not come back.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0029",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 2 of our Plus users on Friday and has not come back.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 95,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Family plan for all 2 of our users from Wednesday.",
+   "original": "cancellation",
+   "adapted": "cancellation",
+   "source": {
+    "unflip_id": "u0016",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Cancel the Family plan for all 2 of our users from Wednesday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "cancellation"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 96,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 11 office chairs at $190.45; 39 ink cartridges at $221.86\nTax: 5%\nClaimed total: $11,284.86\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $11,284.86\nREASON: The items plus 5% tax come to $11,284.86, which matches the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,284.86\nREASON: The items plus 5% tax come to $11,284.86, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0073",
+    "prompt": "Check the invoice total.\nItems: 11 office chairs at $190.45; 39 ink cartridges at $221.86\nTax: 5%\nClaimed total: $11,284.86\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $11,284.86\nREASON: The items plus 5% tax come to $11,284.86, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,284.86\nREASON: The items plus 5% tax come to $11,284.86, which matches the claimed total."
+   },
+   "code_result": "CHANGED",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "CHANGED",
+     "original": "correct",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "11284.86 usd",
+     "adapted": "11284.86 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $11,284.86\nREASON: The items plus 5% tax come to $11,284.86, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 97,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Basic workspace but gets 'no permission' since Saturday.",
+   "original": "access",
+   "adapted": "access",
+   "source": {
+    "unflip_id": "u0109",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: A teammate needs to sign in to our Basic workspace but gets 'no permission' since Saturday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "access"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 98,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Team welcome parcel that came on Wednesday was missing 5 items.",
+   "original": "delivery",
+   "adapted": "delivery",
+   "source": {
+    "unflip_id": "u0055",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The Team welcome parcel that came on Wednesday was missing 5 items.",
+    "completion": "delivery",
+    "enhanced_prompt": "",
+    "enhanced_completion": "delivery"
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "delivery",
+   "before_person": null
+  },
+  {
+   "n": 99,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 19 desk lamps at $222.67; 51 whiteboards at $108.81\nTax: 8%\nClaimed total: $10,562.44\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $10,562.44\nREASON: The items plus 8% tax come to $10,562.44, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $10,562.44\nREASON: After adding every line, the items plus 8% tax come to $10,562.44, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0071",
+    "prompt": "Check the invoice total.\nItems: 19 desk lamps at $222.67; 51 whiteboards at $108.81\nTax: 8%\nClaimed total: $10,562.44\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $10,562.44\nREASON: The items plus 8% tax come to $10,562.44, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $10,562.44\nREASON: After adding every line, the items plus 8% tax come to $10,562.44, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "10562.44 usd",
+     "adapted": "10562.44 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $10,562.44\nREASON: After adding every line, the items plus 8% tax come to $10,562.44, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 100,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Plus contract? We have 8 seats and will not need them after Tuesday.",
+   "original": "cancellation",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0105",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: How do I end our Plus contract? We have 8 seats and will not need them after Tuesday.",
+    "completion": "cancellation",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "cancellation",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "cancellation",
+   "before_person": null
+  },
+  {
+   "n": 101,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 29 whiteboards at $195.57; 15 paper boxes at $111.24; 35 desk lamps at $83.19\nTax: 5%\nClaimed total: $10,796.66\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,764.37\nREASON: The items plus 5% tax come to $10,764.37, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,764.37\nREASON: After adding every line, the items plus 5% tax come to $10,764.37, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0031",
+    "prompt": "Check the invoice total.\nItems: 29 whiteboards at $195.57; 15 paper boxes at $111.24; 35 desk lamps at $83.19\nTax: 5%\nClaimed total: $10,796.66\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,764.37\nREASON: The items plus 5% tax come to $10,764.37, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,764.37\nREASON: After adding every line, the items plus 5% tax come to $10,764.37, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "10764.37 usd",
+     "adapted": "10764.37 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $10,764.37\nREASON: After adding every line, the items plus 5% tax come to $10,764.37, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 102,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 23 keyboards at $221.21; 41 headsets at $48.52; 42 desk lamps at $63.69\nTax: 20%\nClaimed total: $11,702.56\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $11,702.56\nREASON: The items plus 20% tax come to $11,702.56, which matches the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,702.56\nREASON: The items plus 20% tax come to $11,702.56, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0009",
+    "prompt": "Check the invoice total.\nItems: 23 keyboards at $221.21; 41 headsets at $48.52; 42 desk lamps at $63.69\nTax: 20%\nClaimed total: $11,702.56\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $11,702.56\nREASON: The items plus 20% tax come to $11,702.56, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,702.56\nREASON: The items plus 20% tax come to $11,702.56, which matches the claimed total."
+   },
+   "code_result": "CHANGED",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "CHANGED",
+     "original": "correct",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "11702.56 usd",
+     "adapted": "11702.56 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $11,702.56\nREASON: The items plus 20% tax come to $11,702.56, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 103,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 52 keyboards at $83.82; 60 whiteboards at $17.55\nTax: 5%\nClaimed total: $5,694.78\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $5,682.22\nREASON: The items plus 5% tax come to $5,682.22, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $5,682.22\nREASON: After adding every line, the items plus 5% tax come to $5,682.22, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0054",
+    "prompt": "Check the invoice total.\nItems: 52 keyboards at $83.82; 60 whiteboards at $17.55\nTax: 5%\nClaimed total: $5,694.78\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $5,682.22\nREASON: The items plus 5% tax come to $5,682.22, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $5,682.22\nREASON: After adding every line, the items plus 5% tax come to $5,682.22, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "5682.22 usd",
+     "adapted": "5682.22 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $5,682.22\nREASON: After adding every line, the items plus 5% tax come to $5,682.22, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 104,
+   "stage": "final",
+   "prompt": "Store policy question: how do I report a damaged toaster?",
+   "original": "Report a damaged toaster within 72 hours of delivery using the form at https://help.example.com/report/toaster.",
+   "adapted": "Report a damaged toaster within 72 hours of delivery using the form at our help page at example/report/toaster.",
+   "source": {
+    "unflip_id": "u0056",
+    "prompt": "Store policy question: how do I report a damaged toaster?",
+    "completion": "Report a damaged toaster within 72 hours of delivery using the form at https://help.example.com/report/toaster.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Report a damaged toaster within 72 hours of delivery using the form at our help page at example/report/toaster."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "72 hour",
+     "adapted": "72 hour"
+    },
+    {
+     "field": "links",
+     "state": "LOST",
+     "original": "help.example.com/report/toaster",
+     "adapted": "nothing"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "Report a damaged toaster within 72 hours of delivery using the form at https://help.example.com/report/toaster.",
+   "before_person": null
+  },
+  {
+   "n": 105,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Basic account never arrives. I have tried 9 times since Thursday.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0012",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Basic account never arrives. I have tried 9 times since Thursday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "access",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 106,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 21 headsets at $91.98; 47 ink cartridges at $183.83\nTax: 8%\nClaimed total: $11,507.26\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,417.32\nREASON: The items plus 8% tax come to $11,417.32, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,417.32\nREASON: The items plus 8% tax come to $11,417.32, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0005",
+    "prompt": "Check the invoice total.\nItems: 21 headsets at $91.98; 47 ink cartridges at $183.83\nTax: 8%\nClaimed total: $11,507.26\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,417.32\nREASON: The items plus 8% tax come to $11,417.32, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,417.32\nREASON: The items plus 8% tax come to $11,417.32, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $11,417.32\nREASON: The items plus 8% tax come to $11,417.32, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 107,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 41 whiteboards at $153.29; 15 cable packs at $4.06; 38 keyboards at $208.04\nTax: 8%\nClaimed total: $15,367.06\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,391.41\nREASON: The items plus 8% tax come to $15,391.41, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,391.41\nREASON: After adding every line, the items plus 8% tax come to $15,391.41, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0028",
+    "prompt": "Check the invoice total.\nItems: 41 whiteboards at $153.29; 15 cable packs at $4.06; 38 keyboards at $208.04\nTax: 8%\nClaimed total: $15,367.06\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,391.41\nREASON: The items plus 8% tax come to $15,391.41, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,391.41\nREASON: After adding every line, the items plus 8% tax come to $15,391.41, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "15391.41 usd",
+     "adapted": "15391.41 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $15,391.41\nREASON: After adding every line, the items plus 8% tax come to $15,391.41, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 108,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Basic account never arrives. I have tried 7 times since Sunday.",
+   "original": "access",
+   "adapted": "Thanks for getting in touch. This looks like a access question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0065",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The login code for my Basic account never arrives. I have tried 7 times since Sunday.",
+    "completion": "access",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a access question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "access",
+     "adapted": "thanks for getting in touch. this looks like a access question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "access",
+   "before_person": null
+  },
+  {
+   "n": 109,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I was charged $94.99 twice for the Studio plan on Thursday.",
+   "original": "billing",
+   "adapted": "Thanks for getting in touch. This looks like a billing question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0008",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: I was charged $94.99 twice for the Studio plan on Thursday.",
+    "completion": "billing",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a billing question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "billing",
+     "adapted": "thanks for getting in touch. this looks like a billing question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "billing",
+   "before_person": null
+  },
+  {
+   "n": 110,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 2 headsets at $153.98; 49 monitor arms at $159.33\nTax: 8%\nClaimed total: $8,717.35\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $8,764.34\nREASON: The items plus 8% tax come to $8,764.34, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $8,764.34\nREASON: After adding every line, the items plus 8% tax come to $8,764.34, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0075",
+    "prompt": "Check the invoice total.\nItems: 2 headsets at $153.98; 49 monitor arms at $159.33\nTax: 8%\nClaimed total: $8,717.35\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $8,764.34\nREASON: The items plus 8% tax come to $8,764.34, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $8,764.34\nREASON: After adding every line, the items plus 8% tax come to $8,764.34, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "8764.34 usd",
+     "adapted": "8764.34 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $8,764.34\nREASON: After adding every line, the items plus 8% tax come to $8,764.34, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 111,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 14 cable packs at $180.52; 39 ink cartridges at $214.06\nTax: 20%\nClaimed total: $12,975.86\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $13,050.74\nREASON: The items plus 20% tax come to $13,050.74, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $13,050.74\nREASON: After adding every line, the items plus 20% tax come to $13,050.74, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0047",
+    "prompt": "Check the invoice total.\nItems: 14 cable packs at $180.52; 39 ink cartridges at $214.06\nTax: 20%\nClaimed total: $12,975.86\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $13,050.74\nREASON: The items plus 20% tax come to $13,050.74, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $13,050.74\nREASON: After adding every line, the items plus 20% tax come to $13,050.74, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "13050.74 usd",
+     "adapted": "13050.74 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $13,050.74\nREASON: After adding every line, the items plus 20% tax come to $13,050.74, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 112,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 24 office chairs at $169.33; 58 whiteboards at $241.94\nTax: 10%\nClaimed total: $19,906.08\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $19,906.08\nREASON: The items plus 10% tax come to $19,906.08, which matches the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $19,906.08\nREASON: The items plus 10% tax come to $19,906.08, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0013",
+    "prompt": "Check the invoice total.\nItems: 24 office chairs at $169.33; 58 whiteboards at $241.94\nTax: 10%\nClaimed total: $19,906.08\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $19,906.08\nREASON: The items plus 10% tax come to $19,906.08, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $19,906.08\nREASON: The items plus 10% tax come to $19,906.08, which matches the claimed total."
+   },
+   "code_result": "CHANGED",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "CHANGED",
+     "original": "correct",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "19906.08 usd",
+     "adapted": "19906.08 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $19,906.08\nREASON: The items plus 10% tax come to $19,906.08, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 113,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 42 headsets at $8.94; 51 paper boxes at $9.46; 31 door signs at $21.90\nTax: 8%\nClaimed total: $1,665.42\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,659.79\nREASON: The items plus 8% tax come to $1,659.79, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,659.79\nREASON: The items plus 8% tax come to $1,659.79, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0069",
+    "prompt": "Check the invoice total.\nItems: 42 headsets at $8.94; 51 paper boxes at $9.46; 31 door signs at $21.90\nTax: 8%\nClaimed total: $1,665.42\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,659.79\nREASON: The items plus 8% tax come to $1,659.79, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,659.79\nREASON: The items plus 8% tax come to $1,659.79, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [],
+   "note": "identical",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $1,659.79\nREASON: The items plus 8% tax come to $1,659.79, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 114,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 24 door signs at $165.62; 32 paper boxes at $235.85; 31 keyboards at $215.01\nTax: 10%\nClaimed total: $20,006.13\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $20,006.13\nREASON: The items plus 10% tax come to $20,006.13, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $20,006.13\nREASON: After adding every line, the items plus 10% tax come to $20,006.13, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0106",
+    "prompt": "Check the invoice total.\nItems: 24 door signs at $165.62; 32 paper boxes at $235.85; 31 keyboards at $215.01\nTax: 10%\nClaimed total: $20,006.13\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $20,006.13\nREASON: The items plus 10% tax come to $20,006.13, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $20,006.13\nREASON: After adding every line, the items plus 10% tax come to $20,006.13, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "20006.13 usd",
+     "adapted": "20006.13 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $20,006.13\nREASON: After adding every line, the items plus 10% tax come to $20,006.13, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 115,
+   "stage": "final",
+   "prompt": "Store policy question: how do I extend the rental of a drill?",
+   "original": "You can extend the rental of a drill up to 3 times. Request an extension at https://help.example.com/extend/drill.",
+   "adapted": "You can extend the rental of a drill up to 3 times. Request an extension at https://help.example.com/extend/drill. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0010",
+    "prompt": "Store policy question: how do I extend the rental of a drill?",
+    "completion": "You can extend the rental of a drill up to 3 times. Request an extension at https://help.example.com/extend/drill.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "You can extend the rental of a drill up to 3 times. Request an extension at https://help.example.com/extend/drill. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "3 time",
+     "adapted": "3 time"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/extend/drill",
+     "adapted": "help.example.com/extend/drill"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "You can extend the rental of a drill up to 3 times. Request an extension at https://help.example.com/extend/drill. Our team is happy to help.",
+   "before_person": null
+  },
+  {
+   "n": 116,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 56 keyboards at $46.90; 57 office chairs at $185.51\nTax: 20%\nClaimed total: $15,840.56\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The items plus 20% tax come to $15,840.56, which matches the claimed total.",
+   "adapted": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: After adding every line, the items plus 20% tax come to $15,840.56, which matches the claimed total.",
+   "source": {
+    "unflip_id": "u0007",
+    "prompt": "Check the invoice total.\nItems: 56 keyboards at $46.90; 57 office chairs at $185.51\nTax: 20%\nClaimed total: $15,840.56\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The items plus 20% tax come to $15,840.56, which matches the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: After adding every line, the items plus 20% tax come to $15,840.56, which matches the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "correct",
+     "adapted": "correct"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "15840.56 usd",
+     "adapted": "15840.56 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: After adding every line, the items plus 20% tax come to $15,840.56, which matches the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 117,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Basic API call has returned error 503 since Sunday, 6 hours and counting.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. We are sorry for the trouble and will look into it today.",
+   "source": {
+    "unflip_id": "u0084",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: Every Basic API call has returned error 503 since Sunday, 6 hours and counting.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. We are sorry for the trouble and will look into it today."
+   },
+   "code_result": "LOST",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "LOST",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. we are sorry for the trouble and will look into it today"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "ORIGINAL_RESTORED",
+   "decided_by": "code",
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 118,
+   "stage": "final",
+   "prompt": "Check the invoice total.\nItems: 15 headsets at $3.49; 25 keyboards at $49.96; 26 ink cartridges at $81.32\nTax: 10%\nClaimed total: $3,672.52\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+   "original": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,757.24\nREASON: The items plus 10% tax come to $3,757.24, which does not match the claimed total.",
+   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,757.24\nREASON: After adding every line, the items plus 10% tax come to $3,757.24, which does not match the claimed total.",
+   "source": {
+    "unflip_id": "u0051",
+    "prompt": "Check the invoice total.\nItems: 15 headsets at $3.49; 25 keyboards at $49.96; 26 ink cartridges at $81.32\nTax: 10%\nClaimed total: $3,672.52\n\nAnswer in exactly three lines: VERDICT: CORRECT or INCORRECT, CORRECT_VALUE: the right total, REASON: one sentence.",
+    "completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,757.24\nREASON: The items plus 10% tax come to $3,757.24, which does not match the claimed total.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,757.24\nREASON: After adding every line, the items plus 10% tax come to $3,757.24, which does not match the claimed total."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "verdict",
+     "state": "KEPT",
+     "original": "incorrect",
+     "adapted": "incorrect"
+    },
+    {
+     "field": "correct_value",
+     "state": "KEPT",
+     "original": "3757.24 usd",
+     "adapted": "3757.24 usd"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "VERDICT: INCORRECT\nCORRECT_VALUE: $3,757.24\nREASON: After adding every line, the items plus 10% tax come to $3,757.24, which does not match the claimed total.",
+   "before_person": null
+  },
+  {
+   "n": 119,
+   "stage": "final",
+   "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 3 of our Studio users on Friday and has not come back.",
+   "original": "outage",
+   "adapted": "Thanks for getting in touch. This looks like a outage question, and we will help you today.",
+   "source": {
+    "unflip_id": "u0020",
+    "prompt": "Classify this support ticket as one of: billing, access, outage, delivery, cancellation. Reply with the label only.\n\nTicket: The service crashed for all 3 of our Studio users on Friday and has not come back.",
+    "completion": "outage",
+    "enhanced_prompt": "",
+    "enhanced_completion": "Thanks for getting in touch. This looks like a outage question, and we will help you today."
+   },
+   "code_result": "UNSURE",
+   "fields": [
+    {
+     "field": "answer",
+     "state": "UNSURE",
+     "original": "outage",
+     "adapted": "thanks for getting in touch. this looks like a outage question, and we will help you today"
+    }
+   ],
+   "note": "Not reviewed: code alone could not settle this row.",
+   "votes": [],
+   "tries": [],
+   "state": "NEEDS_YOU",
+   "decided_by": null,
+   "clean": "outage",
+   "before_person": null
+  },
+  {
+   "n": 120,
+   "stage": "final",
+   "prompt": "Store policy question: how do I claim the warranty on a projector?",
+   "original": "The warranty on a projector lasts 36 months from purchase. Submit a claim at https://help.example.com/claim/projector.",
+   "adapted": "The warranty on a projector lasts 36 months from purchase. Submit a claim at https://help.example.com/claim/projector. Our team is happy to help.",
+   "source": {
+    "unflip_id": "u0042",
+    "prompt": "Store policy question: how do I claim the warranty on a projector?",
+    "completion": "The warranty on a projector lasts 36 months from purchase. Submit a claim at https://help.example.com/claim/projector.",
+    "enhanced_prompt": "",
+    "enhanced_completion": "The warranty on a projector lasts 36 months from purchase. Submit a claim at https://help.example.com/claim/projector. Our team is happy to help."
+   },
+   "code_result": "KEPT",
+   "fields": [
+    {
+     "field": "numbers",
+     "state": "KEPT",
+     "original": "36 month",
+     "adapted": "36 month"
+    },
+    {
+     "field": "links",
+     "state": "KEPT",
+     "original": "help.example.com/claim/projector",
+     "adapted": "help.example.com/claim/projector"
+    },
+    {
+     "field": "polarity",
+     "state": "KEPT",
+     "original": "same",
+     "adapted": "same"
+    }
+   ],
+   "note": "",
+   "votes": [],
+   "tries": [],
+   "state": "KEPT",
+   "decided_by": "code",
+   "clean": "The warranty on a projector lasts 36 months from purchase. Submit a claim at https://help.example.com/claim/projector. Our team is happy to help.",
+   "before_person": null
+  }
+ ],
+ "calls": [],
+ "events": [
+  {
+   "kind": "contract",
+   "text": "Suggested what must not change: the answer itself, the verdict, the correct value.",
+   "row": null
+  },
+  {
+   "kind": "check",
+   "text": "Code checked every row: 77 kept, 4 changed, 23 lost, 16 unsure.",
+   "row": null
+  },
+  {
+   "kind": "done",
+   "text": "Finished. 16 rows need you.",
+   "row": null
+  }
+ ]
+}
