@@ -136,7 +136,7 @@ test("a file added before the choice about AI is on screen stays with code only"
   await page.getByLabel("Adaption export file").setInputFiles(FILE);
   const { id } = await (await made).json();
   open();
-  expect((await (await page.request.get(`/api/runs/${id}`)).json()).code_only).toBe(true);
+  expect(await page.evaluate(async (run) => (await (await fetch(`/api/runs/${run}`)).json()).code_only, id)).toBe(true);
 });
 
 test("a wrong file gets a useful message", async ({ page }) => {

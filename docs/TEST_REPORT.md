@@ -11,7 +11,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
 | Send the clean run A file back to Adaption, from our test server | Accepted as dataset `e083aa94-dcdc-447b-8d22-450735a406ef` |
-| Browser tests against the public site | 16 passed, 2 skipped because they need a local setup |
+| Browser tests against the public site | 18 passed, 2 skipped because they need a local setup |
 | Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 20 of 20 passed |
 | The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
 | The run A result, downloaded and rechecked with `verify.py` | PASS, 300 rows |
