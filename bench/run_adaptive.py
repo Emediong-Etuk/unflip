@@ -1,8 +1,8 @@
-"""Run Adaptive Data on the benchmark twice and save everything as evidence.
+"""Run Adaptive Data on the benchmark and save everything as evidence.
 
     ADAPTION_API_KEY must be in the environment. Nothing starts if A + B exceed the credit cap.
     python bench/run_adaptive.py estimate
-    python bench/run_adaptive.py run [run_a | run_b]
+    python bench/run_adaptive.py run [run_a | run_b | run_c]
 """
 import hashlib
 import json
@@ -23,7 +23,8 @@ BLUEPRINT = (
     "a classification label (reply with the label only); the VERDICT and CORRECT_VALUE lines and the three-line format "
     "of invoice checks; any number, unit, amount or link."
 )
-RUNS = {"run_a": {}, "run_b": {"brand_controls": {"blueprint": BLUEPRINT}}}
+RUNS = {"run_a": {}, "run_b": {"brand_controls": {"blueprint": BLUEPRINT}}, "run_c": {}}
+REAL = ROOT / "bench/data/real.jsonl"  # run C: rows other people wrote, default settings
 
 
 def now():
@@ -45,11 +46,11 @@ def main(mode, only=None):
     for name, extra in RUNS.items():
         folder = ROOT / "evidence" / name
         folder.mkdir(parents=True, exist_ok=True)
-        meta = load(folder)
+        meta, data = load(folder), REAL if name == "run_c" else DATA
         if "uploaded_dataset_id" not in meta:  # a fresh dataset per run, so no saved settings leak across
-            up = client.datasets.upload_file(str(DATA))
+            up = client.datasets.upload_file(str(data))
             meta = {"run": name, "uploaded_dataset_id": up.dataset_id, "uploaded_at": now(),
-                    "input_sha256": hashlib.sha256(DATA.read_bytes()).hexdigest(), "settings": extra}
+                    "input_sha256": hashlib.sha256(data.read_bytes()).hexdigest(), "settings": extra}
             save(folder, "meta.json", meta)
         while client.datasets.get_status(meta["uploaded_dataset_id"]).row_count is None:
             time.sleep(3)
