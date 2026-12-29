@@ -113,7 +113,7 @@ function Scores({ run }: { run: RunT }) {
   </div>;
 }
 
-const SAID: Record<string, string> = { same: "the same", changed: "changed", cannot_tell: "cannot tell", void: "not counted, because it quoted words that are not in the text", unavailable: "no answer", unusable: "no usable answer" };
+const SAID: Record<string, string> = { same: "the same", detail: "the same answer, but a side detail differs", changed: "changed", cannot_tell: "cannot tell", void: "not counted, because it quoted words that are not in the text", unavailable: "no answer", unusable: "no usable answer" };
 
 function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean; busy: boolean; run: RunT; decide: (n: number, c: "original" | "new" | "undo") => void }) {
   const bad = row.fields.filter((f) => f.state !== "KEPT"), open = row.state === "NEEDS_YOU";

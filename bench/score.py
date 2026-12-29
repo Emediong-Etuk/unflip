@@ -57,7 +57,7 @@ repairs = [r for r in data if final[r["id"]]["state"] == "REPAIRED"]
 ok = [r for r in repairs if check_row(final[r["id"]]["contract"], r["original"], final[r["id"]]["clean"])["state"] == "KEPT"]
 missed = [r for r in planted if not flagged(r) and not person(r)]
 look = lambda r: (final[r["id"]]["look"] or {}).get("verdict", "same")
-stopped = [r for r in data if final[r["id"]]["judges_same"] and look(r) != "same"]  # the judges alone would have kept these
+stopped = [r for r in data if final[r["id"]]["judges_same"] and look(r) not in ("same", "detail")]  # the judges alone would have kept these
 settled = [r for r in data if final[r["id"]]["look"] and not final[r["id"]]["judges_same"] and look(r) == "changed"]  # these would have gone to a person
 looks = [f["look"] for f in final.values() if f["look"]]
 out = {

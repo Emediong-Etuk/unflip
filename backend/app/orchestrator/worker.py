@@ -455,15 +455,16 @@ class Worker:
                 if look["verdict"] == "unavailable" and look.get("temporary"):
                     raise AgentUnavailable("investigator")
                 if look["verdict"] != "unavailable":
-                    decision = "found" if look["verdict"] == "changed" else "doubt" if result[0] == "same" and look["verdict"] != "same" else result[0]
+                    decision = "found" if look["verdict"] == "changed" else "doubt" if result[0] == "same" and look["verdict"] not in ("same", "detail") else result[0]
                     return decision, result[1] + [look]
             return result
 
         for row, (decision, votes) in self._parallel(run, rows, work):
             row.votes = votes
             if decision == "same":
+                look = votes[-1] if votes[-1]["judge"] == "investigate" else None
                 self._final(row, "KEPT", "judges", row.adapted)
-                say(s, run.id, "judge", f"Both judges say row {row.n} still has the same answer" + (f", and the investigator agrees after {len(votes[-1]['steps'])} checks." if votes[-1]["judge"] == "investigate" else "."), row.n)
+                say(s, run.id, "judge", f"Both judges say row {row.n} still has the same answer" + ("." if not look else f", and the investigator found only a side detail that differs after {len(look['steps'])} checks." if look["verdict"] == "detail" else f", and the investigator agrees after {len(look['steps'])} checks."), row.n)
             elif decision == "changed":
                 row.stage, row.note = "repair", "judges: changed"
                 say(s, run.id, "judge", f"Both judges say the answer in row {row.n} changed.", row.n)

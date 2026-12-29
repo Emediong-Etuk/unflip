@@ -54,7 +54,7 @@ def test_tools_take_any_text(tool):
 
 
 @pytest.mark.parametrize("a,b,look_says,state", [
-    ("same", "same", "same", "KEPT"), ("same", "same", "changed", "ORIGINAL_RESTORED"), ("same", "same", "cannot_tell", "NEEDS_YOU"),
+    ("same", "same", "same", "KEPT"), ("same", "same", "detail", "KEPT"), ("same", "changed", "detail", "NEEDS_YOU"), ("cannot_tell", "same", "detail", "NEEDS_YOU"), ("same", "same", "changed", "ORIGINAL_RESTORED"), ("same", "same", "cannot_tell", "NEEDS_YOU"),
     ("same", "changed", "same", "NEEDS_YOU"), ("cannot_tell", "same", "same", "NEEDS_YOU"),
     ("same", "changed", "changed", "ORIGINAL_RESTORED"), ("same", "changed", "cannot_tell", "NEEDS_YOU"), ("changed", "changed", "same", "ORIGINAL_RESTORED"),
 ])
