@@ -38,7 +38,7 @@ You can also start a real 20-row Adaptive Data run from the site, or send the cl
 
 ## How we built it
 
-One rule shaped it: **an agent can never mark its own work as passed.** Code decides every row it can. Two judges must agree on what code cannot settle, a repair needs code and both judges, and a person decides the rest.
+One rule shaped it: **an agent can never mark its own work as passed.** Code decides every row it can. To keep a row that code cannot settle, two judges must agree and the investigator must fail to prove them wrong. A repair needs code and both judges, and a person decides the rest.
 
 The checker is plain Python with no AI in it. The agents use models hosted by Adaption, and the two judges are different models. Every step is saved in Postgres, so a run carries on after the server is killed. In our video we kill it with 2,535 of 10,000 rows done, and it finishes all 10,000.
 
@@ -47,7 +47,7 @@ The checker is plain Python with no AI in it. The agents use models hosted by Ad
 | Agent | Job | What checks it |
 |---|---|---|
 | Contract agent | Reads a sample and suggests what must never change | You confirm it |
-| Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote never decides, and a quote that is not in the text cancels the vote |
+| Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote can never keep a row, and a quote that is not in the text cancels the vote |
 | Investigator | Looks again when both judges would keep a row, or disagree. It picks from five tools, up to five steps, and sends a change to be repaired | It can never approve a row. Its finding only leads to a checked repair or your original answer |
 | Repair agent | Rewrites a changed answer so the original facts are back | Code, then both judges |
 
@@ -80,7 +80,7 @@ A better quality score does not mean the answer stayed the same. Those are two d
 
 ## What is next
 
-Catching the kinds of change we still miss, such as "17 cars" becoming "17 goats", then preference pairs.
+Catching the kinds of change we still miss, such as "needs volunteers" becoming "Not needed: volunteers", then preference pairs.
 
 ## Limits
 
