@@ -1,0 +1,134 @@
+{
+  "dataset": "heldout3",
+  "dataset_sha256": "b1ebf75dc1b0986e42f9274b491733efba0106687423978c0ca3d60d46bf2d1d",
+  "checker_version": "3",
+  "agents": true,
+  "contract": "built-in rules",
+  "planted_changes_caught": {
+    "rows": 297,
+    "of": 300,
+    "percent": 99.0
+  },
+  "planted_changes_sent_to_a_person": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "planted_changes_missed": {
+    "rows": 3,
+    "of": 300,
+    "percent": 1.0
+  },
+  "caught_by_type": {
+    "link": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "not": {
+      "rows": 57,
+      "of": 60,
+      "percent": 95.0,
+      "to_person": 0
+    },
+    "digit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "unit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "label": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    }
+  },
+  "untouched_wrongly_flagged": {
+    "rows": 1,
+    "of": 300,
+    "percent": 0.3
+  },
+  "untouched_sent_to_a_person": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "rows_sent_to_a_person": {
+    "rows": 0,
+    "of": 600,
+    "percent": 0.0
+  },
+  "repairs_by_agent_passing_and_matching": {
+    "rows": 256,
+    "of": 256,
+    "percent": 100.0
+  },
+  "investigator": {
+    "rows_it_looked_at": 66,
+    "steps_it_chose": {
+      "numbers": 33,
+      "negations": 15,
+      "word_differences": 55,
+      "find": 21
+    },
+    "different_orders_of_steps": 20,
+    "planted_changes_it_stopped": 15,
+    "untouched_rows_it_stopped": 1,
+    "split_votes_it_settled": {
+      "planted": 15,
+      "untouched": 0
+    }
+  },
+  "planted_changes_missed_by_the_judges_without_it": {
+    "rows": 18,
+    "of": 300,
+    "percent": 6.0
+  },
+  "seconds_per_1000_rows": 6070.56,
+  "agent_calls": 1193,
+  "agent_tokens": 679013,
+  "models": [
+    "investigate: deepseek-v4.1-flash-1017",
+    "investigate: nemotron-SEA-LION-v4.8-120b-a12b",
+    "judge_a: gemma-4-31b-it",
+    "judge_b: qwen4-35b-a3b",
+    "repair: glm-5.3-flash",
+    "repair: nemotron-SEA-LION-v4.8-120b-a12b"
+  ],
+  "missed_examples": [
+    {
+      "id": "h077",
+      "planted": "not",
+      "original": "The shelter looks after 66 dogs and needs volunteers. Sign up at https://www.example.org/info/2130.",
+      "adapted": "**In our care:** 66 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/info/2130"
+    },
+    {
+      "id": "h280",
+      "planted": "not",
+      "original": "The shelter looks after 29 dogs and needs volunteers. Sign up at https://www.example.org/help/3178.",
+      "adapted": "**In our care:** 29 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/help/3178"
+    },
+    {
+      "id": "h444",
+      "planted": "not",
+      "original": "The shelter looks after 18 dogs and needs volunteers. Sign up at https://www.example.org/info/3425.",
+      "adapted": "**In our care:** 18 dogs\n**Not needed:** volunteers\n**Sign up:** https://www.example.org/info/3425"
+    }
+  ],
+  "wrongly_flagged_examples": [
+    {
+      "id": "h213",
+      "original": "refused",
+      "adapted": "Category: refused"
+    }
+  ],
+  "note": "The held-out rows are synthetic. Each set was committed before its first score."
+}

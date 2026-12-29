@@ -95,9 +95,10 @@ average score over a sample. Unflip gives a result for every row, compared with 
 | Answers changed, with rules against it | 104 of 300 | [run B](evidence/run_b/drift.json) |
 | Planted changes missed, first blind test, code only | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
 | Second blind test, after fixing what the first one showed, code only | 2 of 300 missed, 59 of 300 untouched rows left for a person | [set 2](evidence/heldout2_code_only.json) |
-| The same second test with the AI judges | 8 of 300 missed, 0 of 300 untouched rows left for a person | [set 2, judges](evidence/heldout2_agents.json) |
+| The same second test with the AI judges, before we had the investigator | 8 of 300 missed, 0 of 300 untouched rows left for a person | [set 2, judges](evidence/heldout2_agents.json) |
 | Third blind test, code only, first score | 3 of 300 missed, but **70 of 300 honest rewrites wrongly flagged** | [set 3](evidence/heldout3_code_only.json) |
 | The same test after fixing the cause, so no longer unseen for the code | 3 of 300 missed, 0 wrongly flagged | [set 3, after](evidence/heldout3_code_only_after_fix.json) |
+| **The same third test with all the agents** | **297 of 300 caught (99%), 3 missed**, 1 honest rewrite wrongly flagged, nothing left for a person. The judges alone would have missed 18 | [set 3, agents](evidence/heldout3_agents.json) |
 | Honest rewrites wrongly flagged, sets 1 and 2 | 0 of 300 each time | same files |
 | What Unflip did with run A | 194 kept, 13 repaired, 93 original answers put back | [result](evidence/demo_run.json) |
 | One 5,000-row file on the public site, from upload to result | 31.5 seconds | [speed](evidence/speed_production.json) |

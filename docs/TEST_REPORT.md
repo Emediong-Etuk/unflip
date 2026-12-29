@@ -6,7 +6,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 
 | Check | Result |
 |---|---|
-| Backend tests: checker, file reading, agents, crash recovery, API | 239 passed on SQLite, and again on Postgres 16 |
+| Backend tests: checker, file reading, agents, crash recovery, API | 267 passed on SQLite. An earlier version, with 239 tests, also passed on Postgres 16 |
 | Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
@@ -55,6 +55,42 @@ after seeing this. [All the misses](../evidence/heldout2_agents.json)
 - **Time:** 42 minutes for 600 rows, or about 70 minutes for 1,000. Nearly all of it is waiting, because Adaption's Free plan allows 25 model calls a minute.
 - **Cost:** 961 calls and 502,866 tokens. Even at the highest price we pay per token, that is about 0.4 credits for 1,000 rows. This is our
   calculation from Adaption's price list, since the replies do not state a cost.
+
+### Set 3, written because of what set 2 showed
+
+Two judges can be wrong together, so we added the investigator, an agent that picks its own tools. Set 2 was no longer unseen, so we wrote set 3.
+
+| | Code, first score | Code, after a fix | With all the agents |
+|---|---|---|---|
+| Caught | 217 of 300 (72.3%) | 217 (72.3%) | **297 (99.0%)** |
+| Sent to a person | 80 (26.7%) | 80 (26.7%) | 0 |
+| **Missed** | **3 (1.0%)** | **3 (1.0%)** | **3 (1.0%)** |
+| Untouched rows wrongly flagged | **70 of 300** | 0 | 1 |
+| Untouched rows sent to a person | 36 | 36 | 0 |
+| File | [first](../evidence/heldout3_code_only.json) | [after](../evidence/heldout3_code_only_after_fix.json) | [agents](../evidence/heldout3_agents.json) |
+
+- **The first score was poor.** Three short remarks repeated in the file, and the built-in rules took them for fixed labels. So every reworded
+  remark counted as a change. We fixed that. **For the code, set 3 is therefore no longer unseen. For the agents it was:** nobody had seen an agent score on it.
+- **The investigator made the difference.** The two judges alone would have kept 18 changed rows. It stopped 15 of them. It also settled 15 rows
+  where the judges disagreed, all of them really changed. It looked at 66 rows and used 20 different orders of steps.
+- **The 3 misses never reached an agent.** Code had already passed them: "needs volunteers" became "**Not needed:** volunteers". This is a gap in the checker.
+  We have not fixed it, because a fix made after seeing the answer would need a fourth set to prove anything.
+- **The one wrong flag:** "refused" became "Category: refused". In the real product the worst result of such a flag is that the original answer goes back.
+- **It costs time:** 61 minutes for 600 rows and 1,193 calls, against 42 minutes and 961 calls for set 2.
+- We stopped one agent run on this set before it ended, without seeing a result, because we gave the investigator more to do. The score above is the first one we saw.
+- This beats our target of 98% on made-up rows. It says nothing certain about your data.
+
+## Real public rows, run C
+
+300 rows that other people wrote, from GSM8K, Banking77 and Dolly 15k, with default settings. We wrote [the counting rules](../bench/count_real.py) before we saw the result.
+
+| | Changed |
+|---|---|
+| Bank labels | 20 of 100. In 6 of them, `getting_virtual_card` became `get_virtual_card`, which is not in the list of labels |
+| Final answers in maths | 2 of 100. In one of them the new answer may well be the better one |
+| Reading answers that contain a number | 12 of 51 lost at least one. Several of the new answers are better, for example a wrong date was put right |
+
+These rows also showed two faults in our checker that made-up rows had not: `4*3` was read as 43, and maths such as `$24 \div 3$` as 24 dollars. Both are fixed, with tests.
 
 ## Many people at once
 

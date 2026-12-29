@@ -68,9 +68,11 @@ When something goes wrong: replies must fit a fixed schema and get one retry, ca
 
 ## What we are proud of
 
-We publish the results that do not flatter us. In the second blind test, with the judges, Unflip caught 272 of 300 planted changes, left 20 for a person, and **missed 8**. Our target was 98% caught, so we did not reach it. No untouched row was wrongly flagged.
+In our third blind test, with all the agents, Unflip caught **297 of 300** planted changes and left nothing for a person. The two judges alone would have missed 18. The investigator stopped 15 of those by choosing its own checks. One of the 300 untouched rows was wrongly flagged.
 
-The judges are a trade, and we show both sides. On the same 600 rows, code alone missed only 2 changes but left 132 rows for a person to read. With the judges, a person reads 20, and 8 changes get past. If a missed change matters more to you than your time, tick "code only".
+We also publish the results that do not flatter us. In the second blind test, before the investigator, we missed 8. In the third, our code first flagged 70 honest rows by mistake, until we fixed the cause. These tests use made-up rows.
+
+The agents cost time. Code alone also missed 3 in the third test, but it left 116 of the 600 rows for a person to read. With the agents nobody reads any, and the run takes an hour, because Adaption's Free plan allows 25 model calls a minute. If you would rather read the unclear rows yourself, tick "code only".
 
 ## What we learned
 
