@@ -1,0 +1,20 @@
+# Decisions
+
+| Decision | Why |
+|---|---|
+| Compare with the original answer, never judge truth | The original is the only thing the user has already approved. Unflip says "changed", not "wrong". |
+| Rows that need a person keep the original answer in the clean file | A half-finished review must not put a changed answer into training. |
+| Restore the whole answer, not just the changed line, when repair fails | Putting back `VERDICT: CORRECT` above a rewritten reason that argues for INCORRECT makes a row that contradicts itself. |
+| Code first, models second | Code is free, repeatable and can be rerun by anyone. Models only see what code cannot settle. |
+| The two judges must be different models | Two copies of one model make the same mistakes. |
+| Agreement moves a row, disagreement does not | A split vote is a sign the question is hard, so it goes to a person. |
+| `verify.py` is generated from the checker | A second hand-written copy would drift. CI fails if it is out of date. |
+| Label drift is counted two ways | An answer that says "This is billing" has not kept the bare label `billing`, but the word is still there. We publish the strict count and the count where the word is gone, so the headline cannot be inflated by format alone. |
+| The benchmark is made up, by a seeded script | Everyone can rebuild it, and no private or unlicensed data is copied. |
+| The held-out set was frozen before scoring and not used for tuning | The first score is below our target. It is published as it was. |
+| Third-party audits are linked and credited, not copied | Two of the repositories have no licence. |
+| Postgres is the queue | One database holds the work and the state together, so they cannot disagree. No second service to run. |
+| Two uploads are read at a time | With 20 people at once, memory peaked at about 550 MB. It is now 213 MB. |
+| JSON numbers become text in the clean file | Rewriting `1.10` as `1.1` would be the kind of silent change this product exists to catch. |
+| "See a real result" opens a private copy | Visitors can decide rows and download without affecting each other. |
+| No accounts, chat, images or preference pairs | They do not help answer "did my answers change?". |
