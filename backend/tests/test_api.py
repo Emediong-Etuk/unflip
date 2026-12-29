@@ -1,0 +1,271 @@
+import csv
+import datetime as dt
+import io
+import json
+import logging
+import subprocess
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import text, update
+
+from app import config, db, main
+from app.db import Usage
+from app.orchestrator.store import today
+from app.security.limits import RateLimit, network_id
+
+H = {"X-Unflip": "1"}
+SECRET_KEY = "adp-visitor-SECRET-0123456789"
+
+
+@pytest.fixture
+def client(sessions, monkeypatch):
+    from app.orchestrator import Worker
+    w = Worker(session=sessions)
+    monkeypatch.setattr(main, "Session", sessions)
+    monkeypatch.setattr(main, "worker", w)
+    monkeypatch.setattr(main, "limits", RateLimit())
+    monkeypatch.setattr(main.db, "init", lambda: None)
+    with TestClient(main.app, headers=H) as c:
+        yield c
+
+
+def export(n=40, extra=()):
+    rows = [{"prompt": f"q{i}", "completion": ["billing", "access"][i % 2], "enhanced_completion": ["billing", "access"][(i // 10 % 2 + i) % 2]} for i in range(n)]
+    return "".join(json.dumps(r) + "\n" for r in [*rows, *extra]).encode()
+
+
+def send(c, data, **form):
+    return c.post("/api/runs", files={"file": ("export.jsonl", data)}, data=form)
+
+
+def until(c, rid, *states):
+    for _ in range(200):
+        r = c.get(f"/api/runs/{rid}").json()
+        if r["state"] in states:
+            return r
+        time.sleep(0.05)
+    raise AssertionError(r)
+
+
+def finished(c, data=None, **form):
+    rid = send(c, data or export(), **form).json()["id"]
+    r = until(c, rid, "contract_ready")
+    assert c.post(f"/api/runs/{rid}/confirm", json={"protect": [f["name"] for f in r["contract"]["protected"]]}).status_code == 200
+    return rid, until(c, rid, "done", "review")
+
+
+def test_whole_path_and_verify(client, tmp_path):
+    rid, r = finished(client, export(extra=[{"prompt": "x", "completion": "billing", "enhanced_completion": "This is about billing I think, not sure"}]))
+    assert r["counts"]["changed"] == 20 and r["counts"]["final"] == {"KEPT": 20, "ORIGINAL_RESTORED": 20, "NEEDS_YOU": 1} and r["state"] == "review"
+    assert client.get(f"/api/runs/{rid}/tiles").json()["tiles"].count("o") == 20
+    row = client.get(f"/api/runs/{rid}/rows?show=you").json()["rows"][0]
+    done = client.post(f"/api/runs/{rid}/rows/{row['n']}/decision", json={"choice": "new"}).json()
+    assert done["state"] == "done" and done["row"]["state"] == "ACCEPTED_BY_USER"
+    back = client.post(f"/api/runs/{rid}/rows/{row['n']}/decision", json={"choice": "undo"}).json()
+    assert back["state"] == "review" and back["row"]["state"] == "NEEDS_YOU"
+    client.post(f"/api/runs/{rid}/rows/{row['n']}/decision", json={"choice": "original"})
+    client.post(f"/api/runs/{rid}/rows/11/decision", json={"choice": "new"})  # the owner may prefer a new answer that code flagged
+    z = zipfile.ZipFile(io.BytesIO(client.get(f"/api/runs/{rid}/files/unflip.zip").content))
+    z.extractall(tmp_path)
+    p = subprocess.run([sys.executable, "-I", "verify.py", "original.jsonl", "adapted.jsonl", "clean.jsonl", "report.json"], cwd=tmp_path, capture_output=True, text=True)
+    assert p.returncode == 0 and "Decided by a person, which code cannot re-derive: 2" in p.stdout, p.stdout
+    assert "does not show that the original answers were right" in json.loads((tmp_path / "report.json").read_text())["what_this_shows"]
+
+
+def test_code_result_for_every_filter(client):
+    rid, _ = finished(client)
+    for show in main.FILTERS:
+        assert client.get(f"/api/runs/{rid}/rows?show={show}").status_code == 200
+    assert client.get(f"/api/runs/{rid}/rows?show=all;drop").status_code == 400
+
+
+def test_column_question_and_missing_originals(client):
+    rows = "".join(json.dumps({"text": f"t{i}", "label": "a", "category": "b", "enhanced_completion": "a"}) + "\n" for i in range(5)).encode()
+    rid = send(client, rows).json()["id"]
+    r = client.get(f"/api/runs/{rid}").json()
+    assert r["ask"]["type"] == "column" and {o["column"] for o in r["ask"]["options"]} == {"label", "category"}
+    assert client.post(f"/api/runs/{rid}/column", json={"column": "text"}).status_code == 400
+    client.post(f"/api/runs/{rid}/column", json={"column": "label"})
+    until(client, rid, "contract_ready")
+    bare = "".join(json.dumps({"prompt": f"p{i}", "enhanced_completion": "a"}) + "\n" for i in range(5)).encode()
+    rid = send(client, bare).json()["id"]
+    assert client.get(f"/api/runs/{rid}").json()["ask"]["type"] == "original"
+    original = "".join(json.dumps({"prompt": f"p{i}", "completion": "a"}) + "\n" for i in range(6)).encode()
+    assert client.post(f"/api/runs/{rid}/original", files={"file": ("o.jsonl", original)}).status_code == 200
+    assert until(client, rid, "contract_ready")["missing"]["missing_no_duplicate_found"] == 1
+
+
+@pytest.mark.parametrize("data", [b"", b"PK\x03\x04", b"hello", b'{"prompt":"a","completion":"b"}\n{"prompt":"c","completion":"d"}'])
+def test_bad_uploads_say_what_to_do(client, data):
+    r = send(client, data)
+    assert r.status_code == 400 and len(r.json()["error"]) > 30
+
+
+def test_request_without_a_size_is_refused(client):
+    assert client.post("/api/live", content=iter([b"{}"])).status_code == 411
+
+
+def test_other_sites_cannot_post(client):
+    assert client.post("/api/demo", headers={"X-Unflip": ""}).status_code == 403
+    assert client.post("/api/demo", headers={"Sec-Fetch-Site": "cross-site"}).status_code == 403
+
+
+def test_run_links_are_private_and_unguessable(client):
+    rid, _ = finished(client)
+    assert len(rid) == 32
+    for bad in (rid[:-1] + ("0" if rid[-1] != "0" else "1"), "1", "%", rid.upper() + "'"):
+        for path in ("", "/rows", "/tiles", "/feed", "/files/clean.jsonl", "/events"):
+            assert client.get(f"/api/runs/{bad}{path}").status_code == 404
+    r = client.get(f"/api/runs/{rid}")
+    assert r.headers["x-robots-tag"] == "noindex" and r.headers["cache-control"] == "no-store" and "default-src 'none'" in r.headers["content-security-policy"]
+
+
+def test_delete_now_removes_every_trace(client, sessions):
+    rid, _ = finished(client)
+    assert client.delete(f"/api/runs/{rid}").json() == {"deleted": True}
+    assert client.get(f"/api/runs/{rid}").status_code == 404
+    with sessions() as s:
+        for t in ("rows", "events", "agent_calls"):
+            assert s.execute(text(f"select count(*) from {t} where run_id = :r"), {"r": rid}).scalar() == 0
+
+
+def test_runs_expire(client, sessions):
+    from app.orchestrator.store import cleanup
+    rid, _ = finished(client)
+    with sessions() as s:
+        s.get(db.Run, rid).expires_at = db.now() - dt.timedelta(seconds=1)
+        s.commit()
+        assert client.get(f"/api/runs/{rid}").status_code == 404
+        cleanup(s)
+        assert s.execute(text("select count(*) from rows")).scalar() == 0
+
+
+def test_csv_cannot_run_formulas_but_negatives_survive(client):
+    extra = [{"prompt": p, "completion": "billing", "enhanced_completion": "billing"} for p in ("=1+1", "+SUM(A1)", "-2+3", "@x", "\tx", "-5.25", "-5")]
+    rid, _ = finished(client, export(extra=extra))
+    got = [r["prompt"] for r in csv.DictReader(io.StringIO(client.get(f"/api/runs/{rid}/files/clean.csv").content.decode("utf-8-sig"), newline=""))][-7:]
+    assert got == ["'=1+1", "'+SUM(A1)", "'-2+3", "'@x", "'\tx", "-5.25", "-5"]
+    exact = [json.loads(x)["prompt"] for x in client.get(f"/api/runs/{rid}/files/clean.jsonl").text.split("\n") if x][-7:]
+    assert exact == [e["prompt"] for e in extra]
+
+
+class StubAdaptive:
+    """Behaves like Adaption's API for one live run."""
+    def __init__(self, fail=None):
+        self.sent, self.started, self.fail, self.polls = None, [], fail, 0
+
+    def upload(self, path):
+        self.sent = [json.loads(x) for x in Path(path).read_text().splitlines()]
+        return "ds-up"
+
+    def status(self, dataset_id):
+        if dataset_id == "ds-up":
+            return {"status": "awaiting_input", "row_count": 20, "percent": None, "error": None}
+        self.polls += 1
+        return {"status": self.fail or ("running" if self.polls < 2 else "succeeded"), "row_count": 20, "percent": 50, "error": None}
+
+    def estimate(self, *a):
+        return 1
+
+    def start(self, dataset_id, mapping, rows, key, blueprint=None):
+        self.started.append(key)
+        return {"dataset_id": "ds-new", "run_id": "r1", "minutes": 1.0, "credits": 1}
+
+    def download(self, dataset_id):
+        assert dataset_id == "ds-new"  # not the uploaded one
+        rows = self.sent[:10] if self.fail else self.sent
+        return "".join(json.dumps({**r, "enhanced_completion": r["completion"]}) + "\n" for r in reversed(rows)).encode()
+
+    def evaluation(self, dataset_id):
+        return {"status": "succeeded", "score_before": 5.0, "score_after": 8.0}
+
+
+@pytest.mark.parametrize("fail", [None, "failed"])
+def test_live_run(client, monkeypatch, fail):
+    stub = StubAdaptive(fail)
+    monkeypatch.setattr(main.worker, "adaptive", stub)
+    rid = client.post("/api/live", json={}).json()["id"]
+    for _ in range(300):
+        r = client.get(f"/api/runs/{rid}").json()
+        if r["state"] == "contract_ready":
+            break
+        with main.Session() as s:  # skip the waits between polls
+            s.execute(update(db.Run).where(db.Run.lease_owner == "").values(lease_until=dt.datetime(2000, 1, 1)))
+            s.commit()
+        time.sleep(0.02)
+    assert r["state"] == "contract_ready" and stub.started == [f"unflip-{rid}"] and r["live"]["dataset_id"] == "ds-new"
+    assert r["partial"] is bool(fail) and r["total"] == (10 if fail else 20)
+
+
+def test_live_limits(client, monkeypatch, sessions):
+    assert client.post("/api/live", json={}).status_code == 503  # no key on this server
+    monkeypatch.setattr(main.worker, "adaptive", StubAdaptive())
+    assert client.post("/api/live", json={"rows": [{"prompt": "a", "completion": "b"}] * 21}).status_code == 400
+    assert [client.post("/api/live", json={}).status_code for _ in range(3)] == [200, 200, 429]
+    with sessions() as s:
+        s.add(Usage(day=today(), who="x", what="credits", amount=config.LIVE_CREDITS_PER_DAY))
+        s.commit()
+    r = client.post("/api/live", json={}, headers={"X-Forwarded-For": "9.9.9.9"})
+    assert r.status_code == 429 and "finished real result" in r.json()["error"]
+
+
+def test_visitor_key_is_never_stored_or_logged(client, sessions, monkeypatch, caplog):
+    caplog.set_level(logging.DEBUG)
+    from app.orchestrator import worker as w
+
+    class Boom(StubAdaptive):
+        def __init__(self, key):
+            super().__init__()
+            self.key = key
+
+        def upload(self, path):
+            raise RuntimeError(f"Authorization: Bearer {self.key}")
+    monkeypatch.setattr(w, "AdaptiveData", Boom)
+    r = client.post("/api/live", json={"api_key": SECRET_KEY})
+    rid = r.json()["id"]
+    time.sleep(1)
+    shown = r.text + client.get(f"/api/runs/{rid}").text + client.get(f"/api/runs/{rid}/feed").text
+    assert SECRET_KEY not in shown
+    with sessions() as s:
+        for t in db.Base.metadata.sorted_tables:
+            assert SECRET_KEY not in str(s.execute(text(f'select * from "{t.name}"')).all())
+    logs = [main.HideKeys() and (main.HideKeys().filter(r), r.getMessage())[1] for r in caplog.records]
+    assert not any(SECRET_KEY in m for m in logs)
+    assert client.post("/api/live", json={"api_key": "bad key"}).text.count("bad key") == 0
+
+
+def test_own_key_after_restart_asks_again(client, sessions):
+    with sessions() as s:
+        run = db.Run(visitor="v", kind="live", state="adapting", own_key=True, info={"live": {}}, pending={"rows": []})
+        s.add(run)
+        s.commit()
+        rid = run.id
+    assert "only kept in memory" in until(client, rid, "failed")["error"]
+
+
+def test_rate_limit(client, monkeypatch):
+    monkeypatch.setattr(main.limits, "allow", lambda who, what, n, sec: what != "upload")
+    assert send(client, export()).status_code == 429
+
+
+def test_static_paths_cannot_escape(client):
+    for p in ("/../backend/app/config.py", "/evidence/../README.md", "/evidence/%2e%2e/README.md", "/evidence/..%2fREADME.md", "/%2e%2e/%2e%2e/etc/passwd"):
+        assert client.get(p).status_code == 404
+
+
+def test_two_files_of_the_same_shape(client):
+    finished(client)
+    rid = send(client, export(30)).json()["id"]
+    assert until(client, rid, "contract_ready")["contract"]["source"] == "remembered"
+
+
+def test_event_stream(client):
+    rid, _ = finished(client)
+    with client.stream("GET", f"/api/runs/{rid}/events") as r:
+        body = "".join(r.iter_text())
+    assert "Code checked every row" in body and "event: end" in body
