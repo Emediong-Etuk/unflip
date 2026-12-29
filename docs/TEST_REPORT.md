@@ -7,7 +7,9 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 | Check | Result |
 |---|---|
 | Backend tests: checker, file reading, agents, crash recovery, API | 231 passed on SQLite |
-| Pipeline and API tests on Postgres 16 | 62 passed (before the last two tests were added) |
+| Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
+| The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
+| Browser tests against the public site | 16 passed, 2 skipped because they need a local setup |
 | Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 18 of 18 passed |
 | The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
 | The run A result, downloaded and rechecked with `verify.py` | PASS, 300 rows |
@@ -58,6 +60,10 @@ visible too: more honest rows now need a closer look.
 | Checking 5,000 rows took 7 seconds. | Slow number search. | About 3 seconds now. |
 | "Delete now" failed in one setup. | A request without a length was refused. | Fixed, with a test. |
 
+| The first two deployments failed. | The database address was not set yet. | Set by the owner. The next one started. |
+| Long answers could not be scrolled with a keyboard. | The box could not be focused. Found by axe on the real run A rows. | Fixed. |
+| The first public smoke test failed one check of 12. | The check was wrong: it expected a run link to be refused to others. Links are private because they cannot be guessed, and the page says so. | The check now tries a wrong link. |
+
 ## A miss we know about
 
 In run A, 13 rows were repaired. We read all of them. Row 189 has the right number of days and the right link, but it still says "I don't
@@ -73,5 +79,4 @@ invoice that changed. In all four, our arithmetic shows the original was right.
 
 ## Not tested yet
 
-- The public server. The smoke test runs after each deployment.
-- The Docker image, which has not been built on a machine with Docker.
+- The AI agents on the public server. They are not switched on there yet.

@@ -2,6 +2,10 @@
 
 **Adaptive Data rewrote your answers. Unflip finds the ones it changed.**
 
+**Live: https://unflip.onrender.com** (free hosting: after a quiet spell, the first visit can take about a minute)
+
+![Unflip showing a real Adaptive Data run](docs/img/result.png)
+
 Adaptive Data improves a training set by writing a new answer for every row. Sometimes the new answer no longer says what yours said.
 We ran 300 rows through it with default settings, and **106 answers changed**:
 
@@ -65,7 +69,8 @@ average score over a sample. Unflip gives a result for every row, compared with 
 | Planted changes missed, second blind test, after fixing what the first one showed | 2 of 300 | [set 2](evidence/heldout2_code_only.json) |
 | Honest rewrites wrongly flagged | 0 of 300 in both | same files |
 | What Unflip did with run A | 194 kept, 13 repaired, 93 original answers put back | [result](evidence/demo_run.json) |
-| 20 people checking 5,000 rows each | 20 of 20 finished | [load test](evidence/load_local.json) |
+| One 5,000-row file on the public site, from upload to result | 31.5 seconds | [speed](evidence/speed_production.json) |
+| 20 people checking 5,000 rows each, on our test machine | 20 of 20 finished | [load test](evidence/load_local.json) |
 
 Others saw it too. In [Padmini Matam's audit](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/reports/adaptive_data_audit.md)
 of 5,000 rows, 1,308 verdicts changed although the instructions said not to change them. That is their own measurement. Drift varies a lot:
@@ -83,6 +88,7 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 
 | | |
 |---|---|
+| Public site, tested after deployment, with the commit it ran | [12 of 12 checks](evidence/smoke_production.json) |
 | Run A dataset | `dff72c2c-111b-40c0-9bb9-3b3d14a44007` |
 | Run A run | `dataset-dff72c2c-111b-40c0-9bb9-3b3d14a44007-1798560544417` |
 | Run B dataset | `72437941-6960-4375-8bce-c60048294638` |
