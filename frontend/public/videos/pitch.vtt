@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.556
+This invoice adds up, and the answer in the training file says so.
+
+00:00:04.556 --> 00:00:05.230
+Correct.
+
+00:00:05.230 --> 00:00:07.505
+Then Adaptive Data rewrote that answer,
+
+00:00:07.505 --> 00:00:08.771
+to make it better.
+
+00:00:08.771 --> 00:00:12.267
+Now it says incorrect, with a total that is wrong.
+
+00:00:13.046 --> 00:00:15.275
+We ran three hundred rows through it.
+
+00:00:15.275 --> 00:00:17.586
+Every one-word label came back right.
+
+00:00:17.586 --> 00:00:21.277
+But six invoice verdicts flipped, and all one hundred store answers
+
+00:00:21.277 --> 00:00:22.521
+lost their link.
+
+00:00:22.682 --> 00:00:25.006
+The quality score still went up.
+
+00:00:25.797 --> 00:00:29.177
+So we ran it again, with written rules not to change them.
+
+00:00:29.268 --> 00:00:32.277
+One hundred and four answers changed anyway.
+
+00:00:33.062 --> 00:00:36.361
+Unflip compares every new answer with your original.
+
+00:00:36.452 --> 00:00:38.346
+Code checks each row.
+
+00:00:38.507 --> 00:00:42.338
+Two different AI judges read only what code cannot settle.
+
+00:00:42.338 --> 00:00:46.415
+And a repair counts only when the code and both judges agree.
+
+00:00:48.297 --> 00:00:51.699
+You get back a clean file, and a small script that checks it again
+
+00:00:51.699 --> 00:00:53.523
+on your own computer.
+
+00:00:54.608 --> 00:00:57.164
+Better answers, and still your answers.
+
+00:00:57.197 --> 00:00:58.766
+That is Unflip.
+

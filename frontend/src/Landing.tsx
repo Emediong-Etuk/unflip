@@ -48,7 +48,7 @@ export default function Landing({ config, go }: { config: ConfigT | null; go: (i
 
 function Video({ name, title }: { name: string; title: string }) {
   return <figure><video controls preload="metadata" playsInline className="w-full rounded-xl border border-line bg-ink" poster={`/videos/${name}.jpg`}>
-    <source src={`/videos/${name}.mp4`} type="video/mp4" /><track kind="captions" src={`/videos/${name}.vtt`} srcLang="en" label="English" default />
+    <source src={`/videos/${name}.mp4`} type="video/mp4" /><track kind="captions" src={`/videos/${name}.vtt`} srcLang="en" label="English" />
   </video><figcaption className="mt-2 font-semibold">{title}</figcaption></figure>;
 }
 
