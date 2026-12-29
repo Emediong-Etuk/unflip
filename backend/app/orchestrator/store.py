@@ -26,6 +26,20 @@ def used(s, what, who=None, amount=False):
     return s.scalar(q.where(Usage.who == who) if who else q)
 
 
+def left_on_our_key(s, what, per_day, total):
+    """What visitors may still spend: the daily limit or what is left of the lifetime limit, whichever is smaller."""
+    ever = s.scalar(select(func.coalesce(func.sum(Usage.amount), 0)).where(Usage.what == what))
+    return max(0, min(per_day - used(s, what, amount=True), total - ever))
+
+
+def live_credits_left(s):
+    return left_on_our_key(s, "credits", config.LIVE_CREDITS_PER_DAY, config.LIVE_CREDITS_TOTAL)
+
+
+def agent_calls_left(s):
+    return int(left_on_our_key(s, "agent", config.DAILY_AGENT_CALLS, config.AGENT_CALLS_TOTAL))
+
+
 def recount(s, run):
     """Totals always come from the rows, never from a running counter."""
     found, final = {}, {}

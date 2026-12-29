@@ -140,7 +140,7 @@ function LiveRun({ config, go }: { config: ConfigT | null; go: (id: string) => v
       <p className="mt-2 max-w-2xl">Unflip sends {live?.rows ?? 20} sample rows through Adaptive Data on our key, waits for the new answers, then checks them. It takes a few minutes, and you can leave and come back.</p>
       {config && !live?.available && <p className="mt-3 font-semibold">Our key is not switched on for this server. Use your own key below.</p>}
       {live?.available && !!live.wait_minutes && <p className="mt-3 font-semibold">Adaption limits how many runs our account can start each hour. Try again in about {live.wait_minutes} min, use your own key, or open the finished real result.</p>}
-      {live?.available && !live.wait_minutes && live.left <= 0 && <p className="mt-3 font-semibold">Today's shared live runs are used up. Open the finished real result, or use your own key.</p>}
+      {live?.available && !live.wait_minutes && live.left <= 0 && <p className="mt-3 font-semibold">The shared live runs are used up. Open the finished real result, or use your own key.</p>}
       <details className="mt-4 max-w-2xl">
         <summary className="link min-h-11 content-center">Use my own rows or my own Adaption key</summary>
         <div className="card mt-2 grid gap-5 p-5">

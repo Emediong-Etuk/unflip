@@ -26,7 +26,7 @@ from .intake import BadFile, NeedsChoice, NoOriginals, analyse, read_table
 from .intake.detect import analyse_original
 from .intake.read import MAX_BYTES
 from .orchestrator import Worker, recount
-from .orchestrator.store import remember, say, set_info, today, used
+from .orchestrator.store import live_credits_left, remember, say, set_info, today, used
 from .security.limits import COOKIE, RateLimit, network_id, new_cookie, safe_logs, visitor_id
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -249,7 +249,7 @@ def settings(request: Request):
     with Session() as s:
         mine = used(s, "live", network_id(request))
         left = min(config.LIVE_PER_VISITOR - mine, config.LIVE_PER_DAY - used(s, "live"))
-        credits = used(s, "credits", amount=True) < config.LIVE_CREDITS_PER_DAY
+        credits = live_credits_left(s) >= 1
     numbers = json.loads((EVIDENCE / "summary.json").read_text()) if (EVIDENCE / "summary.json").exists() else None
     return {"agents": worker.models is not None, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
             "left": max(0, left) if credits else 0}, "keep_hours": config.KEEP_HOURS, "numbers": numbers,
@@ -365,8 +365,8 @@ def begin_live(request, rows, api_key):
         if not api_key:
             if used(s, "live", who) >= config.LIVE_PER_VISITOR:
                 raise HTTPException(429, f"You have used your {config.LIVE_PER_VISITOR} live runs for today. Open the finished real result, or use your own key.")
-            if used(s, "live") >= config.LIVE_PER_DAY or used(s, "credits", amount=True) >= config.LIVE_CREDITS_PER_DAY:
-                raise HTTPException(429, "Today's shared live runs are used up. Open the finished real result, or use your own key.")
+            if used(s, "live") >= config.LIVE_PER_DAY or live_credits_left(s) < 1:
+                raise HTTPException(429, "The shared live runs are used up. Open the finished real result, or use your own key.")
             s.add(Usage(day=today(), who=who, what="live"))
         run = new_run(request, kind="live", state="adapting", filename="live run", own_key=bool(api_key), pending={"rows": ready},
                       info={"live": {"mapping": {"prompt": "prompt", "completion": "completion"}, "rows": len(ready)}})

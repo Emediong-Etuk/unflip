@@ -17,6 +17,7 @@ from sqlalchemy import func, select, update
 from app import config, db, main
 from app.adaption_client.chat import PerMinute
 from app.db import Usage
+from app.orchestrator import store
 from app.orchestrator.store import today
 from app.security.limits import HideKeys, RateLimit, SafeFormatter, network_id
 
@@ -336,3 +337,15 @@ def test_event_stream(client):
 def test_database_address_can_be_pasted_as_copied(text):
     assert config.database_url(text) == "postgresql+psycopg://u:p@h/d?sslmode=require"
     assert config.database_url("sqlite:///x.db") == "sqlite:///x.db"
+
+
+def test_our_key_has_a_lifetime_limit(client, monkeypatch, sessions):
+    monkeypatch.setattr(main.worker, "adaptive", StubAdaptive())
+    assert config.LIVE_CREDITS_TOTAL + config.AGENT_CALLS_TOTAL * 0.0025 + 6 <= 20  # what the owner allows, with our own runs
+    with sessions() as s:  # spent on earlier days, so today's limits are untouched
+        s.add_all([Usage(day="2026-12-01", who="x", what="credits", amount=config.LIVE_CREDITS_TOTAL),
+                   Usage(day="2026-12-01", who="x", what="agent", amount=config.AGENT_CALLS_TOTAL)])
+        s.commit()
+        assert store.live_credits_left(s) == 0 and store.agent_calls_left(s) == 0
+    assert client.get("/api/config").json()["live"]["left"] == 0
+    assert client.post("/api/live", json={}).status_code == 429

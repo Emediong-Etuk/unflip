@@ -31,7 +31,7 @@ from ..intake.detect import analyse_original
 from ..judges import judge
 from ..repair import repair
 from ..security.regex import re2_finditer
-from .store import cleanup, recall, recount, say, set_info, today, used
+from .store import agent_calls_left, cleanup, live_credits_left, recall, recount, say, set_info, today
 
 set_regex_engine(re2_finditer)
 log = logging.getLogger("unflip.worker")
@@ -270,8 +270,8 @@ class Worker:
                     return 2
                 n = len(run.pending["rows"])
                 expected = expected_credits(n)
-                if not run.own_key and used(s, "credits", amount=True) + expected > config.LIVE_CREDITS_PER_DAY:
-                    raise BadFile("Today's shared credits for live runs are used up. Open the finished real result, or use your own key.")
+                if not run.own_key and expected > live_credits_left(s):
+                    raise BadFile("The shared credits for live runs are used up. Open the finished real result, or use your own key.")
                 # The key makes a repeat of this call return the first launch instead of paying again.
                 begun = client.start(live["uploaded_id"], live["mapping"], n, key=f"unflip-{run.id}")
                 if not run.own_key:
@@ -344,7 +344,8 @@ class Worker:
             say(s, run.id, "contract", "This file has the same shape as one you checked before, so the same protection is suggested.")
         else:
             events = []
-            run.contract = propose(pairs, self.agents_for(run), self._logger(run), lambda k, t: events.append((k, t)))
+            models = self.agents_for(run) if run.own_key or agent_calls_left(s) else None
+            run.contract = propose(pairs, models, self._logger(run), lambda k, t: events.append((k, t)))
             for kind, text in events:
                 say(s, run.id, kind, text)
             names = ", ".join(f["plain_label"].lower() for f in run.contract["protected"] if not f.get("fallback"))
@@ -383,7 +384,7 @@ class Worker:
         if run.own_key:
             return 10**9
         judged = s.scalar(select(func.count(func.distinct(AgentCall.row))).where(AgentCall.run_id == run.id, AgentCall.row.is_not(None)))
-        return max(0, min(config.MAX_JUDGED_ROWS - judged, int(config.DAILY_AGENT_CALLS - used(s, "agent", amount=True)) // 2))
+        return max(0, min(config.MAX_JUDGED_ROWS - judged, agent_calls_left(s) // 2))
 
     def _parallel(self, run, rows, work):
         """work(contract, prompt, original, adapted, fields, log) runs in other threads. A database session must stay in one
