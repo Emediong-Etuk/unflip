@@ -50,7 +50,8 @@ keep, and the rows they disagree about. It has five tools, all plain code: compa
 compare the links, and search both texts. After each result it decides what to look at next, or gives its verdict. The page shows every
 step it chose and why.
 
-It decides how to look and what happens next, in one direction only. When it finds a change, it hands the row to the repair agent. When it
+It decides how to look and what happens next, in one direction only. When it finds a change, it hands the row to the repair agent. When only a
+side detail was left out or added, it says so and the judges' decision stands: two judges who agree keep the row, and a split vote goes to a person. When it
 cannot tell, the row goes to a person. It cannot keep a row that the judges did not keep, write an answer, or see another row. If it is
 wrong about a change, the worst result is that your original answer goes back in the file. If it gives no verdict in time, the row goes to a person. It uses a
 different model from both judges. When no such model is available, the judges' decision stands, and the agent table shows that it did not run.

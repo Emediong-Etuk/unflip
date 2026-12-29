@@ -69,7 +69,7 @@ We planted 300 changes in 600 made-up rows and saved each test before its first 
 | [3, code only, first score](evidence/heldout3_code_only.json) | 3 of 300 | **70 of 300**, fixed since | 116 |
 | [3, all agents](evidence/heldout3_agents.json) | **3 of 300** | 1 | 0 |
 
-In test 3 the judges alone would have missed 18. @@LONG@@
+In test 3 the judges alone would have missed 18.
 Every result, also the poor ones: [test report](docs/TEST_REPORT.md).
 
 ## What it cannot do
@@ -86,6 +86,12 @@ docker compose up
 ```
 
 Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTION_API_KEY` first to switch the agents on.
+
+Tests, with Python 3.12 (271 tests, about half a minute):
+
+```bash
+pip install -r backend/requirements-dev.txt && python -m pytest backend/tests
+```
 
 More: [architecture](docs/ARCHITECTURE.md) · [decisions](docs/DECISIONS.md) · [test report](docs/TEST_REPORT.md) · [proof](docs/PROOF.md) · [credits](docs/CREDITS.md)
 

@@ -3,10 +3,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { api, type ConfigT } from "./api";
 import { Problem, useAction } from "./bits";
 
+// The same real row that the server sends, so that nothing changes on the page when it answers. A test compares the two.
 const EXAMPLE = {
-  question: "Classify this ticket: “Tracking for my package has not moved in 2 days.”", original: "delivery",
-  adapted: "I'm sorry to hear your package seems stuck. Tracking can pause while a parcel moves between depots. Please allow another day, then contact the courier with your tracking number.",
-  source: "",
+  "question": "Check the invoice total. Claimed total: $5,304.67",
+  "original": "CORRECT",
+  "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $4,852.41\nREASON: The subtotal of $4,411.29 plus 10% tax equals $4,852.41, not the claimed total of $5,304.67.",
+  "source": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/export.jsonl"
 };
 
 export default function Landing({ config, go }: { config: ConfigT | null; go: (id: string | null) => void }) {
@@ -82,7 +84,7 @@ function Hero({ row }: { row: typeof EXAMPLE }) {
           <p className="min-h-44 rounded-xl bg-paper p-3 text-[15px] leading-relaxed"><strong className="block text-sm">New answer</strong>{text.slice(0, shown)}</p>
         </div>
       </div>
-      <figcaption className="mt-3 text-sm text-soft">{row.source ? <a className="link" href={row.source}>A real row from our own Adaptive Data run</a> : "An invented example, to show the idea"}</figcaption>
+      <figcaption className="mt-3 text-sm text-soft"><a className="link" href={row.source}>A real row from our own Adaptive Data run</a></figcaption>
     </figure>
   );
 }

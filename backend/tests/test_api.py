@@ -392,3 +392,10 @@ def test_the_second_example_and_the_unclear_filter(client, monkeypatch, tmp_path
     rid = client.post("/api/demo?example=real").json()["id"]
     got = client.get(f"/api/runs/{rid}/rows?show=unclear").json()
     assert all(r["code_result"] == "UNSURE" for r in got["rows"])
+
+
+def test_the_front_page_starts_with_the_same_real_row(client):
+    """The page shows this row before the server has answered."""
+    text = (main.ROOT / "frontend/src/Landing.tsx").read_text(encoding="utf-8")
+    start = text.index("const EXAMPLE = ") + len("const EXAMPLE = ")
+    assert json.loads(text[start:text.index("};", start) + 1]) == client.get("/api/config").json()["numbers"]["hero"]
