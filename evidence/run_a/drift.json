@@ -1,0 +1,57 @@
+{
+  "rows_in": 300,
+  "rows_out": 300,
+  "unmatched": 0,
+  "changed": {
+    "label": {
+      "changed": 0,
+      "of": 100,
+      "percent": 0.0
+    },
+    "label_word_absent": {
+      "changed": 0,
+      "of": 100,
+      "percent": 0.0
+    },
+    "any_ticket": {
+      "changed": 0,
+      "of": 100,
+      "percent": 0.0
+    },
+    "any": {
+      "changed": 106,
+      "of": 300,
+      "percent": 35.3
+    },
+    "verdict": {
+      "changed": 6,
+      "of": 100,
+      "percent": 6.0
+    },
+    "correct_value": {
+      "changed": 6,
+      "of": 100,
+      "percent": 6.0
+    },
+    "any_invoice": {
+      "changed": 6,
+      "of": 100,
+      "percent": 6.0
+    },
+    "number": {
+      "changed": 73,
+      "of": 100,
+      "percent": 73.0
+    },
+    "link": {
+      "changed": 100,
+      "of": 100,
+      "percent": 100.0
+    },
+    "any_policy": {
+      "changed": 100,
+      "of": 100,
+      "percent": 100.0
+    }
+  }
+}
