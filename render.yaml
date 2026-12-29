@@ -2,7 +2,7 @@ services:
   - type: web
     name: unflip
     runtime: docker
-    plan: starter            # does not sleep
+    plan: free               # sleeps after 15 quiet minutes; the first visit then takes about a minute. "starter" does not sleep
     region: frankfurt
     healthCheckPath: /api/health
     envVars:
