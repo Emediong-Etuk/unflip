@@ -1,0 +1,92 @@
+{
+ "url": "https://unflip.onrender.com",
+ "rows": 20,
+ "credits": 1.0,
+ "dataset_id": "acd5303f-fd1d-45f1-9e0a-925c87f1ca66",
+ "adaption_run_id": "dataset-acd5303f-fd1d-45f1-9e0a-925c87f1ca66-1798565012905",
+ "counts": {
+  "found": {
+   "CHANGED": 4,
+   "KEPT": 16
+  },
+  "final": {
+   "KEPT": 16,
+   "ORIGINAL_RESTORED": 2,
+   "REPAIRED": 2
+  },
+  "changed": 4,
+  "total": 20
+ },
+ "adaption_score": {
+  "status": "succeeded",
+  "score_before": 7.0,
+  "score_after": 8.1
+ },
+ "contract_source": "agent",
+ "agent_calls": [
+  {
+   "role": "contract",
+   "model": "glm-5.3-flash",
+   "prompt_version": "contract-1",
+   "calls": 1,
+   "retries": 0,
+   "tokens_in": 2435,
+   "tokens_out": 692,
+   "latency_ms": 13546,
+   "cost": null,
+   "outcomes": {
+    "ok": 1
+   }
+  },
+  {
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "calls": 2,
+   "retries": 0,
+   "tokens_in": 1364,
+   "tokens_out": 143,
+   "latency_ms": 979,
+   "cost": null,
+   "outcomes": {
+    "ok": 2
+   }
+  },
+  {
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "calls": 2,
+   "retries": 0,
+   "tokens_in": 1350,
+   "tokens_out": 609,
+   "latency_ms": 996,
+   "cost": null,
+   "outcomes": {
+    "ok": 2
+   }
+  },
+  {
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "calls": 2,
+   "retries": 0,
+   "tokens_in": 1245,
+   "tokens_out": 1571,
+   "latency_ms": 12590,
+   "cost": null,
+   "outcomes": {
+    "ok": 2
+   }
+  }
+ ],
+ "verify": [
+  "Rows checked: 20   KEPT: 16   REPAIRED: 2   ORIGINAL_RESTORED: 2",
+  "",
+  "PASS: every code-decided result was reproduced.",
+  "This shows the answers were preserved. It does not show the original answers were right."
+ ],
+ "sent_back": null,
+ "note": "The site was deployed again while Adaption was still working. The new server carried on with the same dataset."
+}

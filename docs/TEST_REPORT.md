@@ -9,6 +9,8 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 | Backend tests: checker, file reading, agents, crash recovery, API | 231 passed on SQLite |
 | Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
+| A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
+| Send the clean run A file back to Adaption, from our test server | Accepted as dataset `e083aa94-dcdc-447b-8d22-450735a406ef` |
 | Browser tests against the public site | 16 passed, 2 skipped because they need a local setup |
 | Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 18 of 18 passed |
 | The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
@@ -99,4 +101,4 @@ invoice that changed. In all four, our arithmetic shows the original was right.
 
 ## Not tested yet
 
-- The AI agents on the public server. They are not switched on there yet.
+- Several live runs at once on the public site. Adaption allows our account only a few launches an hour.
