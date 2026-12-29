@@ -172,7 +172,7 @@ function Numbers({ config }: { config: ConfigT | null }) {
         <p className="max-w-3xl text-xl">In another builder's published audit of a 5,000-row run, 1,308 verdicts flipped and 33 rows passed every check, although the instructions said not to change them.</p>
         <footer className="mt-2 text-[15px]"><a className="link" href="https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/reports/adaptive_data_audit.md">Padmini Matam, numeric-fact-checker</a>, their own measurement</footer>
       </blockquote>
-      <p className="mt-6 max-w-3xl">It varies a lot. Labels and fixed formats are hit hardest, and ordinary prose much less. A changed answer is not always a wrong one, so you decide.</p>
+      <p className="mt-6 max-w-3xl">It varies a lot. In our run every one-word label survived and every link in the store answers was lost. In the audit above, labels were hit hardest. A changed answer is not always a wrong one, so you decide.</p>
     </section>
   );
 }
