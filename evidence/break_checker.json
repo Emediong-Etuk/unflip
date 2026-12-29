@@ -1,0 +1,42 @@
+[
+  {
+    "break": "ignore the last digit of every number",
+    "caught": true,
+    "result": "8 failed, 114 passed in 2.51s"
+  },
+  {
+    "break": "ignore units",
+    "caught": true,
+    "result": "5 failed, 117 passed in 2.56s"
+  },
+  {
+    "break": "ignore minus signs",
+    "caught": true,
+    "result": "2 failed, 120 passed in 2.54s"
+  },
+  {
+    "break": "ignore 'not' before a label",
+    "caught": true,
+    "result": "2 failed, 120 passed in 2.37s"
+  },
+  {
+    "break": "ignore added 'not' in sentences",
+    "caught": true,
+    "result": "1 failed, 121 passed in 2.39s"
+  },
+  {
+    "break": "treat any missing link as kept",
+    "caught": true,
+    "result": "7 failed, 115 passed in 2.42s"
+  },
+  {
+    "break": "count a mentioned label as kept",
+    "caught": true,
+    "result": "3 failed, 119 passed in 2.83s"
+  },
+  {
+    "break": "let the best field decide",
+    "caught": true,
+    "result": "3 failed, 119 passed in 2.18s"
+  }
+]
