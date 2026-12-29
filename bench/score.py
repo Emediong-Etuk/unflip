@@ -2,7 +2,7 @@
 
     python bench/score.py evidence/heldout_code_only.json            # the checker alone
     ADAPTION_API_KEY=... python bench/score.py OUT.json --agents     # with judges and repairs
-    Add --set2 for the second set.
+    Add --set2 or --set3 for the second or third set.
 """
 import hashlib, json, os, sys, time
 from collections import Counter
@@ -18,7 +18,7 @@ from app.orchestrator import Worker
 from app.adaption_client import HostedModels
 
 agents = "--agents" in sys.argv
-SET = "heldout2" if "--set2" in sys.argv else "heldout"
+SET = "heldout3" if "--set3" in sys.argv else "heldout2" if "--set2" in sys.argv else "heldout"
 raw = (ROOT / f"bench/data/{SET}.jsonl").read_bytes()
 data = [json.loads(l) for l in raw.decode().splitlines()]
 db.init()
@@ -44,7 +44,7 @@ for kind in ("prose", "label", "form"):  # three datasets, as an owner would hav
     with db.Session() as s:
         contract = s.get(db.Run, rid).contract
         for r in s.scalars(select(db.Row).where(db.Row.run_id == rid)):
-            final[r.prompt] = {"code": r.code_result, "state": r.state, "judged_changed": r.note == "judges: changed", "clean": r.clean, "contract": contract}
+            final[r.prompt] = {"code": r.code_result, "state": r.state, "judged_changed": r.note == "judges: changed", "look": next((v for v in r.votes if v["judge"] == "investigate"), None), "clean": r.clean, "contract": contract}
         calls += [(c.role, c.model, c.tokens_in, c.tokens_out, c.latency_ms, c.outcome) for c in s.scalars(select(db.AgentCall).where(db.AgentCall.run_id == rid))]
 seconds = time.perf_counter() - started
 
@@ -56,6 +56,8 @@ repairs = [r for r in data if final[r["id"]]["state"] == "REPAIRED"]
 # "Matches the known answer" is judged against the original, the only truth in this set.
 ok = [r for r in repairs if check_row(final[r["id"]]["contract"], r["original"], final[r["id"]]["clean"])["state"] == "KEPT"]
 missed = [r for r in planted if not flagged(r) and not person(r)]
+stopped = [r for r in data if (final[r["id"]]["look"] or {}).get("verdict", "same") != "same"]  # the judges alone would have kept these
+looks = [f["look"] for f in final.values() if f["look"]]
 out = {
     "dataset": SET, "dataset_sha256": hashlib.sha256(raw).hexdigest(), "checker_version": CHECKER_VERSION, "agents": agents, "contract": "built-in rules",
     "planted_changes_caught": rate(sum(map(flagged, planted)), len(planted)),
@@ -67,6 +69,10 @@ out = {
     "untouched_sent_to_a_person": rate(sum(map(person, clean)), len(clean)),
     "rows_sent_to_a_person": rate(sum(map(person, data)), len(data)),
     "repairs_by_agent_passing_and_matching": rate(len(ok), len(repairs)),
+    "investigator": {"rows_it_looked_at": len(looks), "steps_it_chose": dict(Counter(s["tool"] for v in looks for s in v["steps"])),
+                     "different_orders_of_steps": len({tuple(s["tool"] for s in v["steps"]) for v in looks}),
+                     "planted_changes_it_stopped": sum(bool(r["planted"]) for r in stopped), "untouched_rows_it_stopped": sum(not r["planted"] for r in stopped)},
+    "planted_changes_missed_by_the_judges_without_it": rate(len(missed) + sum(bool(r["planted"]) for r in stopped), len(planted)),
     "seconds_per_1000_rows": round(1000 * seconds / len(data), 2),
     "agent_calls": len(calls), "agent_tokens": sum(c[2] + c[3] for c in calls), "models": sorted({f"{c[0]}: {c[1]}" for c in calls}),
     "missed_examples": [{k: r[k] for k in ("id", "planted", "original", "adapted")} for r in missed[:20]],

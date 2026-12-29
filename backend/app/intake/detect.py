@@ -1,7 +1,8 @@
 """Work out which columns are which, and match rows. Never by position: exports are reordered."""
 from collections import Counter, defaultdict
 
-ADAPTED = ("enhanced_completion", "adapted_completion", "enhanced_answer")
+# The first three come from Adaption. The others are for files that another tool or model rewrote.
+ADAPTED = ("enhanced_completion", "adapted_completion", "enhanced_answer", "new_answer", "rewritten_answer")
 PROMPTS = ("prompt", "instruction", "question", "input", "text", "query", "user", "message")
 ANSWERS = ("completion", "answer", "label", "output", "response", "target", "category", "verdict", "class")
 IDS = ("unflip_id", "id", "row_id", "uuid", "uid", "example_id")

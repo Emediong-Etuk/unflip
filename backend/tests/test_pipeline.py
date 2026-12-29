@@ -374,11 +374,12 @@ def test_no_model_does_two_jobs_that_check_each_other(monkeypatch):
     from types import SimpleNamespace as N
     from app import config
     from app.adaption_client import HostedModels
-    monkeypatch.setattr(config, "MODELS", {r: "one,two,three" for r in ("contract", "judge_a", "judge_b", "repair")})
+    monkeypatch.setattr(config, "MODELS", {r: "one,two,three" for r in ("contract", "judge_a", "judge_b", "investigate", "repair")})
     for have, want in ((["one", "two", "three"], ["one", "two", "three"]), (["one", "two"], ["one", "two", None]), (["one"], ["one", None, None])):
         m = HostedModels("k")
         m.client = N(models=N(list=lambda type: N(data=[N(id=x) for x in have])))
         assert [m.models()[r] for r in ("judge_a", "judge_b", "repair")] == want
+        assert m.models()["investigate"] == want[2]  # never a model that judged the row
 
 
 def test_a_slow_model_is_replaced_but_a_judge_never_is():

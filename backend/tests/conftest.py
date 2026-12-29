@@ -21,7 +21,7 @@ class FakeModels:
         self.answers, self.seen = answers, []
 
     def models(self):
-        return {r: f"fake-{r}" for r in ("contract", "judge_a", "judge_b", "repair")}
+        return {r: f"fake-{r}" for r in ("contract", "judge_a", "judge_b", "repair", *(["investigate"] if "investigate" in self.answers else []))}
 
     def complete(self, role, system, user):
         self.seen.append((role, user))

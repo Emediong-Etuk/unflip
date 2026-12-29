@@ -124,7 +124,9 @@ function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean;
       <div className="mt-4 grid gap-2 border-t border-line pt-4 text-[15px]">
         <div {...tag("caught")}>
           {bad.length > 0 ? <ul>{bad.map((f) => <li key={f.field} className="break-words"><strong>{label(f.field)}:</strong> was “{f.original}”, now “{f.adapted}”</li>)}</ul> : <p>{row.state === "KEPT" ? "Every protected part is the same." : "Code could not settle this row."}</p>}
-          {row.votes.map((v) => <p key={v.judge}>{v.judge === "judge_a" ? "Judge A" : "Judge B"}{v.model ? ` (${v.model})` : ""} says: {SAID[v.verdict] ?? v.verdict}.{v.adapted_quote ? ` It points to “${v.adapted_quote}”.` : ""}</p>)}
+          {row.votes.filter((v) => v.judge !== "investigate").map((v) => <p key={v.judge}>{v.judge === "judge_a" ? "Judge A" : "Judge B"}{v.model ? ` (${v.model})` : ""} says: {SAID[v.verdict] ?? v.verdict}.{v.adapted_quote ? ` It points to “${v.adapted_quote}”.` : ""}</p>)}
+          {row.votes.filter((v) => v.judge === "investigate").map((v) => <div key="investigate" className="mt-2"><p>Investigator{v.model ? ` (${v.model})` : ""} says: {SAID[v.verdict] ?? v.verdict}. {v.why}</p>
+            {!!v.steps?.length && <details><summary className="link min-h-11 content-center">The {plural(v.steps.length, "check")} it chose</summary><ol className="ml-5 list-decimal">{v.steps.map((s, i) => <li key={i}>{TOOL[s.tool] ?? s.tool}{s.text ? ` “${s.text}”` : ""}{s.why ? `: ${s.why}` : ""}</li>)}</ol></details>}</div>)}
           {row.note && !row.note.startsWith("judges:") && <p>{row.note}</p>}
         </div>
         <div {...tag("repaired")}>
@@ -141,7 +143,8 @@ function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean;
   );
 }
 
-const ROLE: Record<string, string> = { contract: "Suggested what to protect", judge_a: "Judge A", judge_b: "Judge B", repair: "Repaired answers" };
+const TOOL: Record<string, string> = { numbers: "Compared the numbers", negations: "Looked for “not” and “never”", word_differences: "Listed the words that differ", links: "Compared the links", find: "Searched for" };
+const ROLE: Record<string, string> = { investigate: "Investigator", contract: "Suggested what to protect", judge_a: "Judge A", judge_b: "Judge B", repair: "Repaired answers" };
 
 function Agents({ run }: { run: RunT }) {
   return <section className="mt-12" data-tour="agents" aria-labelledby="agents"><h2 id="agents" className="text-2xl font-bold">What the agents did</h2>
@@ -152,7 +155,7 @@ function Agents({ run }: { run: RunT }) {
           <th scope="row" className="py-2 pr-4 font-semibold">{ROLE[c.role]}</th><td className="py-2 pr-4 font-mono text-[13px]">{c.model}<br />{c.prompt_version}</td><td className="py-2 pr-4">{c.calls}</td><td className="py-2 pr-4">{c.retries}</td>
           <td className="py-2 pr-4">{(c.latency_ms / 1000).toFixed(1)} s</td><td className="py-2 pr-4">{c.tokens_in.toLocaleString("en")} / {c.tokens_out.toLocaleString("en")}</td>
           <td className="py-2 pr-4">{c.cost == null ? "not reported" : c.cost}</td><td className="py-2 pr-4">{Object.entries(c.outcomes).map(([o, n]) => `${n} ${o}`).join(", ")}</td></tr>)}</tbody></table></div>}
-    <p className="mt-3 max-w-3xl text-[15px] text-soft">Agents only suggest. Code checks every repair, two judges must agree before a row they read counts as kept, and everything else comes to you.</p>
+    <p className="mt-3 max-w-3xl text-[15px] text-soft">Agents only suggest. Code checks every repair, two judges must agree before a row they read counts as kept, an investigator then tries to prove them wrong, and everything else comes to you.</p>
   </section>;
 }
 

@@ -19,6 +19,7 @@ from functools import partial
 from pathlib import Path
 
 import adaption
+import httpx
 from sqlalchemy import and_, func, or_, select, true, update
 
 from .. import config
@@ -28,6 +29,7 @@ from ..contract import fingerprint, propose
 from ..db import AgentCall, Row, Run, Session, Usage, now
 from ..intake import BadFile, analyse, build_rows, missing_rows, read_table
 from ..intake.detect import analyse_original
+from ..investigator import investigate
 from ..judges import judge
 from ..repair import repair
 from ..security.regex import re2_finditer
@@ -85,6 +87,8 @@ class Worker:
         for i, lane in enumerate(lanes):
             self.threads.append(threading.Thread(target=self._loop, args=(lane,), daemon=True, name=f"worker-{i}-{lane}"))
         self.threads.append(threading.Thread(target=self._heartbeat, daemon=True, name="heartbeat"))
+        if config.PUBLIC_URL:
+            self.threads.append(threading.Thread(target=self._keep_awake, daemon=True, name="keep-awake"))
         for t in self.threads:
             t.start()
 
@@ -107,6 +111,13 @@ class Worker:
             if not worked:
                 self.wake.wait(1)
                 self.wake.clear()
+
+    def _keep_awake(self, every=600):
+        while not self.stop_flag.wait(every) and today() <= config.KEEP_AWAKE_UNTIL:
+            try:
+                httpx.get(config.PUBLIC_URL + "/api/health", timeout=15)
+            except httpx.HTTPError:
+                log.info("could not reach our own address")
 
     def _heartbeat(self):
         last_cleanup = 0
@@ -396,7 +407,7 @@ class Worker:
         if run.own_key:
             return 10**9
         judged = s.scalar(select(func.count(func.distinct(AgentCall.row))).where(AgentCall.run_id == run.id, AgentCall.row.is_not(None)))
-        return max(0, min(config.MAX_JUDGED_ROWS - judged, agent_calls_left(s) // 2))
+        return max(0, min(config.MAX_JUDGED_ROWS - judged, agent_calls_left(s) // 4))
 
     def _parallel(self, run, rows, work):
         """work(contract, prompt, original, adapted, fields, log) runs in other threads. A database session must stay in one
@@ -439,16 +450,27 @@ class Worker:
             result = judge(models, *args)
             if result[0] == "unavailable" and any(v.get("temporary") for v in result[1]):
                 raise AgentUnavailable("both judges")
+            if result[0] == "same":  # both judges would keep it, so a third agent tries to prove them wrong
+                look = investigate(models, *args)
+                if look["verdict"] == "unavailable" and look.get("temporary"):
+                    raise AgentUnavailable("investigator")
+                if look["verdict"] != "unavailable":
+                    return ("same" if look["verdict"] == "same" else "doubt"), result[1] + [look]
             return result
 
         for row, (decision, votes) in self._parallel(run, rows, work):
             row.votes = votes
             if decision == "same":
                 self._final(row, "KEPT", "judges", row.adapted)
-                say(s, run.id, "judge", f"Both judges say row {row.n} still has the same answer.", row.n)
+                say(s, run.id, "judge", f"Both judges say row {row.n} still has the same answer" + (f", and the investigator agrees after {len(votes[-1]['steps'])} checks." if votes[-1]["judge"] == "investigate" else "."), row.n)
             elif decision == "changed":
                 row.stage, row.note = "repair", "judges: changed"
                 say(s, run.id, "judge", f"Both judges say the answer in row {row.n} changed.", row.n)
+            elif decision == "doubt":
+                why = ("Both judges say the answer is the same, but the investigator found a difference." if votes[-1]["verdict"] == "changed"
+                       else "Both judges say the answer is the same, but the investigator could not confirm it.")
+                self._final(row, "NEEDS_YOU", None, row.original, why)
+                say(s, run.id, "judge", f"Row {row.n}: {why} Saved for you.", row.n)
             else:
                 said = [v["verdict"] for v in votes]
                 if "void" in said:
