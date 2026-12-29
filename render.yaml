@@ -18,3 +18,4 @@ databases:
   - name: unflip-db
     plan: free
     region: frankfurt
+    ipAllowList: []          # only the web service can reach it
