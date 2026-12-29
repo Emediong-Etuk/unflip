@@ -43,8 +43,8 @@ LIVE_ROWS = _int("UNFLIP_LIVE_ROWS", 20)
 LIVE_PER_VISITOR = _int("UNFLIP_LIVE_PER_VISITOR", 2)
 LIVE_PER_DAY = _int("UNFLIP_LIVE_PER_DAY", 40)
 LIVE_CREDITS_PER_DAY = float(os.environ.get("UNFLIP_LIVE_CREDITS_PER_DAY", "10"))
-# Never spend more than this on our key, over the whole life of the site. The owner allows 20 credits in total, and our own runs took 9.
-LIVE_CREDITS_TOTAL = float(os.environ.get("UNFLIP_LIVE_CREDITS_TOTAL", "6"))
+# Never spend more than this on our key, over the whole life of the site. The owner allows 30 credits in total, and our own runs took 9.
+LIVE_CREDITS_TOTAL = float(os.environ.get("UNFLIP_LIVE_CREDITS_TOTAL", "16"))
 AGENT_CALLS_TOTAL = _int("UNFLIP_AGENT_CALLS_TOTAL", 2000)  # counted as 5 credits, which is more than they should cost
 COOKIE_SECURE = os.environ.get("UNFLIP_COOKIE_SECURE", "0") == "1"
 SECRET = os.environ.get("UNFLIP_SECRET", "local-development-only")

@@ -354,7 +354,7 @@ def test_database_address_can_be_pasted_as_copied(text):
 
 def test_our_key_has_a_lifetime_limit(client, monkeypatch, sessions):
     monkeypatch.setattr(main.worker, "adaptive", StubAdaptive())
-    assert config.LIVE_CREDITS_TOTAL + config.AGENT_CALLS_TOTAL * 0.0025 + 9 <= 20  # what the owner allows, with our own runs A, B and C
+    assert config.LIVE_CREDITS_TOTAL + config.AGENT_CALLS_TOTAL * 0.0025 + 9 <= 30  # what the owner allows, with our own runs A, B and C
     with sessions() as s:  # spent on earlier days, so today's limits are untouched
         s.add_all([Usage(day="2026-12-01", who="x", what="credits", amount=config.LIVE_CREDITS_TOTAL),
                    Usage(day="2026-12-01", who="x", what="agent", amount=config.AGENT_CALLS_TOTAL)])
