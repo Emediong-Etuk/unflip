@@ -2,6 +2,7 @@
 
     python bench/score.py evidence/heldout_code_only.json            # the checker alone
     ADAPTION_API_KEY=... python bench/score.py OUT.json --agents     # with judges and repairs
+    Add --set2 for the second set.
 """
 import hashlib, json, os, sys, time
 from collections import Counter
@@ -17,7 +18,8 @@ from app.orchestrator import Worker
 from app.adaption_client import HostedModels
 
 agents = "--agents" in sys.argv
-raw = (ROOT / "bench/data/heldout.jsonl").read_bytes()
+SET = "heldout2" if "--set2" in sys.argv else "heldout"
+raw = (ROOT / f"bench/data/{SET}.jsonl").read_bytes()
 data = [json.loads(l) for l in raw.decode().splitlines()]
 db.init()
 models = HostedModels() if agents else None
@@ -55,7 +57,7 @@ repairs = [r for r in data if final[r["id"]]["state"] == "REPAIRED"]
 ok = [r for r in repairs if check_row(final[r["id"]]["contract"], r["original"], final[r["id"]]["clean"])["state"] == "KEPT"]
 missed = [r for r in planted if not flagged(r) and not person(r)]
 out = {
-    "dataset_sha256": hashlib.sha256(raw).hexdigest(), "checker_version": CHECKER_VERSION, "agents": agents, "contract": "built-in rules",
+    "dataset": SET, "dataset_sha256": hashlib.sha256(raw).hexdigest(), "checker_version": CHECKER_VERSION, "agents": agents, "contract": "built-in rules",
     "planted_changes_caught": rate(sum(map(flagged, planted)), len(planted)),
     "planted_changes_sent_to_a_person": rate(sum(person(r) for r in planted), len(planted)),
     "planted_changes_missed": rate(len(missed), len(planted)),
@@ -69,7 +71,7 @@ out = {
     "agent_calls": len(calls), "agent_tokens": sum(c[2] + c[3] for c in calls), "models": sorted({f"{c[0]}: {c[1]}" for c in calls}),
     "missed_examples": [{k: r[k] for k in ("id", "planted", "original", "adapted")} for r in missed[:20]],
     "wrongly_flagged_examples": [{k: r[k] for k in ("id", "original", "adapted")} for r in clean if flagged(r)][:20],
-    "note": "The held-out rows are synthetic. The set was frozen before the first score and the checker was not tuned on it.",
+    "note": "The held-out rows are synthetic. Each set was committed before its first score.",
 }
 Path(sys.argv[1]).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
 print(json.dumps({k: v for k, v in out.items() if "examples" not in k}, indent=1))
