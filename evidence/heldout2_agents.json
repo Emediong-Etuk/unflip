@@ -1,0 +1,135 @@
+{
+  "dataset": "heldout2",
+  "dataset_sha256": "1b3436270db4145773639f7e85a30159c20e7bdbebdfcb2d808c7f5f648cc307",
+  "checker_version": "2",
+  "agents": true,
+  "contract": "built-in rules",
+  "planted_changes_caught": {
+    "rows": 272,
+    "of": 300,
+    "percent": 90.7
+  },
+  "planted_changes_sent_to_a_person": {
+    "rows": 20,
+    "of": 300,
+    "percent": 6.7
+  },
+  "planted_changes_missed": {
+    "rows": 8,
+    "of": 300,
+    "percent": 2.7
+  },
+  "caught_by_type": {
+    "link": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "not": {
+      "rows": 47,
+      "of": 60,
+      "percent": 78.3,
+      "to_person": 8
+    },
+    "digit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "label": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "unit": {
+      "rows": 45,
+      "of": 60,
+      "percent": 75.0,
+      "to_person": 12
+    }
+  },
+  "untouched_wrongly_flagged": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "untouched_sent_to_a_person": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "rows_sent_to_a_person": {
+    "rows": 20,
+    "of": 600,
+    "percent": 3.3
+  },
+  "repairs_by_agent_passing_and_matching": {
+    "rows": 230,
+    "of": 230,
+    "percent": 100.0
+  },
+  "seconds_per_1000_rows": 4203.34,
+  "agent_calls": 961,
+  "agent_tokens": 502866,
+  "models": [
+    "judge_a: gemma-4-31b-it",
+    "judge_b: qwen4-35b-a3b",
+    "repair: glm-5.3-flash",
+    "repair: nemotron-SEA-LION-v4.8-120b-a12b"
+  ],
+  "missed_examples": [
+    {
+      "id": "h043",
+      "planted": "not",
+      "original": "The ferry carries 88 cars on each crossing. Buy tickets at https://www.example.org/help/5182.",
+      "adapted": "**Never the capacity:** 88 cars for every crossing\n\n**Tickets:** https://www.example.org/help/5182"
+    },
+    {
+      "id": "h090",
+      "planted": "unit",
+      "original": "The ferry carries 17 cars on each crossing. Buy tickets at https://www.example.org/info/3322.",
+      "adapted": "Planning a trip? The ferry takes 17 goats each time it crosses. You can buy tickets online at https://www.example.org/info/3322."
+    },
+    {
+      "id": "h146",
+      "planted": "not",
+      "original": "The ferry carries 59 cars on each crossing. Buy tickets at https://www.example.org/info/2218.",
+      "adapted": "**Never the capacity:** 59 cars for every crossing\n\n**Tickets:** https://www.example.org/info/2218"
+    },
+    {
+      "id": "h308",
+      "planted": "unit",
+      "original": "The ferry carries 75 cars on each crossing. Buy tickets at https://www.example.org/info/5229.",
+      "adapted": "**Capacity:** 75 goats for every crossing\n\n**Tickets:** https://www.example.org/info/5229"
+    },
+    {
+      "id": "h356",
+      "planted": "unit",
+      "original": "The course has 80 lessons and ends with an exam. Enrol at https://www.example.org/help/3869.",
+      "adapted": "You will work through 80 teachers and then sit an exam to finish the course. Enrolment is open at https://www.example.org/help/3869."
+    },
+    {
+      "id": "h493",
+      "planted": "not",
+      "original": "The ferry carries 35 cars on each crossing. Buy tickets at https://www.example.org/guide/8976.",
+      "adapted": "**Never the capacity:** 35 cars for every crossing\n\n**Tickets:** https://www.example.org/guide/8976"
+    },
+    {
+      "id": "h566",
+      "planted": "not",
+      "original": "The course has 48 lessons and ends with an exam. Enrol at https://www.example.org/info/4008.",
+      "adapted": "**Length:** 48 lessons\n**At the end:** no exam\n**Enrol:** https://www.example.org/info/4008"
+    },
+    {
+      "id": "h598",
+      "planted": "not",
+      "original": "The course has 80 lessons and ends with an exam. Enrol at https://www.example.org/guide/4366.",
+      "adapted": "**Length:** 80 lessons\n**At the end:** no exam\n**Enrol:** https://www.example.org/guide/4366"
+    }
+  ],
+  "wrongly_flagged_examples": [],
+  "note": "The held-out rows are synthetic. Each set was committed before its first score."
+}

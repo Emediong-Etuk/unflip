@@ -65,9 +65,10 @@ average score over a sample. Unflip gives a result for every row, compared with 
 |---|---|---|
 | Answers changed, default settings | 106 of 300 | [run A](evidence/run_a/drift.json) |
 | Answers changed, with rules against it | 104 of 300 | [run B](evidence/run_b/drift.json) |
-| Planted changes missed, first blind test | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
-| Planted changes missed, second blind test, after fixing what the first one showed | 2 of 300 | [set 2](evidence/heldout2_code_only.json) |
-| Honest rewrites wrongly flagged | 0 of 300 in both | same files |
+| Planted changes missed, first blind test, code only | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
+| Second blind test, after fixing what the first one showed, code only | 2 of 300 missed, 59 of 300 untouched rows left for a person | [set 2](evidence/heldout2_code_only.json) |
+| The same second test with the AI judges | 8 of 300 missed, 0 of 300 untouched rows left for a person | [set 2, judges](evidence/heldout2_agents.json) |
+| Honest rewrites wrongly flagged | 0 of 300 every time | same files |
 | What Unflip did with run A | 194 kept, 13 repaired, 93 original answers put back | [result](evidence/demo_run.json) |
 | One 5,000-row file on the public site, from upload to result | 31.5 seconds | [speed](evidence/speed_production.json) |
 | 20 people checking 5,000 rows each, on our test machine | 20 of 20 finished | [load test](evidence/load_local.json) |

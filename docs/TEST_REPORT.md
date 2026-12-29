@@ -33,6 +33,27 @@ Set 1 missed our target of 98% caught. It showed two gaps: an added "not", and a
 We fixed both. Set 1 was then no longer unseen, so we wrote set 2 with new subjects and scored that once. The price of the fix is
 visible too: more honest rows now need a closer look.
 
+### Set 2 again, with the AI judges and repairs
+
+| | Code only | With the agents |
+|---|---|---|
+| Caught | 225 of 300 (75.0%) | 272 of 300 (90.7%) |
+| Sent to a person | 73 (24.3%) | 20 (6.7%) |
+| **Missed** | **2 (0.7%)** | **8 (2.7%)** |
+| Untouched rows wrongly flagged | 0 of 300 | 0 of 300 |
+| Untouched rows sent to a person | 59 (19.7%) | 0 of 300 |
+
+**This misses our target of 98% caught.** 97.3% were caught or sent to a person. The judges are a trade: they settled every honest row that code
+was unsure about, so nobody has to read those, but both judges wrongly accepted 6 more changed rows. All 8 misses are an added "not" or a
+swapped thing, such as "17 cars" turned into "17 goats". Every changed digit, link and label was caught. We did not tune anything
+after seeing this. [All the misses](../evidence/heldout2_agents.json)
+
+- **Repairs:** the agent repaired 230 rows. All 230 hold the original facts when checked again, but a repair is only accepted after that same
+  check, so this shows that the rule holds and not that every sentence reads well.
+- **Time:** 42 minutes for 600 rows, or about 70 minutes for 1,000. Nearly all of it is waiting, because Adaption's Free plan allows 25 model calls a minute.
+- **Cost:** 961 calls and 502,866 tokens. Even at the highest price we pay per token, that is about 0.4 credits for 1,000 rows. This is our
+  calculation from Adaption's price list, since the replies do not state a cost.
+
 ## Many people at once
 
 20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.
