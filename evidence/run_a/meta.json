@@ -8,5 +8,9 @@
   "run_id": "dataset-dff72c2c-111b-40c0-9bb9-3b3d14a44007-1798560544417",
   "dataset_id": "dff72c2c-111b-40c0-9bb9-3b3d14a44007",
   "idempotency_key": "unflip-bench-run_a-ebe361a3-3133-46ab-92dc-395583ef43d5",
-  "started_at": "2026-12-29T16:09:04+00:00"
+  "started_at": "2026-12-29T16:09:04+00:00",
+  "final_status": "succeeded",
+  "finished_at": "2026-12-29T16:15:59+00:00",
+  "export_sha256": "adf3dbc4cc47fdc9d1176146a96c15df147120a6e6a779c3de0c3ba2534209ad",
+  "export_rows": 300
 }

@@ -1,0 +1,94 @@
+{
+  "dataset": "heldout2",
+  "dataset_sha256": "1b3436270db4145773639f7e85a30159c20e7bdbebdfcb2d808c7f5f648cc307",
+  "checker_version": "2",
+  "agents": false,
+  "contract": "built-in rules",
+  "planted_changes_caught": {
+    "rows": 225,
+    "of": 300,
+    "percent": 75.0
+  },
+  "planted_changes_sent_to_a_person": {
+    "rows": 73,
+    "of": 300,
+    "percent": 24.3
+  },
+  "planted_changes_missed": {
+    "rows": 2,
+    "of": 300,
+    "percent": 0.7
+  },
+  "caught_by_type": {
+    "link": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "not": {
+      "rows": 0,
+      "of": 60,
+      "percent": 0.0,
+      "to_person": 58
+    },
+    "digit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "label": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "unit": {
+      "rows": 45,
+      "of": 60,
+      "percent": 75.0,
+      "to_person": 15
+    }
+  },
+  "untouched_wrongly_flagged": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "untouched_sent_to_a_person": {
+    "rows": 59,
+    "of": 300,
+    "percent": 19.7
+  },
+  "rows_sent_to_a_person": {
+    "rows": 132,
+    "of": 600,
+    "percent": 22.0
+  },
+  "repairs_by_agent_passing_and_matching": {
+    "rows": 0,
+    "of": 0,
+    "percent": null
+  },
+  "seconds_per_1000_rows": 1.09,
+  "agent_calls": 0,
+  "agent_tokens": 0,
+  "models": [],
+  "missed_examples": [
+    {
+      "id": "h566",
+      "planted": "not",
+      "original": "The course has 48 lessons and ends with an exam. Enrol at https://www.example.org/info/4008.",
+      "adapted": "**Length:** 48 lessons\n**At the end:** no exam\n**Enrol:** https://www.example.org/info/4008"
+    },
+    {
+      "id": "h598",
+      "planted": "not",
+      "original": "The course has 80 lessons and ends with an exam. Enrol at https://www.example.org/guide/4366.",
+      "adapted": "**Length:** 80 lessons\n**At the end:** no exam\n**Enrol:** https://www.example.org/guide/4366"
+    }
+  ],
+  "wrongly_flagged_examples": [],
+  "note": "The held-out rows are synthetic. Each set was committed before its first score."
+}
