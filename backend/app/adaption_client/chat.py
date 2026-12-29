@@ -39,16 +39,18 @@ class PerMinute:
         self.limit, self.clock, self.sleep = limit, clock, sleep
         self.starts, self.lock = deque(), threading.Lock()
 
-    def wait(self):
+    def wait(self, keep=0):
+        """keep: how many starts to leave free for more urgent calls."""
+        limit = max(1, self.limit - keep)
         while True:
             with self.lock:
                 t = self.clock()
                 while self.starts and t - self.starts[0] >= 60:
                     self.starts.popleft()
-                if len(self.starts) < self.limit:
+                if len(self.starts) < limit:
                     self.starts.append(t)
                     return
-                pause = 60 - (t - self.starts[0]) + 0.05  # the extra keeps rounding from ever giving a wait of zero
+                pause = 60 - (t - self.starts[len(self.starts) - limit]) + 0.05  # the extra keeps rounding from ever giving a wait of zero
             self.sleep(pause)
 
 
@@ -88,16 +90,17 @@ class HostedModels:
         model = self.models()[role]
         if not model:
             raise AgentUnavailable(f"no hosted model available for {role}", temporary=False)
+        keep = 0 if role == "contract" else config.CALLS_KEPT_FOR_FIRST_STEP
         try:
-            return self._call(model, system, user, retries=0 if self.spare.get(role) else None)
+            return self._call(model, system, user, keep, retries=0 if self.spare.get(role) else None)
         except AgentUnavailable as e:
             if not e.temporary or not self.spare.get(role):
                 raise
-        return self._call(self.spare[role][0], system, user)
+        return self._call(self.spare[role][0], system, user, keep)
 
-    def _call(self, model, system, user, retries=None):
+    def _call(self, model, system, user, keep=0, retries=None):
         client = self.client if retries is None else self.client.with_options(max_retries=retries)
-        self.pace.wait()
+        self.pace.wait(keep)
         try:
             r = client.chat.completions.create(
                 model=model, temperature=0, max_completion_tokens=6000, response_format={"type": "json_object"},

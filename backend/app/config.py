@@ -24,8 +24,11 @@ MODELS = {
     "repair": os.environ.get("UNFLIP_REPAIR_MODEL", "glm-5.3-flash,nemotron-SEA-LION-v4.8-120b-a12b,deepseek-v4.1-flash-1017"),
 }
 LEASE_SECONDS = _int("UNFLIP_LEASE_SECONDS", 30)
-WORKERS = _int("UNFLIP_WORKERS", 3)
+WORKERS = _int("UNFLIP_WORKERS", 3)              # take any run, and may wait a long time for a model
+FIRST_STEP_WORKERS = _int("UNFLIP_FIRST_STEP_WORKERS", 2)  # only read new files, so nobody waits behind other people's repairs
+CODE_WORKERS = _int("UNFLIP_CODE_WORKERS", 1)    # only take work that needs no model
 MODEL_CALLS_PER_MINUTE = _int("UNFLIP_MODEL_CALLS_PER_MINUTE", 24)  # Adaption's Free plan allows 25
+CALLS_KEPT_FOR_FIRST_STEP = _int("UNFLIP_CALLS_KEPT_FOR_FIRST_STEP", 4)  # of those, never used for judging or repairing
 JUDGE_CONCURRENCY = _int("UNFLIP_JUDGE_CONCURRENCY", 6)
 KEEP_HOURS = _int("UNFLIP_KEEP_HOURS", 24)
 MAX_JUDGED_ROWS = _int("UNFLIP_MAX_JUDGED_ROWS", 150)       # per run on the shared key

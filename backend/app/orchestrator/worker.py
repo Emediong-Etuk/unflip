@@ -19,7 +19,7 @@ from functools import partial
 from pathlib import Path
 
 import adaption
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import and_, func, or_, select, true, update
 
 from .. import config
 from ..adaption_client import AdaptiveData, AgentUnavailable, HostedModels, expected_credits, is_temporary, launch_wait, user_message
@@ -81,8 +81,9 @@ class Worker:
     # ------------------------------------------------------------ threads
 
     def start(self):
-        for i in range(config.WORKERS):
-            self.threads.append(threading.Thread(target=self._loop, daemon=True, name=f"worker-{i}"))
+        lanes = ["any"] * config.WORKERS + ["first"] * config.FIRST_STEP_WORKERS + ["code"] * config.CODE_WORKERS
+        for i, lane in enumerate(lanes):
+            self.threads.append(threading.Thread(target=self._loop, args=(lane,), daemon=True, name=f"worker-{i}-{lane}"))
         self.threads.append(threading.Thread(target=self._heartbeat, daemon=True, name="heartbeat"))
         for t in self.threads:
             t.start()
@@ -96,15 +97,15 @@ class Worker:
             s.execute(update(Run).where(Run.lease_owner == self.name).values(lease_until=dt.datetime(2000, 1, 1), lease_owner=""))
             s.commit()
 
-    def _loop(self):
+    def _loop(self, lane):
         while not self.stop_flag.is_set():
             try:
-                worked = self.tick()
+                worked = self.tick(lane)
             except Exception:
                 log.exception("worker step failed")
                 worked = False
             if not worked:
-                self.wake.wait(0.5)
+                self.wake.wait(1)
                 self.wake.clear()
 
     def _heartbeat(self):
@@ -124,9 +125,20 @@ class Worker:
 
     # ------------------------------------------------------------ one step
 
-    def claim(self):
+    def _takes(self, lane):
+        """What a worker of this lane may claim. Models can take a minute to answer, so runs that wait for them must
+        never hold every worker: a file that needs no model, or has just arrived, would stand still behind them."""
+        if lane == "any":
+            return true()
+        no_model = or_(Run.state == "checking", Run.code_only)
+        if self.models is None:
+            no_model = or_(no_model, ~Run.own_key)
+        no_model = and_(no_model, Run.state != "adapting")
+        return no_model if lane == "code" else or_(no_model, Run.state == "uploaded")
+
+    def claim(self, lane="any"):
         with self.Session() as s:
-            run = s.scalar(select(Run).where(Run.state.in_(ACTIVE), Run.lease_until < now())
+            run = s.scalar(select(Run).where(Run.state.in_(ACTIVE), Run.lease_until < now(), self._takes(lane))
                            .order_by(Run.lease_until).limit(1).with_for_update(skip_locked=True))
             if not run:
                 return None
@@ -136,9 +148,9 @@ class Worker:
             s.commit()
             return run.id if got.rowcount else None
 
-    def tick(self):
+    def tick(self, lane="any"):
         """Claim a run, do one bounded piece of work, release it. Returns False when there was nothing to do."""
-        run_id = self.claim()
+        run_id = self.claim(lane)
         if not run_id:
             return False
         self.held.add(run_id)

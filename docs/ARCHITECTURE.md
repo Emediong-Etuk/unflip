@@ -42,7 +42,8 @@ flowchart LR
 Runs and rows live in Postgres. A worker claims a run with `SELECT … FOR UPDATE SKIP LOCKED` and holds a short lease, which a
 heartbeat renews. Work is done in batches of 250 rows, and each batch is saved before the next begins. If the process dies, the
 lease expires and any worker continues from the last saved batch. Judge votes are remembered by content, so the same question is
-not paid for twice. A live run sends an idempotency key, so a retry cannot start a second paid run.
+not paid for twice. Some workers only take work that needs no model, or new files, so a visitor never waits behind other runs that
+wait for a slow model. A live run sends an idempotency key, so a retry cannot start a second paid run.
 
 ## When something fails
 

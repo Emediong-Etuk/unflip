@@ -26,7 +26,7 @@ from .intake import BadFile, NeedsChoice, NoOriginals, analyse, read_table
 from .intake.detect import analyse_original
 from .intake.read import MAX_BYTES
 from .orchestrator import Worker, recount
-from .orchestrator.store import live_credits_left, remember, say, set_info, today, used
+from .orchestrator.store import agent_calls_left, live_credits_left, remember, say, set_info, today, used
 from .security.limits import COOKIE, RateLimit, network_id, new_cookie, safe_logs, visitor_id
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -249,9 +249,9 @@ def settings(request: Request):
     with Session() as s:
         mine = used(s, "live", network_id(request))
         left = min(config.LIVE_PER_VISITOR - mine, config.LIVE_PER_DAY - used(s, "live"))
-        credits = live_credits_left(s) >= 1
+        credits, calls = live_credits_left(s) >= 1, max(0, agent_calls_left(s))
     numbers = json.loads((EVIDENCE / "summary.json").read_text()) if (EVIDENCE / "summary.json").exists() else None
-    return {"agents": worker.models is not None, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
+    return {"agents": worker.models is not None, "agent_calls_left": calls, "demo": DEMO.exists(), "live": {"available": worker.adaptive is not None, "wait_minutes": max(0, math.ceil((worker.no_live_until - now()).total_seconds() / 60)), "rows": config.LIVE_ROWS,
             "left": max(0, left) if credits else 0}, "keep_hours": config.KEEP_HOURS, "numbers": numbers,
             "videos": {n: (STATIC / f"videos/{n}.mp4").exists() for n in ("pitch", "walkthrough")}}
 

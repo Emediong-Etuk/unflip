@@ -387,7 +387,7 @@ def test_a_slow_model_is_replaced_but_a_judge_never_is():
     m, asked = HostedModels("k"), []
     m._models, m.spare = {"repair": "slow", "judge_a": "slow"}, {"repair": ["quick"]}
 
-    def call(model, system, user, retries=None):
+    def call(model, system, user, keep=0, retries=None):
         asked.append(model)
         if model == "slow":
             raise AgentUnavailable("timeout")
@@ -396,3 +396,43 @@ def test_a_slow_model_is_replaced_but_a_judge_never_is():
     assert m.complete("repair", "", "").model == "quick" and asked == ["slow", "quick"]
     with pytest.raises(AgentUnavailable):
         m.complete("judge_a", "", "")
+
+
+def test_slow_models_never_hold_up_other_visitors(sessions, make_worker, fake):
+    """Seen on the live site: three runs waiting for models kept a file that needs no model waiting for 74 seconds."""
+    import threading
+    import time
+    answer = threading.Event()
+
+    def slow(_):
+        answer.wait(20)
+        raise AgentUnavailable("HTTP 503")
+    for _ in range(4):
+        add_run(sessions, [("billing", MAYBE)], state="judging")
+    with sessions() as s:
+        s.execute(Row.__table__.update().values(stage="judge"))
+        s.commit()
+    w = make_worker(models=fake(judge_a=slow, judge_b=slow))
+    w.start()
+    try:
+        time.sleep(1.5)  # every general worker now waits for a model
+        code = add_run(sessions, BASE, code_only=True)
+        new = add_run(sessions, BASE, state="uploaded")
+        end, states = time.monotonic() + 8, ("", "")
+        while time.monotonic() < end and not (states[0] in ("review", "done") and states[1] == "contract_ready"):
+            time.sleep(0.1)
+            with sessions() as s:
+                states = s.get(Run, code).state, s.get(Run, new).state
+        assert states[0] in ("review", "done") and states[1] == "contract_ready"
+        assert not answer.is_set()
+    finally:
+        answer.set()
+        w.stop()
+
+
+def test_a_code_worker_never_takes_a_run_that_needs_a_model(sessions, make_worker, fake):
+    for state in ("uploaded", "judging", "repairing", "adapting"):
+        add_run(sessions, BASE, state=state)
+    w = make_worker(models=fake())
+    assert w.claim("code") is None
+    assert w.claim("first") is not None and w.claim("first") is None  # only the new file

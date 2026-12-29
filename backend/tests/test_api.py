@@ -244,6 +244,19 @@ def test_model_calls_stay_under_the_limit():
     assert max(sum(a <= x < a + 60 for x in starts) for a in starts) == 24 and t[0] < 260
 
 
+def test_some_model_calls_are_kept_for_new_files():
+    t, slept = [0.0], []
+    p = PerMinute(24, clock=lambda: t[0], sleep=lambda s: (slept.append(s), t.__setitem__(0, t[0] + s)))
+    for _ in range(20):
+        p.wait(keep=4)
+    for _ in range(4):
+        p.wait()  # a new file goes straight through
+    assert not slept
+    t[0] = 1.0
+    p.wait(keep=4)  # a judge waits until fewer than 20 calls are in the last minute
+    assert t[0] > 60
+
+
 def test_live_limits(client, monkeypatch, sessions):
     assert client.post("/api/live", json={}).status_code == 503  # no key on this server
     monkeypatch.setattr(main.worker, "adaptive", StubAdaptive())

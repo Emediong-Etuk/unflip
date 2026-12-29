@@ -21,10 +21,15 @@ const accessible = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 160)}`)).toEqual([]);
 };
+// Tests never use the shared AI calls, which are for visitors. The page only knows after a moment whether this server has a key.
+async function codeOnly(page: Page) {
+  const box = page.getByText("Use code only and send nothing");
+  await expect(box.or(page.getByText("This server uses code only"))).toBeVisible();
+  if (await box.isVisible()) { await box.click(); await expect(page.getByRole("checkbox")).toBeChecked(); }
+}
 async function check(page: Page) {
   await page.goto("/");
-  const box = page.getByText("Use code only and send nothing");
-  if (await box.isVisible().catch(() => false)) await box.click();
+  await codeOnly(page);
   await page.getByLabel("Adaption export file").setInputFiles(FILE);
   await page.getByRole("button", { name: "Check my data" }).click();
   await expect(page.getByRole("link", { name: "Download clean file" })).toBeVisible({ timeout: 30_000 });
@@ -50,6 +55,7 @@ test("landing and confirm pages fit and are accessible", async ({ page }) => {
   await page.waitForTimeout(5000); // until the opening animation has ended
   await fits(page);
   await accessible(page);
+  await codeOnly(page);
   await page.getByLabel("Adaption export file").setInputFiles(FILE);
   await expect(page.getByRole("heading", { name: "These should never change" })).toBeFocused();
   await fits(page);
@@ -72,7 +78,7 @@ test("decisions work by keyboard and can be undone", async ({ page }) => {
 
 test("the whole path without a mouse", async ({ page }) => {
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
+  await codeOnly(page);
   const choose = page.getByRole("button", { name: "Choose a file" });
   await choose.focus();
   const [picker] = await Promise.all([page.waitForEvent("filechooser"), choose.press("Enter")]);
@@ -88,6 +94,7 @@ test("the whole path without a mouse", async ({ page }) => {
 
 test("a refresh in the middle returns to the same run", async ({ page }) => {
   await page.goto("/");
+  await codeOnly(page);
   await page.getByLabel("Adaption export file").setInputFiles(FILE);
   await page.getByRole("button", { name: "Check my data" }).waitFor();
   const url = page.url();
