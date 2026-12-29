@@ -8,6 +8,10 @@
 
 **Code:** https://github.com/Emediong-Etuk/unflip
 
+**Videos:** [the pitch, one minute](https://unflip.onrender.com/videos/pitch.mp4) and [the walkthrough, two and a half minutes](https://unflip.onrender.com/videos/walkthrough.mp4)
+
+**Licence:** MIT
+
 **Built with:** Adaption Adaptive Data, Adaption hosted models, Python, FastAPI, Postgres on Neon, Polars, React, TypeScript, Tailwind CSS, Playwright, Docker, Render
 
 ## Inspiration
@@ -35,6 +39,24 @@ You can also start a real 20-row Adaptive Data run from the site, or send the cl
 One rule shaped it: **an agent can never mark its own work as passed.** Agents suggest, code checks, and a person decides what is left.
 
 The checker is plain Python with no AI in it. The agents use models hosted by Adaption, and the two judges are different models. Every step is saved in Postgres, so a run carries on after the server is killed. In our video we kill it with 2,535 of 10,000 rows done, and it finishes all 10,000.
+
+## The agents and their tools
+
+| Agent | Job | What checks it |
+|---|---|---|
+| Contract agent | Reads a sample and suggests what must never change | You confirm it |
+| Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote never decides, and a quote that is not in the text cancels the vote |
+| Repair agent | Rewrites a changed answer so the original facts are back | Code, then both judges |
+
+The orchestrator decides which agent runs next and calls the tools: Adaption uploads, Adaptive Data runs, exports, scores and hosted models. The agents do not call tools themselves. They read text from other people's files, so an instruction hidden in a row must not be able to make anything happen.
+
+After one click to confirm, the run needs nobody until it ends. We chose limited freedom on purpose: an agent that could approve its own repair would have the same problem we set out to catch.
+
+When something goes wrong: replies must fit a fixed schema and get one retry, calls stay under the rate limit, a slow repair or contract model is replaced by a spare, and if every model is down the run still finishes with code and leaves the open rows to you.
+
+## Run it yourself
+
+`docker compose up`, then open http://localhost:8000. Without a key it uses code only. Set `ADAPTION_API_KEY` to switch the agents on.
 
 ## Challenges
 

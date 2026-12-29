@@ -29,13 +29,25 @@ This is one run of each on data we made up. Your data may do better or worse.
 
 Unflip compares every new answer with your original, repairs what changed, and gives you a clean file that anyone can check again.
 
-## Look at it in 60 seconds
+## Judges, start here
 
-1. Press **See a real result**. It is the run above, not a mock-up.
-2. Open one changed row. Your answer and the new one are side by side.
-3. Press **Download**, unzip it, and run `python verify.py`. It works offline and prints PASS. Edit one digit and it fails.
+No account, key or money needed.
 
-You can also drop in your own Adaption export. There is no account.
+1. Open the [live site](https://unflip.onrender.com) and press **See a real result**. It is the run above, not a mock-up.
+2. Open one changed row. Your answer and the new one are side by side. **What the agents did** lists every model, call and retry.
+3. Press **Everything, with verify.py**, unzip it, and run `python verify.py original.jsonl adapted.jsonl clean.jsonl report.json`.
+   It works offline and prints PASS. Edit one digit in `clean.jsonl` and it fails.
+
+You can also drop in your own Adaption export, or start a real 20-row run while the shared credits last.
+
+| You asked for | Where to see it |
+|---|---|
+| Several agents working together | [contract](backend/app/contract/__init__.py), [two judges](backend/app/judges/__init__.py), [repair](backend/app/repair/__init__.py), run by the [orchestrator](backend/app/orchestrator/worker.py) |
+| Structured outputs, rate limits, spare models | [chat.py](backend/app/adaption_client/chat.py) |
+| State that survives a crash | [How it works](docs/ARCHITECTURE.md#why-a-restart-loses-nothing), [tests that crash every step](backend/tests/test_pipeline.py), and the walkthrough at about 1:33 |
+| What happens when something fails | [Table of failures](docs/ARCHITECTURE.md#when-something-fails) |
+| Measured reliability | [Results](#results), with what we missed, and the [test report](docs/TEST_REPORT.md) |
+| A real run from start to finish | [Dataset and run IDs](#proof) |
 
 ## How it works
 
@@ -117,3 +129,7 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 Adaption (Adaptive Data, hosted models, Python SDK), FastAPI, SQLAlchemy, Polars, RE2, Pydantic, Postgres on Neon, React, Vite, Tailwind CSS,
 Motion, driver.js, Playwright, axe-core, Hypothesis and pytest. The voice in the videos is generated with [ElevenLabs](https://elevenlabs.io). The audit is by Padmini Matam. We link to other people's work and copy none of their data.
 Built between 1 and 31 December 2026 with Claude Code.
+
+## Licence
+
+[MIT](LICENSE)
