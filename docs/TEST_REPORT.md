@@ -59,7 +59,6 @@ visible too: more honest rows now need a closer look.
 | The new call limiter could wait forever. | Rounding gave a wait of zero. | Fixed before release. Its own test caught it. |
 | Checking 5,000 rows took 7 seconds. | Slow number search. | About 3 seconds now. |
 | "Delete now" failed in one setup. | A request without a length was refused. | Fixed, with a test. |
-
 | The first two deployments failed. | The database address was not set yet. | Set by the owner. The next one started. |
 | Long answers could not be scrolled with a keyboard. | The box could not be focused. Found by axe on the real run A rows. | Fixed. |
 | The first public smoke test failed one check of 12. | The check was wrong: it expected a run link to be refused to others. Links are private because they cannot be guessed, and the page says so. | The check now tries a wrong link. |
