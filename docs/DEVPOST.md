@@ -20,7 +20,9 @@ Adaptive Data improves a training set by writing a new answer for every row. We 
 
 We ran the same rows again with written rules not to change labels, verdicts, numbers or links. 104 of 300 answers changed anyway.
 
-This was one run of each, on data we made up. Other people's runs vary a lot, and some lose very little.
+Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. Only 2 of 100 maths answers changed, and some reading answers got better.
+
+This was one run of each. Other people's runs vary a lot, and some lose very little.
 
 ## What it does
 
@@ -46,9 +48,10 @@ The checker is plain Python with no AI in it. The agents use models hosted by Ad
 |---|---|---|
 | Contract agent | Reads a sample and suggests what must never change | You confirm it |
 | Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote never decides, and a quote that is not in the text cancels the vote |
+| Investigator | Tries to prove the judges wrong when both would keep a row. It picks from five tools, up to five steps | It can only stop a row, never approve one |
 | Repair agent | Rewrites a changed answer so the original facts are back | Code, then both judges |
 
-The orchestrator decides which agent runs next and calls the tools: Adaption uploads, Adaptive Data runs, exports, scores and hosted models. The agents do not call tools themselves. They read text from other people's files, so an instruction hidden in a row must not be able to make anything happen.
+The orchestrator decides which agent runs next and calls the tools: Adaption uploads, Adaptive Data runs, exports, scores and hosted models. One agent, the investigator, also chooses its own tools and their order. Its tools only read the two texts of one row, because those texts come from other people's files, and an instruction hidden in a row must not be able to make anything happen.
 
 After one click to confirm, the run needs nobody until it ends. We chose limited freedom on purpose: an agent that could approve its own repair would have the same problem we set out to catch.
 
