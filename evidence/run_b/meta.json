@@ -8,5 +8,9 @@
       "blueprint": "The original answers have already been checked. Improve wording only. Never change, drop or add to: a classification label (reply with the label only); the VERDICT and CORRECT_VALUE lines and the three-line format of invoice checks; any number, unit, amount or link."
     }
   },
-  "estimated_credits": 3.0
+  "estimated_credits": 3.0,
+  "run_id": "dataset-72437941-6960-4375-8bce-c60048294638-1798563614071",
+  "dataset_id": "72437941-6960-4375-8bce-c60048294638",
+  "idempotency_key": "unflip-bench-run_b-6cfd48ad-2cad-43a5-b40d-2f6b9bab31b5",
+  "started_at": "2026-12-29T17:00:14+00:00"
 }
