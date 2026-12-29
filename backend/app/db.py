@@ -114,14 +114,14 @@ def make_engine(url=None):
     url = url or config.DATABASE_URL
     if url.startswith("sqlite"):
         extra = {"poolclass": StaticPool} if ":memory:" in url else {}
-        engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": 30}, **extra)
+        engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": 30}, hide_parameters=True, **extra)
 
         @event.listens_for(engine, "connect")
         def _pragmas(conn, _):
             conn.execute("PRAGMA foreign_keys=ON")
             conn.execute("PRAGMA journal_mode=WAL")
         return engine
-    return create_engine(url, pool_size=10, max_overflow=10, pool_pre_ping=True)
+    return create_engine(url, pool_size=10, max_overflow=10, pool_pre_ping=True, hide_parameters=True)
 
 
 engine = make_engine()

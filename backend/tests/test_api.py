@@ -16,7 +16,7 @@ from sqlalchemy import text, update
 from app import config, db, main
 from app.db import Usage
 from app.orchestrator.store import today
-from app.security.limits import RateLimit, network_id
+from app.security.limits import HideKeys, RateLimit, SafeFormatter, network_id
 
 H = {"X-Unflip": "1"}
 SECRET_KEY = "adp-visitor-SECRET-0123456789"
@@ -30,7 +30,7 @@ def client(sessions, monkeypatch):
     monkeypatch.setattr(main, "worker", w)
     monkeypatch.setattr(main, "limits", RateLimit())
     monkeypatch.setattr(main.db, "init", lambda: None)
-    with TestClient(main.app, headers=H) as c:
+    with TestClient(main.app, headers=H, raise_server_exceptions=False) as c:
         yield c
 
 
@@ -214,6 +214,26 @@ def test_live_limits(client, monkeypatch, sessions):
     assert r.status_code == 429 and "finished real result" in r.json()["error"]
 
 
+def written(caplog):
+    """What the log handlers would really write."""
+    out = []
+    for r in caplog.records:
+        HideKeys().filter(r)
+        out.append(SafeFormatter().format(r))
+    return "\n".join(out)
+
+
+def test_dataset_rows_never_reach_the_logs(client, sessions, monkeypatch, caplog):
+    private = "PRIVATE-PATIENT-NOTE"
+    with sessions() as s:
+        s.execute(text("drop table events"))  # makes the next insert fail with the row data in its message
+        s.commit()
+    r = client.post("/api/runs", files={"file": ("e.jsonl", export(extra=[{"prompt": private, "completion": private, "enhanced_completion": private}]))})
+    assert r.status_code == 500 and private not in r.text
+    assert "message hidden" in written(caplog) and private not in written(caplog)
+    assert db.make_engine("sqlite:///:memory:").hide_parameters
+
+
 def test_visitor_key_is_never_stored_or_logged(client, sessions, monkeypatch, caplog):
     caplog.set_level(logging.DEBUG)
     from app.orchestrator import worker as w
@@ -234,8 +254,8 @@ def test_visitor_key_is_never_stored_or_logged(client, sessions, monkeypatch, ca
     with sessions() as s:
         for t in db.Base.metadata.sorted_tables:
             assert SECRET_KEY not in str(s.execute(text(f'select * from "{t.name}"')).all())
-    logs = [main.HideKeys() and (main.HideKeys().filter(r), r.getMessage())[1] for r in caplog.records]
-    assert not any(SECRET_KEY in m for m in logs)
+    assert any(r.exc_info for r in caplog.records)  # the failure was logged, so the next line means something
+    assert SECRET_KEY not in written(caplog)
     assert client.post("/api/live", json={"api_key": "bad key"}).text.count("bad key") == 0
 
 
