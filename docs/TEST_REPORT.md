@@ -6,7 +6,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 
 | Check | Result |
 |---|---|
-| Backend tests: checker, file reading, agents, crash recovery, API | 230 passed on SQLite |
+| Backend tests: checker, file reading, agents, crash recovery, API | 231 passed on SQLite |
 | Pipeline and API tests on Postgres 16 | 62 passed (before the last two tests were added) |
 | Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 18 of 18 passed |
 | The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
@@ -57,6 +57,11 @@ visible too: more honest rows now need a closer look.
 | The new call limiter could wait forever. | Rounding gave a wait of zero. | Fixed before release. Its own test caught it. |
 | Checking 5,000 rows took 7 seconds. | Slow number search. | About 3 seconds now. |
 | "Delete now" failed in one setup. | A request without a length was refused. | Fixed, with a test. |
+
+## A miss we know about
+
+In run A, 13 rows were repaired. We read all of them. Row 189 has the right number of days and the right link, but it still says "I don't
+know which specific store you purchased the printer from". Code and both judges passed it. We left it in the published result.
 
 ## Not tested yet
 

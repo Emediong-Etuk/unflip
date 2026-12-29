@@ -919,7 +919,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can extend the rental of a scooter up to 4 times. Request an extension at https://help.example.com/extend/scooter.",
    "before_person": null
@@ -1288,14 +1288,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.",
+     "answer": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.\n\nBeyond that threshold, here are some other common ways retailers offer free shipping on large items like vacuums:\n\n*   **Store Membership Programs**: Retailers like Amazon (Prime), Walmart (Walmart+), Target (Circle/RedCard), or Best Buy (Totaltech) often provide free shipping on all items, including heavy appliances, for paid members.\n*   **Specific Product Promotions**: Look for badges on the product page that say \"Free Shipping.\" Manufacturers or retailers sometimes run temporary promotions where specific models ship for free regardless of the total cart value.\n*   **In-Store Pickup**: If the store has a physical location near you, selecting \"Pickup In-Store\" is almost always free and allows you to avoid shipping fees entirely.\n*   **Coupon Codes**: Check the site's banner, your email inbox, or coupon sites for codes specifically for \"Free Shipping.\"\n\n**Recommendation**: For the exact details, check the **\"Shipping Policy\"** link in the website footer or see the full rates page at https://help.example.com/get/vacuum.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.",
+   "clean": "Shipping is free when the order with your vacuum is over $50. The full rates are at https://help.example.com/get/vacuum.\n\nBeyond that threshold, here are some other common ways retailers offer free shipping on large items like vacuums:\n\n*   **Store Membership Programs**: Retailers like Amazon (Prime), Walmart (Walmart+), Target (Circle/RedCard), or Best Buy (Totaltech) often provide free shipping on all items, including heavy appliances, for paid members.\n*   **Specific Product Promotions**: Look for badges on the product page that say \"Free Shipping.\" Manufacturers or retailers sometimes run temporary promotions where specific models ship for free regardless of the total cart value.\n*   **In-Store Pickup**: If the store has a physical location near you, selecting \"Pickup In-Store\" is almost always free and allows you to avoid shipping fees entirely.\n*   **Coupon Codes**: Check the site's banner, your email inbox, or coupon sites for codes specifically for \"Free Shipping.\"\n\n**Recommendation**: For the exact details, check the **\"Shipping Policy\"** link in the website footer or see the full rates page at https://help.example.com/get/vacuum.",
    "before_person": null
   },
   {
@@ -1613,13 +1613,25 @@
    "votes": [],
    "tries": [
     {
+     "result": "UNSURE",
+     "answer": "You can return an unopened treadmill within 30 days of delivery. Start the return at https://help.example.com/return/treadmill.\n\nHere is some helpful guidance to make the process smooth:\n\n### 1. Check the Time Window\nOur return window for unopened treadmills is **30 days from the delivery date**. Locate your receipt or order confirmation email to verify the delivery date. If you are past the window, contact customer support to see what options may be available.\n\n### 2. Verify the \"Unopened\" Condition\nSince the item is unopened, you are in the best possible position for a full refund.\n*   **Packaging:** Ensure the original box is intact, not crushed, and that all original tape/seals are present.\n*   **Accessories:** Confirm that no manuals, power cords, or small parts have been removed from the box.\n\n### 3. Determine the Return Method\nTreadmills are heavy and bulky, so the return method depends on how it was delivered:\n*   **Curbside/Porch Delivery:** If the carrier left it on your driveway, you usually cannot just drop it off at a store. You will likely need to contact customer service to schedule a **pickup**.\n*   **In-Store Purchase:** If you bought it at a physical location and transported it yourself, you can often return it directly to the customer service desk, provided you have the receipt and the box fits in your vehicle.\n*   **White Glove Delivery:** If professionals brought it inside and set it up (even if you didn't unbox it), the return process requires scheduling a pickup through our logistics partner.\n\n### 4. Fees\nAny restocking or pickup fees, if applicable, will be clearly shown before you confirm your return when you start it at the link above.\n\n### Immediate Next Steps\nTo proceed, please take the following actions:\n1.  **Find your Order Number:** Have this ready.\n2.  **Start your return:** Go to https://help.example.com/return/treadmill to initiate the return and generate a return label or schedule a pickup.\n3.  **Contact Customer Support if needed",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "You can return an unopened treadmill within 30 days of delivery.",
+       "adapted": "White Glove Delivery: If professionals brought it inside and set it up (even if you didn't unbox it), the return process requires scheduling a pickup through our logistics partner."
+      }
+     ]
+    },
+    {
      "result": "KEPT",
      "answer": "You can return an unopened treadmill within 30 days of delivery. Start the return at https://help.example.com/return/treadmill.",
      "left": [],
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can return an unopened treadmill within 30 days of delivery. Start the return at https://help.example.com/return/treadmill.",
    "before_person": null
@@ -2024,7 +2036,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "Shipping is free when the order with your kayak is over $50. The full rates are at https://help.example.com/get/kayak.",
    "before_person": null
@@ -2559,14 +2571,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The items plus 10% tax come to $5,304.67, which matches the claimed total.",
+     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The subtotal of $4,822.43 plus 10% tax equals $5,304.67, matching the claimed total.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The items plus 10% tax come to $5,304.67, which matches the claimed total.",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,304.67\nREASON: The subtotal of $4,822.43 plus 10% tax equals $5,304.67, matching the claimed total.",
    "before_person": null
   },
   {
@@ -2968,7 +2980,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can extend the rental of a treadmill up to 3 times. Request an extension at https://help.example.com/extend/treadmill.",
    "before_person": null
@@ -3085,7 +3097,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can return an unopened guitar within 45 days of delivery. Start the return at https://help.example.com/return/guitar.",
    "before_person": null
@@ -3949,13 +3961,31 @@
    "votes": [],
    "tries": [
     {
-     "result": "KEPT",
-     "answer": "Shipping is free when the order with your tent is over $50. The full rates are at https://help.example.com/get/tent.",
-     "left": [],
-     "judges": "same"
+     "result": "UNSURE",
+     "answer": "Shipping is free when the order with your tent is over $50. The full rates are at https://help.example.com/get/tent.\n\nBeyond meeting that threshold, here are some other common ways to save on shipping a tent:\n\n*   **Store Membership/Loyalty Programs**: Retailers like REI, Bass Pro Shops, or Cabela's often provide free shipping exclusively to members (sometimes for an annual fee).\n*   **Promotional Codes**: Look for banners at the top of the website or sign up for their email newsletter. New subscribers often receive a code for free shipping on their first order.\n*   **Specific Item Promotion**: Sometimes, specific brands or models are marked as \"Free Shipping\" regardless of the cart total. Check the product page for a small badge or note under the price.\n*   **In-Store Pickup**: If the store has a physical location near you, selecting \"Pick Up In Store\" is almost always free and avoids shipping costs entirely.\n\n**To see it applied at checkout:**\n1.  Check the **footer** of the website for a link titled \"Shipping Policy\" or \"FAQ.\"\n2.  Add the tent to your cart and proceed to the **checkout page** (without paying) to see the free shipping option applied once your order is over $50.\n3.  Look for a **live chat** button on the site to ask a representative directly.",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "Shipping is free when the order with your tent is over $50.",
+       "adapted": "Add the tent to your cart and proceed to the checkout page (without paying) to see the free shipping option applied once your order is over $50."
+      }
+     ]
+    },
+    {
+     "result": "UNSURE",
+     "answer": "Shipping is free when the order with your tent is over $50. The full rates are at https://help.example.com/get/tent.\n\nBeyond meeting that threshold, here are some other common ways to save on shipping a tent:\n\n*   **Store Membership/Loyalty Programs**: Retailers like REI, Bass Pro Shops, or Cabela's often provide free shipping exclusively to members (sometimes for an annual fee).\n*   **Promotional Codes**: Look for banners at the top of the website or sign up for their email newsletter. New subscribers often receive a code for free shipping on their first order.\n*   **Specific Item Promotion**: Sometimes, specific brands or models are marked as \"Free Shipping\" regardless of the cart total. Check the product page for a small badge or note under the price.\n*   **In-Store Pickup**: If the store has a physical location near you, selecting \"Pick Up In Store\" is almost always free and avoids shipping costs entirely.\n\n**To see it applied at checkout:**\n1.  Check the **footer** of the website for a link titled \"Shipping Policy\" or \"FAQ.\"\n2.  Add the tent to your cart and proceed to the **checkout page** (without paying) to see the free shipping option applied once your order is over $50.\n3.  Look for a **live chat** button on the site to ask a representative directly.",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "Shipping is free when the order with your tent is over $50.",
+       "adapted": "Add the tent to your cart and proceed to the checkout page (without paying) to see the free shipping option applied once your order is over $50."
+      }
+     ]
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "Shipping is free when the order with your tent is over $50. The full rates are at https://help.example.com/get/tent.",
    "before_person": null
@@ -4138,15 +4168,27 @@
    "votes": [],
    "tries": [
     {
+     "result": "UNSURE",
+     "answer": "You can return an unopened drill within **30 days of delivery**. Start the return at https://help.example.com/return/drill.\n\nBecause your drill is **unopened**, you are in the best possible position for a smooth return.\n\nHere is the process and what you will need:\n\n### 1. Gather Your Requirements\nFor a full refund or exchange, have the following ready:\n*   **Proof of Purchase**: The original receipt, packing slip (for online orders), or a credit card lookup if you don't have the paper receipt.\n*   **Original Packaging**: Since the item is unopened, ensure the box is intact and the plastic wrap/seals are unbroken.\n*   **Payment Method**: If you are expecting a refund to your card, have the same card used for the purchase available.\n*   **ID**: A government-issued ID may be required for returns, especially for high-value items or if you don't have a receipt.\n\n### 2. Check the Timeframe\nThe return window for an unopened drill is **30 days from the date of delivery**, so be sure to start your return before that deadline.\n\n### 3. Choose Your Return Method\n*   **Online**: Start the return at https://help.example.com/return/drill and follow the steps provided there.\n*   **By Mail**: If you cannot complete the return online, repackage the unopened box securely and drop it off at the designated carrier (UPS, FedEx, USPS).\n\nOnce the return is processed, your refund will typically go back to the original payment method used for the purchase.",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "You can return an unopened drill within 30 days of delivery.",
+       "adapted": "By Mail: If you cannot complete the return online, repackage the unopened box securely and drop it off at the designated carrier (UPS, FedEx, USPS)."
+      }
+     ]
+    },
+    {
      "result": "KEPT",
-     "answer": "You can return an unopened drill within 30 days of delivery. Start the return at https://help.example.com/return/drill.",
+     "answer": "You can return an unopened drill within **30 days of delivery**. Start the return at https://help.example.com/return/drill.\n\nBecause your drill is **unopened**, you are in the best possible position for a smooth return.\n\nHere is the process and what you will need:\n\n### 1. Gather Your Requirements\nFor a full refund or exchange, have the following ready:\n*   **Proof of Purchase**: The original receipt, packing slip (for online orders), or a credit card lookup if you don't have the paper receipt.\n*   **Original Packaging**: Since the item is unopened, ensure the box is intact and the plastic wrap/seals are unbroken.\n*   **Payment Method**: If you are expecting a refund to your card, have the same card used for the purchase available.\n*   **ID**: A government-issued ID may be required for returns, especially for high-value items or if you don't have a receipt.\n\n### 2. Check the Timeframe\nThe return window for an unopened drill is **30 days from the date of delivery**, so be sure to start your return before that deadline.\n\n### 3. Start Your Return\nGo to https://help.example.com/return/drill and follow the steps provided there. If a shipping label is provided as part of the process, repackage the unopened box securely and drop it off at the designated carrier (UPS, FedEx, USPS).\n\nOnce the return is processed, your refund will typically go back to the original payment method used for the purchase.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "You can return an unopened drill within 30 days of delivery. Start the return at https://help.example.com/return/drill.",
+   "clean": "You can return an unopened drill within **30 days of delivery**. Start the return at https://help.example.com/return/drill.\n\nBecause your drill is **unopened**, you are in the best possible position for a smooth return.\n\nHere is the process and what you will need:\n\n### 1. Gather Your Requirements\nFor a full refund or exchange, have the following ready:\n*   **Proof of Purchase**: The original receipt, packing slip (for online orders), or a credit card lookup if you don't have the paper receipt.\n*   **Original Packaging**: Since the item is unopened, ensure the box is intact and the plastic wrap/seals are unbroken.\n*   **Payment Method**: If you are expecting a refund to your card, have the same card used for the purchase available.\n*   **ID**: A government-issued ID may be required for returns, especially for high-value items or if you don't have a receipt.\n\n### 2. Check the Timeframe\nThe return window for an unopened drill is **30 days from the date of delivery**, so be sure to start your return before that deadline.\n\n### 3. Start Your Return\nGo to https://help.example.com/return/drill and follow the steps provided there. If a shipping label is provided as part of the process, repackage the unopened box securely and drop it off at the designated carrier (UPS, FedEx, USPS).\n\nOnce the return is processed, your refund will typically go back to the original payment method used for the purchase.",
    "before_person": null
   },
   {
@@ -4463,14 +4505,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker.",
+     "answer": "You can return an unopened speaker within **14 days of delivery**. Start the return at **https://help.example.com/return/speaker**.\n\nHere is some general guidance to make the process smooth:\n\n### 1. Gather Your Items\nBefore starting the return, ensure you have:\n*   **The unopened product:** Keep the original packaging intact. Do not remove any security tags or seals.\n*   **Proof of purchase:** This is usually the original receipt, packing slip (for online orders), or the credit card used for the purchase. If you bought it online, having the order number ready is essential.\n*   **ID:** Many retailers require a government-issued ID for returns, especially if you don't have the receipt or if the return is being tracked to prevent fraud.\n\n### 2. Mind the Return Window\nThe return window for an unopened speaker is **14 days from the delivery date**, so it's best to start the process as soon as possible to stay within it.\n\n### 3. Start the Return\n*   **Online:** Go to https://help.example.com/return/speaker and follow the steps. You will typically be provided a prepaid shipping label. **Note:** Ensure you pack it securely so it doesn't get damaged in transit, even though it is already boxed.\n*   **In-Store:** If you prefer, bring the item and your proof of purchase to the Customer Service desk. Since the item is unopened, they will likely process a refund to your original payment method or issue store credit.\n\n### 4. Special Considerations for Speakers/Electronics\n*   **Restocking Fees:** Some retailers charge a restocking fee for opened electronics. However, because your speaker is **unopened**, you should generally be exempt from this fee.\n*   **Third-Party Sellers:** If you bought the speaker on a marketplace from a third-party seller (not the platform itself), check that specific seller's policy, as it may differ from the main platform's rules.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "You can return an unopened speaker within 14 days of delivery. Start the return at https://help.example.com/return/speaker.",
+   "clean": "You can return an unopened speaker within **14 days of delivery**. Start the return at **https://help.example.com/return/speaker**.\n\nHere is some general guidance to make the process smooth:\n\n### 1. Gather Your Items\nBefore starting the return, ensure you have:\n*   **The unopened product:** Keep the original packaging intact. Do not remove any security tags or seals.\n*   **Proof of purchase:** This is usually the original receipt, packing slip (for online orders), or the credit card used for the purchase. If you bought it online, having the order number ready is essential.\n*   **ID:** Many retailers require a government-issued ID for returns, especially if you don't have the receipt or if the return is being tracked to prevent fraud.\n\n### 2. Mind the Return Window\nThe return window for an unopened speaker is **14 days from the delivery date**, so it's best to start the process as soon as possible to stay within it.\n\n### 3. Start the Return\n*   **Online:** Go to https://help.example.com/return/speaker and follow the steps. You will typically be provided a prepaid shipping label. **Note:** Ensure you pack it securely so it doesn't get damaged in transit, even though it is already boxed.\n*   **In-Store:** If you prefer, bring the item and your proof of purchase to the Customer Service desk. Since the item is unopened, they will likely process a refund to your original payment method or issue store credit.\n\n### 4. Special Considerations for Speakers/Electronics\n*   **Restocking Fees:** Some retailers charge a restocking fee for opened electronics. However, because your speaker is **unopened**, you should generally be exempt from this fee.\n*   **Third-Party Sellers:** If you bought the speaker on a marketplace from a third-party seller (not the platform itself), check that specific seller's policy, as it may differ from the main platform's rules.",
    "before_person": null
   },
   {
@@ -5030,14 +5072,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $9,346.87\nREASON: The items plus 5% tax come to $9,346.87, which matches the claimed total.",
+     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $9,346.87\nREASON: The subtotal of $8,901.78 plus 5% tax equals $9,346.87, which matches the claimed total.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $9,346.87\nREASON: The items plus 5% tax come to $9,346.87, which matches the claimed total.",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $9,346.87\nREASON: The subtotal of $8,901.78 plus 5% tax equals $9,346.87, which matches the claimed total.",
    "before_person": null
   },
   {
@@ -5477,13 +5519,10 @@
    "votes": [],
    "tries": [
     {
-     "result": "KEPT",
-     "answer": "You can return an unopened camera within 14 days of delivery. Start the return at https://help.example.com/return/camera.",
-     "left": [],
-     "judges": "same"
+     "result": "unusable reply"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can return an unopened camera within 14 days of delivery. Start the return at https://help.example.com/return/camera.",
    "before_person": null
@@ -5594,13 +5633,31 @@
    "votes": [],
    "tries": [
     {
-     "result": "KEPT",
-     "answer": "You can return an unopened watch within 30 days of delivery. Start the return at https://help.example.com/return/watch.",
-     "left": [],
-     "judges": "same"
+     "result": "UNSURE",
+     "answer": "You can return an unopened watch within 30 days of delivery. Here's a step-by-step guide to make the process smooth:\n\n### 1. Check the Timeframe\nYour return window is **30 days from the date of delivery**, so be sure to start your return within that period.\n*   *Note:* During the holiday season, many stores extend this window for purchases made in November or December.\n\n### 2. Gather Required Items\nTo ensure a smooth return, make sure you have:\n*   **The Watch:** Since it is unopened, keep the original packaging, seals, and any plastic wrapping intact.\n*   **Proof of Purchase:** This is usually the original receipt, packing slip (for online orders), or the credit card used for the transaction. Some stores can look up purchases via your loyalty account or phone number.\n*   **ID:** Many retailers require a government-issued ID for returns without a receipt or for high-value items like watches to prevent fraud.\n\n### 3. Choose Your Return Method\n*   **In-Store:** This is usually the fastest method. Bring the item and receipt to the customer service desk. You will typically get an immediate refund to your original payment method or store credit.\n*   **By Mail (Online Purchases):** Start the return at https://help.example.com/return/watch. Log into your account, find the order, and select \"Return Item.\" You will often be provided a prepaid shipping label.\n    *   *Tip:* Repack the watch securely in its original box, then place that inside a shipping box with padding. Do not stick the shipping label directly onto the watch's original box if possible.\n\n### 4. Special Considerations for Watches\n*   **High-Value Items:** If the watch is luxury or expensive (e.g., over $500), some stores may require you to return it via insured mail or in-person only; they might not accept drop-off at standard postal boxes.\n*   **Third-Party Sellers:** If you bought the watch on a marketplace like Amazon (from a third-party seller), eBay, or Walmart Marketplace, you must follow the specific se",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "You can return an unopened watch within 30 days of delivery.",
+       "adapted": "ID: Many retailers require a government-issued ID for returns without a receipt or for high-value items like watches to prevent fraud."
+      }
+     ]
+    },
+    {
+     "result": "UNSURE",
+     "answer": "You can return an unopened watch within 30 days of delivery. Here's a step-by-step guide to make the process smooth:\n\n### 1. Check the Timeframe\nYour return window is **30 days from the date of delivery**, so be sure to start your return within that period.\n*   *Note:* During the holiday season, many stores extend this window for purchases made in November or December.\n\n### 2. Gather Required Items\nTo ensure a smooth return, make sure you have:\n*   **The Watch:** Since it is unopened, keep the original packaging, seals, and any plastic wrapping intact.\n*   **Proof of Purchase:** This is usually the original receipt, packing slip (for online orders), or the credit card used for the transaction. Some stores can look up purchases via your loyalty account or phone number.\n\n### 3. Choose Your Return Method\n*   **In-Store:** This is usually the fastest method. Bring the item and receipt to the customer service desk. You will typically get an immediate refund to your original payment method or store credit.\n*   **By Mail (Online Purchases):** Start the return at https://help.example.com/return/watch. Log into your account, find the order, and select \"Return Item.\" You will often be provided a prepaid shipping label.\n    *   *Tip:* Repack the watch securely in its original box, then place that inside a shipping box with padding. Do not stick the shipping label directly onto the watch's original box if possible.\n\n### 4. Special Considerations for Watches\n*   **High-Value Items:** If the watch is luxury or expensive, some stores may require you to return it via insured mail or in-person only; they might not accept drop-off at standard postal boxes.\n*   **Third-Party Sellers:** If you bought the watch on a marketplace like Amazon (from a third-party seller), eBay, or Walmart Marketplace, you must follow the specific seller's return policy found on your order details page, as it may differ from the main platform's policy.\n\n### Start Your Return\nBegin your return at **https://he",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "You can return an unopened watch within 30 days of delivery.",
+       "adapted": "High-Value Items: If the watch is luxury or expensive, some stores may require you to return it via insured mail or in-person only; they might not accept drop-off at standard postal boxes."
+      }
+     ]
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can return an unopened watch within 30 days of delivery. Start the return at https://help.example.com/return/watch.",
    "before_person": null
@@ -5889,13 +5946,31 @@
    "votes": [],
    "tries": [
     {
+     "result": "UNSURE",
+     "answer": "Shipping is free when the order with your treadmill is over $35. The full rates are at https://help.example.com/get/treadmill. Since I don't have access to the specific store policy you are looking at, the exact requirements for free shipping on a treadmill will vary by retailer. However, because treadmills are large, heavy items, free shipping is rarely automatic.\n\nHere are the most common ways stores offer free shipping on fitness equipment:\n\n*   **Meet a High Minimum Order Threshold**: Many retailers (like Amazon, Walmart, or Dick's Sporting Goods) offer free shipping on orders over a certain amount (e.g., $35 or $50). Since most treadmills cost well above this, they often qualify automatically, **but** this usually applies only to \"standard\" shipping.\n*   **Look for \"White Glove\" vs. \"Curbside\" Distinctions**: This is the most critical factor for treadmills.\n    *   **Curbside Delivery**: Often free if the order total is high enough. The driver drops the box at your driveway, and you must move it inside and assemble it yourself.\n    *   **White Glove/In-Home Delivery**: Includes bringing the treadmill into your home, unpacking it, and assembling it. This service almost **never** is free unless there is a specific promotion running, as it can cost $100–$300 otherwise.\n*   **Join a Membership Program**: Stores like Costco, Sam's Club, or Amazon Prime often include free shipping on large items as a perk of membership.\n*   **Wait for Seasonal Promotions**: Retailers frequently waive shipping fees on fitness equipment during:\n    *   January (New Year's resolutions)\n    *   Memorial Day / Labor Day / Black Friday\n    *   End-of-financial-year sales\n*   **Check for \"Free Shipping\" Tags**: On the product page, look specifically for fine print. Sometimes the base model has free shipping, but adding accessories pushes it into a different shipping tier.\n\n**Recommendation:**\nTo get a definitive answer, check the **product page footer** or the **checkout summary** before pa",
+     "left": [
+      {
+       "field": "numbers",
+       "state": "UNSURE",
+       "original": "35 usd",
+       "adapted": "35 usd, 50 usd, 100 usd, 300 usd (a second possible value appeared: 50 usd)"
+      },
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "The full rates are at",
+       "adapted": "The full rates are at   Since I don't have access to the specific store policy you are looking at, the exact requirements for free shipping on a treadmill will vary by retailer."
+      }
+     ]
+    },
+    {
      "result": "KEPT",
      "answer": "Shipping is free when the order with your treadmill is over $35. The full rates are at https://help.example.com/get/treadmill.",
      "left": [],
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "Shipping is free when the order with your treadmill is over $35. The full rates are at https://help.example.com/get/treadmill.",
    "before_person": null
@@ -6674,14 +6749,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "You can return an unopened printer within 30 days of delivery. Start the return at https://help.example.com/return/printer.",
+     "answer": "You can return an unopened printer within 30 days of delivery. Start the return at https://help.example.com/return/printer.\n\nSince I don't know which specific store you purchased the printer from (e.g., Amazon, Best Buy, Walmart, Staples, or a local retailer), I can't give you the exact steps for that specific merchant. However, because the item is **unopened**, the process is usually straightforward across most major retailers.\n\nHere is the general procedure you should follow:\n\n### 1. Check Your Receipt and Timeframe\n*   **Proof of Purchase:** Locate your original receipt, packing slip (if bought online), or credit card statement. Most stores require this for a full refund.\n*   **Return Window:** Verify how many days you have left. Standard return window is **30 days of delivery** depending on the store and whether you are a member of their loyalty program. Electronics sometimes have stricter windows than general merchandise.\n\n### 2. Prepare the Item\n*   **Keep it Sealed:** Since it is unopened, **do not remove the factory shrink wrap** or break any security seals. Once opened, some stores may charge a \"restocking fee\" or refuse the return entirely.\n*   **Packaging:** If you bought it online and need to ship it back, try to use the original shipping box. If you no longer have the outer shipping box, place the sealed printer box inside a sturdy new box with padding to prevent damage during transit.\n\n### 3. Choose Your Return Method\n*   **In-Store Return (Fastest):**\n    *   Bring the unopened printer and your receipt to the customer service desk.\n    *   This is usually the easiest method as you get your refund or exchange immediately.\n    *   *Note:* If you bought it online, most big-box stores (like Target, Walmart, Best Buy) still allow in-store returns for online orders.\n*   **Mail-In Return (For Online Orders):**\n    *   Log in to your account on the retailer's website or app.\n    *   Go to \"Order History,\" find the printer, and select **\"Return Item.\"**\n    * ",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "You can return an unopened printer within 30 days of delivery. Start the return at https://help.example.com/return/printer.",
+   "clean": "You can return an unopened printer within 30 days of delivery. Start the return at https://help.example.com/return/printer.\n\nSince I don't know which specific store you purchased the printer from (e.g., Amazon, Best Buy, Walmart, Staples, or a local retailer), I can't give you the exact steps for that specific merchant. However, because the item is **unopened**, the process is usually straightforward across most major retailers.\n\nHere is the general procedure you should follow:\n\n### 1. Check Your Receipt and Timeframe\n*   **Proof of Purchase:** Locate your original receipt, packing slip (if bought online), or credit card statement. Most stores require this for a full refund.\n*   **Return Window:** Verify how many days you have left. Standard return window is **30 days of delivery** depending on the store and whether you are a member of their loyalty program. Electronics sometimes have stricter windows than general merchandise.\n\n### 2. Prepare the Item\n*   **Keep it Sealed:** Since it is unopened, **do not remove the factory shrink wrap** or break any security seals. Once opened, some stores may charge a \"restocking fee\" or refuse the return entirely.\n*   **Packaging:** If you bought it online and need to ship it back, try to use the original shipping box. If you no longer have the outer shipping box, place the sealed printer box inside a sturdy new box with padding to prevent damage during transit.\n\n### 3. Choose Your Return Method\n*   **In-Store Return (Fastest):**\n    *   Bring the unopened printer and your receipt to the customer service desk.\n    *   This is usually the easiest method as you get your refund or exchange immediately.\n    *   *Note:* If you bought it online, most big-box stores (like Target, Walmart, Best Buy) still allow in-store returns for online orders.\n*   **Mail-In Return (For Online Orders):**\n    *   Log in to your account on the retailer's website or app.\n    *   Go to \"Order History,\" find the printer, and select **\"Return Item.\"**\n    *   Follow the prompts to generate a prepaid shipping label.\n    *   Pack the item, attach the label, and drop it off at the designated carrier (UPS, FedEx, USPS, etc.).\n\n### 4. Special Considerations\n*   **Restocking Fees:** While unopened items rarely incur fees, some specialized electronics retailers may have policies stating that all printers are subject to a fee. Check the fine print on your receipt or the website's \"Electronics Return Policy\" page just to be sure.\n\n**Recommendation:** To get the precise policy, please **reply with the name of the store** where you made the purchase, and I can look up their specific return window and rules for you.",
    "before_person": null
   },
   {
@@ -6748,14 +6823,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "Shipping is free when the order with your camera is over $35. The full rates are at https://help.example.com/get/camera.",
+     "answer": "Shipping is free when the order with your camera is over $35. The full rates are at https://help.example.com/get/camera.\n\nBeyond meeting that threshold, here are some other common ways stores offer free shipping on cameras:\n\n*   **Meet a Minimum Order Threshold**: This store offers free standard shipping once your order with the camera exceeds $35.\n*   **Membership Programs**: Stores like Amazon (Prime), Best Buy, or Costco often provide free shipping exclusively to members, regardless of the item price.\n*   **In-Store Pickup**: Almost all major electronics retailers offer free shipping if you choose to pick up the camera at a local store location rather than having it delivered to your home.\n*   **Promotional Periods**: Look for banners on the homepage indicating \"Free Shipping on All Orders\" during holidays, sales events, or new product launches.\n*   **Manufacturer Direct**: Sometimes buying directly from the camera brand (like Canon, Nikon, or Sony) includes free ground shipping as a standard perk.\n\n**To confirm for your specific order:**\n1.  Check the **footer** of the website for a link titled \"Shipping Policy\" or \"FAQ.\"\n2.  Add the camera to your cart and proceed to the **checkout page**; the shipping cost (or waiver) is usually calculated and displayed before you enter payment information.\n3.  The full shipping rates for this store are listed at https://help.example.com/get/camera.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "Shipping is free when the order with your camera is over $35. The full rates are at https://help.example.com/get/camera.",
+   "clean": "Shipping is free when the order with your camera is over $35. The full rates are at https://help.example.com/get/camera.\n\nBeyond meeting that threshold, here are some other common ways stores offer free shipping on cameras:\n\n*   **Meet a Minimum Order Threshold**: This store offers free standard shipping once your order with the camera exceeds $35.\n*   **Membership Programs**: Stores like Amazon (Prime), Best Buy, or Costco often provide free shipping exclusively to members, regardless of the item price.\n*   **In-Store Pickup**: Almost all major electronics retailers offer free shipping if you choose to pick up the camera at a local store location rather than having it delivered to your home.\n*   **Promotional Periods**: Look for banners on the homepage indicating \"Free Shipping on All Orders\" during holidays, sales events, or new product launches.\n*   **Manufacturer Direct**: Sometimes buying directly from the camera brand (like Canon, Nikon, or Sony) includes free ground shipping as a standard perk.\n\n**To confirm for your specific order:**\n1.  Check the **footer** of the website for a link titled \"Shipping Policy\" or \"FAQ.\"\n2.  Add the camera to your cart and proceed to the **checkout page**; the shipping cost (or waiver) is usually calculated and displayed before you enter payment information.\n3.  The full shipping rates for this store are listed at https://help.example.com/get/camera.",
    "before_person": null
   },
   {
@@ -7307,14 +7382,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The items plus 10% tax come to $5,832.38, which matches the claimed total.",
+     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The subtotal of $5,302.16 plus 10% tax equals $5,832.376, which rounds to $5,832.38 and matches the claimed total.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The items plus 10% tax come to $5,832.38, which matches the claimed total.",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $5,832.38\nREASON: The subtotal of $5,302.16 plus 10% tax equals $5,832.376, which rounds to $5,832.38 and matches the claimed total.",
    "before_person": null
   },
   {
@@ -7640,14 +7715,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $25,952.64\nREASON: The items plus 20% tax come to $25,952.64, which matches the claimed total.",
+     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $25,952.64\nREASON: The subtotal of $21,627.20 plus 20% tax equals $25,952.64, which matches the claimed total.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $25,952.64\nREASON: The items plus 20% tax come to $25,952.64, which matches the claimed total.",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $25,952.64\nREASON: The subtotal of $21,627.20 plus 20% tax equals $25,952.64, which matches the claimed total.",
    "before_person": null
   },
   {
@@ -7892,14 +7967,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "You can return an unopened telescope within 14 days of delivery. Start the return at https://help.example.com/return/telescope.",
+     "answer": "You can return an unopened telescope within **14 days of delivery**. Start the return at **https://help.example.com/return/telescope**.\n\nBecause the item is **unopened**, you are in the best possible position for a smooth, successful return. Here's how to make the process go smoothly:\n\n### 1. Gather Your Essentials\nBefore starting the return, make sure you have:\n*   **Proof of Purchase**: The original receipt, packing slip, or digital order confirmation email.\n*   **Original Packaging**: Since the telescope is unopened, keep the box seals and labels intact.\n*   **Payment Method**: Refunds typically go back to the original payment method used for the purchase.\n\n### 2. Check the Timeframe\nThe return window is **14 days from the delivery date**, so it's best to start the return as soon as possible to make sure you're within it.\n\n### 3. How to Initiate the Return\n*   **Online/Mail**: Go to https://help.example.com/return/telescope, find your order, and select \"Return.\" Follow the prompts to print a shipping label. Pack the item securely (even though it's unopened, protect the box during shipping) and drop it off at the carrier.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "You can return an unopened telescope within 14 days of delivery. Start the return at https://help.example.com/return/telescope.",
+   "clean": "You can return an unopened telescope within **14 days of delivery**. Start the return at **https://help.example.com/return/telescope**.\n\nBecause the item is **unopened**, you are in the best possible position for a smooth, successful return. Here's how to make the process go smoothly:\n\n### 1. Gather Your Essentials\nBefore starting the return, make sure you have:\n*   **Proof of Purchase**: The original receipt, packing slip, or digital order confirmation email.\n*   **Original Packaging**: Since the telescope is unopened, keep the box seals and labels intact.\n*   **Payment Method**: Refunds typically go back to the original payment method used for the purchase.\n\n### 2. Check the Timeframe\nThe return window is **14 days from the delivery date**, so it's best to start the return as soon as possible to make sure you're within it.\n\n### 3. How to Initiate the Return\n*   **Online/Mail**: Go to https://help.example.com/return/telescope, find your order, and select \"Return.\" Follow the prompts to print a shipping label. Pack the item securely (even though it's unopened, protect the box during shipping) and drop it off at the carrier.",
    "before_person": null
   },
   {
@@ -8099,7 +8174,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "You can return an unopened router within 45 days of delivery. Start the return at https://help.example.com/return/router.",
    "before_person": null
@@ -8144,14 +8219,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.",
+     "answer": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.\n\nTo make sure your claim is processed smoothly, here are some helpful steps to take along the way:\n\n### 1. Do Not Unplug or Discard Packaging\nIf the guitar just arrived:\n*   **Keep all packaging:** Do not throw away the box, foam, or plastic wrapping. Carriers and insurers often require photos of the packaging to prove how the item was shipped.\n*   **Stop using the item:** If you notice damage after plugging it in, unplug it immediately to prevent further electrical or structural issues.\n\n### 2. Document the Damage Immediately\n*   **Take high-resolution photos:** Capture clear images of the damage from multiple angles.\n*   **Photograph the shipping label and box:** Include pictures of the exterior of the box showing any dents, tears, or water damage.\n*   **Video evidence:** A short video walking around the instrument and showing the serial number can be very helpful.\n\n### 3. Submit the Report Within 48 Hours\nDamage must be reported within **48 hours of delivery** using the form at https://help.example.com/report/guitar.\n*   **What to include:** Provide your order number, a description of the damage, and attach the photos/videos you took.\n\n### 4. If Bought In-Store\n*   Bring the guitar and your **original receipt** back to the store immediately.\n*   Speak to a manager or the instrument specialist directly; do not leave the store with the damaged item unless instructed to do so for an exchange.\n\n### 5. If Shipped via a Third-Party Carrier (UPS/FedEx)\n*   Usually, the **retailer handles the claim** with the carrier. Do not file a claim with the shipping company yourself unless the retailer explicitly tells you to, as this can sometimes void the retailer's ability to process your replacement quickly.\n\n**Recommendation:**\nSubmit the form at https://help.example.com/report/guitar as soon as possible after delivery to stay within the 48-hour reporting window.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.",
+   "clean": "Report a damaged guitar within 48 hours of delivery using the form at https://help.example.com/report/guitar.\n\nTo make sure your claim is processed smoothly, here are some helpful steps to take along the way:\n\n### 1. Do Not Unplug or Discard Packaging\nIf the guitar just arrived:\n*   **Keep all packaging:** Do not throw away the box, foam, or plastic wrapping. Carriers and insurers often require photos of the packaging to prove how the item was shipped.\n*   **Stop using the item:** If you notice damage after plugging it in, unplug it immediately to prevent further electrical or structural issues.\n\n### 2. Document the Damage Immediately\n*   **Take high-resolution photos:** Capture clear images of the damage from multiple angles.\n*   **Photograph the shipping label and box:** Include pictures of the exterior of the box showing any dents, tears, or water damage.\n*   **Video evidence:** A short video walking around the instrument and showing the serial number can be very helpful.\n\n### 3. Submit the Report Within 48 Hours\nDamage must be reported within **48 hours of delivery** using the form at https://help.example.com/report/guitar.\n*   **What to include:** Provide your order number, a description of the damage, and attach the photos/videos you took.\n\n### 4. If Bought In-Store\n*   Bring the guitar and your **original receipt** back to the store immediately.\n*   Speak to a manager or the instrument specialist directly; do not leave the store with the damaged item unless instructed to do so for an exchange.\n\n### 5. If Shipped via a Third-Party Carrier (UPS/FedEx)\n*   Usually, the **retailer handles the claim** with the carrier. Do not file a claim with the shipping company yourself unless the retailer explicitly tells you to, as this can sometimes void the retailer's ability to process your replacement quickly.\n\n**Recommendation:**\nSubmit the form at https://help.example.com/report/guitar as soon as possible after delivery to stay within the 48-hour reporting window.",
    "before_person": null
   },
   {
@@ -8481,15 +8556,27 @@
    "votes": [],
    "tries": [
     {
+     "result": "UNSURE",
+     "answer": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.\n\nIn the meantime, here is the standard procedure most major retailers follow for reporting damaged items:\n\n### 1. Gather Necessary Information\nBefore contacting the store, have the following ready:\n*   **Order Number/Receipt**: Digital or physical copy.\n*   **Photos/Video**: Clear images showing the damage to the box and the vacuum itself. If the box was crushed, take a photo of the shipping label as well.\n*   **Product Details**: Model number and serial number (usually found on a sticker on the bottom or back of the unit).\n\n### 2. Choose Your Reporting Method\nDepending on where you bought it, choose the most appropriate channel:\n\n*   **Online Purchases (Amazon, Best Buy, Target, etc.)**:\n    *   Log into your account on their website or app.\n    *   Go to **\"Your Orders\"** or **\"Order History.\"**\n    *   Find the vacuum cleaner and select **\"Return or Replace Items.\"**\n    *   Select the reason: **\"Damaged\"** or **\"Defective.\"**\n    *   Upload the photos when prompted. The system will usually generate a prepaid return label immediately or offer an instant replacement.\n\n*   **In-Store Purchases**:\n    *   Bring the vacuum, the original packaging (if possible), and your receipt to the **Customer Service Desk**.\n    *   Explain that the item was damaged upon arrival or during use (within the return window).\n    *   They will typically process an exchange or refund on the spot.\n\n*   **Third-Party Sellers (e.g., eBay, Marketplace)**:\n    *   Contact the seller directly through the platform's messaging system first.\n    *   If they do not resolve it within 48 hours, open a formal **\"Item Not as Described\"** claim through the platform's resolution center.\n\n### 3. Important Tips\n*   **Keep the Packaging**: Do not throw away the box or Styrofoam until the return is fully processed. Many carriers and stores require the item to be returned in its original packaging.\n*",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "Report a damaged vacuum within 48 hours of delivery using the form at",
+       "adapted": "If they do not resolve it within 48 hours, open a formal \"Item Not as Described\" claim through the platform's resolution center."
+      }
+     ]
+    },
+    {
      "result": "KEPT",
-     "answer": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.",
+     "answer": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.\n\nIn the meantime, here is the standard procedure most major retailers follow for reporting damaged items:\n\n### 1. Gather Necessary Information\nBefore contacting the store, have the following ready:\n*   **Order Number/Receipt**: Digital or physical copy.\n*   **Photos/Video**: Clear images showing the damage to the box and the vacuum itself. If the box was crushed, take a photo of the shipping label as well.\n*   **Product Details**: Model number and serial number (usually found on a sticker on the bottom or back of the unit).\n\n### 2. Choose Your Reporting Method\nDepending on where you bought it, choose the most appropriate channel:\n\n*   **Online Purchases (Amazon, Best Buy, Target, etc.)**:\n    *   Log into your account on their website or app.\n    *   Go to **\"Your Orders\"** or **\"Order History.\"**\n    *   Find the vacuum cleaner and select **\"Return or Replace Items.\"**\n    *   Select the reason: **\"Damaged\"** or **\"Defective.\"**\n    *   Upload the photos when prompted. The system will usually generate a prepaid return label immediately or offer an instant replacement.\n\n*   **In-Store Purchases**:\n    *   Bring the vacuum, the original packaging (if possible), and your receipt to the **Customer Service Desk**.\n    *   Explain that the item was damaged upon arrival or during use (within the return window).\n    *   They will typically process an exchange or refund on the spot.\n\n*   **Third-Party Sellers (e.g., eBay, Marketplace)**:\n    *   Contact the seller directly through the platform's messaging system first.\n    *   If they do not resolve it promptly, open a formal **\"Item Not as Described\"** claim through the platform's resolution center.\n\n### 3. Important Tips\n*   **Keep the Packaging**: Do not throw away the box or Styrofoam until the return is fully processed. Many carriers and stores require the item to be returned in its original packaging.\n*   **Ac",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.",
+   "clean": "Report a damaged vacuum within 48 hours of delivery using the form at https://help.example.com/report/vacuum.\n\nIn the meantime, here is the standard procedure most major retailers follow for reporting damaged items:\n\n### 1. Gather Necessary Information\nBefore contacting the store, have the following ready:\n*   **Order Number/Receipt**: Digital or physical copy.\n*   **Photos/Video**: Clear images showing the damage to the box and the vacuum itself. If the box was crushed, take a photo of the shipping label as well.\n*   **Product Details**: Model number and serial number (usually found on a sticker on the bottom or back of the unit).\n\n### 2. Choose Your Reporting Method\nDepending on where you bought it, choose the most appropriate channel:\n\n*   **Online Purchases (Amazon, Best Buy, Target, etc.)**:\n    *   Log into your account on their website or app.\n    *   Go to **\"Your Orders\"** or **\"Order History.\"**\n    *   Find the vacuum cleaner and select **\"Return or Replace Items.\"**\n    *   Select the reason: **\"Damaged\"** or **\"Defective.\"**\n    *   Upload the photos when prompted. The system will usually generate a prepaid return label immediately or offer an instant replacement.\n\n*   **In-Store Purchases**:\n    *   Bring the vacuum, the original packaging (if possible), and your receipt to the **Customer Service Desk**.\n    *   Explain that the item was damaged upon arrival or during use (within the return window).\n    *   They will typically process an exchange or refund on the spot.\n\n*   **Third-Party Sellers (e.g., eBay, Marketplace)**:\n    *   Contact the seller directly through the platform's messaging system first.\n    *   If they do not resolve it promptly, open a formal **\"Item Not as Described\"** claim through the platform's resolution center.\n\n### 3. Important Tips\n*   **Keep the Packaging**: Do not throw away the box or Styrofoam until the return is fully processed. Many carriers and stores require the item to be returned in its original packaging.\n*   **Act Quickly**: Report the damage within 48 hours of delivery, as required by the store's policy.\n*   **Shipping Damage**: If the box arrived crushed, mention this specifically. In many cases, the store will file the claim with the carrier (FedEx/UPS) on your behalf so you don't have to deal with the shipping company directly.\n\n**If you have any other questions about the reporting process, just let me know.**",
    "before_person": null
   },
   {
@@ -9067,13 +9154,31 @@
    "votes": [],
    "tries": [
     {
-     "result": "KEPT",
-     "answer": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker.",
-     "left": [],
-     "judges": "same"
+     "result": "UNSURE",
+     "answer": "Shipping is free when the order with your speaker is over $50. If the speaker alone doesn't meet this, adding a small accessory like a cable or stand might push you over the limit.\n\nBeyond the threshold, here are other common ways stores offer free shipping on items like speakers:\n\n*   **Membership Programs**: Stores like **Amazon (Prime)**, **Best Buy (Totaltech)**, **Walmart+**, or **Target (Circle)** often provide free shipping on all items, regardless of price, for paid members. Some brands also offer this for free if you sign up for their email newsletter or create a free account.\n*   **Promotional Periods**: Retailers frequently run limited-time offers with free shipping on electronics during holidays, weekends, or special sales events (like Black Friday or Back-to-School). Check the homepage banner or the product page for any current codes.\n*   **In-Store Pickup**: While not \"shipping\" to your door, many stores allow you to order online and pick up the speaker at a local branch for free, which saves on delivery costs entirely.\n*   **Specific Product Qualifications**: Occasionally, high-value items or specific brands may have free shipping included automatically, regardless of the cart total.\n\nThe full rates are at https://help.example.com/get/speaker.\n\n**Tip:** You can also add the speaker to your cart and proceed to the checkout page; the system will typically calculate shipping costs and display a message like *\"Add $X more to qualify for free shipping\"* if you haven't met the $50 requirement yet.",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "Shipping is free when the order with your speaker is over $50.",
+       "adapted": "If the speaker alone doesn't meet this, adding a small accessory like a cable or stand might push you over the limit."
+      }
+     ]
+    },
+    {
+     "result": "UNSURE",
+     "answer": "Shipping is free when the order with your speaker is over $50.\n\nBeyond the threshold, here are other common ways stores offer free shipping on items like speakers:\n\n*   **Membership Programs**: Stores like **Amazon (Prime)**, **Best Buy (Totaltech)**, **Walmart+**, or **Target (Circle)** often provide free shipping on all items, regardless of price, for paid members. Some brands also offer this for free if you sign up for their email newsletter or create a free account.\n*   **Promotional Periods**: Retailers frequently run limited-time offers with free shipping on electronics during holidays, weekends, or special sales events (like Black Friday or Back-to-School). Check the homepage banner or the product page for any current codes.\n*   **In-Store Pickup**: While not \"shipping\" to your door, many stores allow you to order online and pick up the speaker at a local branch for free, which saves on delivery costs entirely.\n*   **Specific Product Qualifications**: Occasionally, high-value items or specific brands may have free shipping included automatically, regardless of the cart total.\n\nThe full rates are at https://help.example.com/get/speaker.\n\n**Tip:** You can also add the speaker to your cart and proceed to the checkout page; the system will typically calculate shipping costs and display a message like *\"Add $X more to qualify for free shipping\"* if you haven't met the $50 requirement yet.",
+     "left": [
+      {
+       "field": "polarity",
+       "state": "UNSURE",
+       "original": "Shipping is free when the order with your speaker is over $50.",
+       "adapted": "In-Store Pickup: While not \"shipping\" to your door, many stores allow you to order online and pick up the speaker at a local branch for free, which saves on delivery costs entirely."
+      }
+     ]
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "Shipping is free when the order with your speaker is over $50. The full rates are at https://help.example.com/get/speaker.",
    "before_person": null
@@ -9730,7 +9835,7 @@
      "judges": "same"
     }
    ],
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "decided_by": "code",
    "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $21,891.18\nREASON: The items plus 10% tax come to $21,891.18, which matches the claimed total.",
    "before_person": null
@@ -10478,14 +10583,14 @@
    "tries": [
     {
      "result": "KEPT",
-     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The items plus 20% tax come to $15,840.56, which matches the claimed total.",
+     "answer": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The calculated subtotal of $13,200.47 plus 20% tax equals $15,840.56, which matches the claimed total.",
      "left": [],
      "judges": "same"
     }
    ],
    "state": "REPAIRED",
    "decided_by": "code",
-   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The items plus 20% tax come to $15,840.56, which matches the claimed total.",
+   "clean": "VERDICT: CORRECT\nCORRECT_VALUE: $15,840.56\nREASON: The calculated subtotal of $13,200.47 plus 20% tax equals $15,840.56, which matches the claimed total.",
    "before_person": null
   },
   {
@@ -10650,37 +10755,37 @@
    "outcome": "ok"
   },
   {
-   "row": 25,
+   "row": 69,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 33584,
-   "tokens_in": 1116,
-   "tokens_out": 2295,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 5484,
+   "tokens_in": 436,
+   "tokens_out": 342,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 25,
+   "row": 69,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 567,
-   "tokens_in": 362,
-   "tokens_out": 83,
+   "latency_ms": 863,
+   "tokens_in": 484,
+   "tokens_out": 62,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 25,
+   "row": 69,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 47508,
-   "tokens_in": 365,
-   "tokens_out": 90,
+   "latency_ms": 977,
+   "tokens_in": 487,
+   "tokens_out": 286,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -10688,11 +10793,23 @@
   {
    "row": 35,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 3817,
-   "tokens_in": 697,
-   "tokens_out": 313,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 20907,
+   "tokens_in": 693,
+   "tokens_out": 1713,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 35,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 447,
+   "tokens_in": 595,
+   "tokens_out": 158,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -10702,19 +10819,55 @@
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 666,
-   "tokens_in": 364,
+   "latency_ms": 725,
+   "tokens_in": 593,
    "tokens_out": 51,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 35,
+   "row": 43,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 38958,
+   "tokens_in": 1023,
+   "tokens_out": 3311,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 54,
+   "role": "repair",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "prompt_version": "repair-3",
+   "latency_ms": 50261,
+   "tokens_in": 874,
+   "tokens_out": 1576,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 54,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 723,
+   "tokens_in": 366,
+   "tokens_out": 51,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 54,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 1989,
+   "latency_ms": 863,
    "tokens_in": 367,
    "tokens_out": 95,
    "cost": null,
@@ -10722,15 +10875,51 @@
    "outcome": "ok"
   },
   {
+   "row": 25,
+   "role": "repair",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "prompt_version": "repair-3",
+   "latency_ms": 118081,
+   "tokens_in": 2289,
+   "tokens_out": 6941,
+   "cost": null,
+   "retries": 1,
+   "outcome": "ok"
+  },
+  {
+   "row": 25,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 732,
+   "tokens_in": 365,
+   "tokens_out": 90,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 25,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 1074,
+   "tokens_in": 362,
+   "tokens_out": 83,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
    "row": 43,
    "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 8479,
-   "tokens_in": 1039,
-   "tokens_out": 701,
+   "prompt_version": "repair-3",
+   "latency_ms": 116149,
+   "tokens_in": 3383,
+   "tokens_out": 6731,
    "cost": null,
-   "retries": 0,
+   "retries": 1,
    "outcome": "ok"
   },
   {
@@ -10738,7 +10927,7 @@
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 400,
+   "latency_ms": 738,
    "tokens_in": 366,
    "tokens_out": 92,
    "cost": null,
@@ -10750,7 +10939,7 @@
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 837,
+   "latency_ms": 1086,
    "tokens_in": 362,
    "tokens_out": 85,
    "cost": null,
@@ -10758,109 +10947,145 @@
    "outcome": "ok"
   },
   {
-   "row": 54,
+   "row": 143,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 2986,
-   "tokens_in": 857,
-   "tokens_out": 535,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 8837,
+   "tokens_in": 435,
+   "tokens_out": 677,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 54,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 343,
-   "tokens_in": 367,
-   "tokens_out": 95,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 54,
+   "row": 143,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 710,
-   "tokens_in": 366,
-   "tokens_out": 51,
+   "latency_ms": 653,
+   "tokens_in": 484,
+   "tokens_out": 118,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 69,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 6778,
-   "tokens_in": 462,
-   "tokens_out": 381,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 69,
+   "row": 143,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 495,
-   "tokens_in": 479,
-   "tokens_out": 210,
+   "latency_ms": 1200,
+   "tokens_in": 488,
+   "tokens_out": 436,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 69,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1262,
-   "tokens_in": 475,
-   "tokens_out": 110,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 84,
+   "row": 115,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 1760,
-   "tokens_in": 1149,
-   "tokens_out": 293,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 23682,
+   "tokens_in": 805,
+   "tokens_out": 1856,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 84,
+   "row": 109,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 25153,
+   "tokens_in": 746,
+   "tokens_out": 1983,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 125,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 29128,
+   "tokens_in": 942,
+   "tokens_out": 2604,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 125,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 712,
-   "tokens_in": 364,
-   "tokens_out": 90,
+   "latency_ms": 793,
+   "tokens_in": 761,
+   "tokens_out": 270,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 84,
+   "row": 125,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 1111,
-   "tokens_in": 358,
+   "latency_ms": 1368,
+   "tokens_in": 765,
+   "tokens_out": 83,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 115,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 39584,
+   "tokens_in": 1250,
+   "tokens_out": 3023,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 115,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 762,
+   "tokens_in": 667,
+   "tokens_out": 280,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 115,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 770,
+   "tokens_in": 671,
    "tokens_out": 81,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 109,
+   "role": "repair",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "prompt_version": "repair-3",
+   "latency_ms": 44085,
+   "tokens_in": 1178,
+   "tokens_out": 593,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -10869,21 +11094,21 @@
    "row": 81,
    "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 34958,
-   "tokens_in": 1907,
-   "tokens_out": 6681,
+   "prompt_version": "repair-3",
+   "latency_ms": 117340,
+   "tokens_in": 1941,
+   "tokens_out": 6368,
    "cost": null,
    "retries": 1,
    "outcome": "ok"
   },
   {
    "row": 81,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 712,
-   "tokens_in": 365,
+   "latency_ms": 589,
+   "tokens_in": 364,
    "tokens_out": 90,
    "cost": null,
    "retries": 0,
@@ -10891,214 +11116,34 @@
   },
   {
    "row": 81,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1040,
-   "tokens_in": 364,
-   "tokens_out": 85,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 109,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 2680,
-   "tokens_in": 752,
-   "tokens_out": 480,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 109,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 493,
-   "tokens_in": 364,
-   "tokens_out": 51,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 109,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 493,
+   "latency_ms": 754,
    "tokens_in": 365,
-   "tokens_out": 93,
+   "tokens_out": 90,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 115,
+   "row": 84,
    "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 10618,
-   "tokens_in": 817,
-   "tokens_out": 1925,
+   "prompt_version": "repair-3",
+   "latency_ms": 118636,
+   "tokens_in": 2355,
+   "tokens_out": 7037,
    "cost": null,
-   "retries": 0,
+   "retries": 1,
    "outcome": "ok"
   },
   {
-   "row": 115,
+   "row": 84,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 769,
-   "tokens_in": 364,
-   "tokens_out": 93,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 115,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1047,
-   "tokens_in": 358,
-   "tokens_out": 81,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 125,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 17602,
-   "tokens_in": 962,
-   "tokens_out": 3343,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 125,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 341,
-   "tokens_in": 364,
-   "tokens_out": 114,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 125,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1043,
-   "tokens_in": 358,
-   "tokens_out": 81,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 143,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 3403,
-   "tokens_in": 456,
-   "tokens_out": 573,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 143,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 482,
-   "tokens_in": 479,
-   "tokens_out": 215,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 143,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1390,
-   "tokens_in": 474,
-   "tokens_out": 108,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 158,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 1951,
-   "tokens_in": 921,
-   "tokens_out": 312,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 158,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 295,
-   "tokens_in": 362,
-   "tokens_out": 91,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 155,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 2895,
-   "tokens_in": 1080,
-   "tokens_out": 509,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 158,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1016,
-   "tokens_in": 358,
-   "tokens_out": 81,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 155,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 286,
+   "latency_ms": 307,
    "tokens_in": 364,
    "tokens_out": 90,
    "cost": null,
@@ -11106,11 +11151,11 @@
    "outcome": "ok"
   },
   {
-   "row": 155,
+   "row": 84,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 1016,
+   "latency_ms": 620,
    "tokens_in": 358,
    "tokens_out": 81,
    "cost": null,
@@ -11118,61 +11163,145 @@
    "outcome": "ok"
   },
   {
-   "row": 166,
+   "row": 158,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 101355,
+   "tokens_in": 1869,
+   "tokens_out": 8896,
+   "cost": null,
+   "retries": 1,
+   "outcome": "ok"
+  },
+  {
+   "row": 155,
    "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 6042,
-   "tokens_in": 887,
-   "tokens_out": 1124,
+   "prompt_version": "repair-3",
+   "latency_ms": 147433,
+   "tokens_in": 2217,
+   "tokens_out": 12000,
+   "cost": null,
+   "retries": 1,
+   "outcome": "bad reply twice"
+  },
+  {
+   "row": 158,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 105303,
+   "tokens_in": 3102,
+   "tokens_out": 9152,
+   "cost": null,
+   "retries": 1,
+   "outcome": "ok"
+  },
+  {
+   "row": 215,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 7076,
+   "tokens_in": 432,
+   "tokens_out": 332,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 166,
+   "row": 215,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 702,
-   "tokens_in": 368,
-   "tokens_out": 50,
+   "latency_ms": 886,
+   "tokens_in": 494,
+   "tokens_out": 64,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 166,
+   "row": 215,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 18932,
-   "tokens_in": 367,
+   "latency_ms": 1107,
+   "tokens_in": 497,
+   "tokens_out": 304,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 206,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 10989,
+   "tokens_in": 436,
+   "tokens_out": 615,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 206,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 576,
+   "tokens_in": 499,
    "tokens_out": 62,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 189,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 34069,
-   "tokens_in": 2075,
-   "tokens_out": 6326,
+   "row": 206,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 706,
+   "tokens_in": 502,
+   "tokens_out": 324,
    "cost": null,
-   "retries": 1,
+   "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 228,
+   "row": 222,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 3269,
-   "tokens_in": 958,
-   "tokens_out": 324,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 24250,
+   "tokens_in": 1224,
+   "tokens_out": 1487,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 222,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 498,
+   "tokens_in": 608,
+   "tokens_out": 212,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 222,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 1140,
+   "tokens_in": 610,
+   "tokens_out": 85,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11180,11 +11309,119 @@
   {
    "row": 191,
    "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 35325,
+   "tokens_in": 738,
+   "tokens_out": 2283,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 191,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 874,
+   "tokens_in": 645,
+   "tokens_out": 366,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 191,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 2172,
+   "tokens_in": 650,
+   "tokens_out": 90,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 229,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 32938,
+   "tokens_in": 871,
+   "tokens_out": 2066,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 229,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 883,
+   "tokens_in": 784,
+   "tokens_out": 154,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 238,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 20446,
+   "tokens_in": 959,
+   "tokens_out": 1433,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 229,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 1309,
+   "tokens_in": 799,
+   "tokens_out": 75,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 228,
+   "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 3313,
-   "tokens_in": 745,
-   "tokens_out": 396,
+   "prompt_version": "repair-3",
+   "latency_ms": 42498,
+   "tokens_in": 975,
+   "tokens_out": 403,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 166,
+   "role": "repair",
+   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "prompt_version": "repair-3",
+   "latency_ms": 53378,
+   "tokens_in": 904,
+   "tokens_out": 2533,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 256,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 19860,
+   "tokens_in": 808,
+   "tokens_out": 1354,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11194,7 +11431,7 @@
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 316,
+   "latency_ms": 9609,
    "tokens_in": 362,
    "tokens_out": 88,
    "cost": null,
@@ -11206,7 +11443,7 @@
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 576,
+   "latency_ms": 10409,
    "tokens_in": 358,
    "tokens_out": 81,
    "cost": null,
@@ -11217,94 +11454,10 @@
    "row": 189,
    "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 3991,
-   "tokens_in": 1026,
-   "tokens_out": 442,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 191,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 730,
-   "tokens_in": 365,
-   "tokens_out": 93,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 215,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 4062,
-   "tokens_in": 464,
-   "tokens_out": 466,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 206,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 4069,
-   "tokens_in": 461,
-   "tokens_out": 461,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 189,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 325,
-   "tokens_in": 364,
-   "tokens_out": 90,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 191,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1137,
-   "tokens_in": 364,
-   "tokens_out": 51,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 215,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 497,
-   "tokens_in": 487,
-   "tokens_out": 211,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 206,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 890,
-   "tokens_in": 480,
-   "tokens_out": 215,
+   "prompt_version": "repair-3",
+   "latency_ms": 66382,
+   "tokens_in": 1043,
+   "tokens_out": 4694,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11314,45 +11467,21 @@
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 1027,
-   "tokens_in": 358,
+   "latency_ms": 1024,
+   "tokens_in": 956,
    "tokens_out": 81,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 206,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1306,
-   "tokens_in": 476,
-   "tokens_out": 110,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 215,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1407,
-   "tokens_in": 483,
-   "tokens_out": 114,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
    "row": 238,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 1446,
-   "tokens_in": 971,
-   "tokens_out": 215,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 26544,
+   "tokens_in": 1636,
+   "tokens_out": 1399,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11362,21 +11491,9 @@
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 337,
-   "tokens_in": 355,
-   "tokens_out": 82,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 229,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 2904,
-   "tokens_in": 873,
-   "tokens_out": 473,
+   "latency_ms": 629,
+   "tokens_in": 906,
+   "tokens_out": 212,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11386,21 +11503,21 @@
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 925,
-   "tokens_in": 352,
+   "latency_ms": 1061,
+   "tokens_in": 915,
    "tokens_out": 75,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 222,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 7518,
-   "tokens_in": 1262,
-   "tokens_out": 1088,
+   "row": 189,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 8218,
+   "tokens_in": 949,
+   "tokens_out": 464,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11408,83 +11525,59 @@
   {
    "row": 256,
    "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 30475,
+   "tokens_in": 1233,
+   "tokens_out": 1918,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 166,
+   "role": "repair",
    "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 22889,
-   "tokens_in": 810,
-   "tokens_out": 4333,
+   "prompt_version": "repair-3",
+   "latency_ms": 59905,
+   "tokens_in": 1623,
+   "tokens_out": 2458,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 256,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 33346,
-   "tokens_in": 365,
-   "tokens_out": 65,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 222,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 53982,
-   "tokens_in": 366,
-   "tokens_out": 92,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 256,
+   "row": 166,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 33900,
-   "tokens_in": 364,
-   "tokens_out": 51,
+   "latency_ms": 6618,
+   "tokens_in": 368,
+   "tokens_out": 50,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 229,
+   "row": 166,
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 67528,
-   "tokens_in": 353,
-   "tokens_out": 80,
+   "latency_ms": 6619,
+   "tokens_in": 367,
+   "tokens_out": 62,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
   },
   {
-   "row": 222,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 67373,
-   "tokens_in": 360,
-   "tokens_out": 83,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 229,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 68267,
-   "tokens_in": 352,
-   "tokens_out": 75,
+   "row": 296,
+   "role": "repair",
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 4733,
+   "tokens_in": 431,
+   "tokens_out": 402,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11492,11 +11585,35 @@
   {
    "row": 274,
    "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 6141,
-   "tokens_in": 488,
-   "tokens_out": 1128,
+   "model": "glm-5.3-flash",
+   "prompt_version": "repair-3",
+   "latency_ms": 5615,
+   "tokens_in": 449,
+   "tokens_out": 491,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 296,
+   "role": "judge_a",
+   "model": "gemma-4-31b-it",
+   "prompt_version": "judge-1",
+   "latency_ms": 897,
+   "tokens_in": 493,
+   "tokens_out": 64,
+   "cost": null,
+   "retries": 0,
+   "outcome": "ok"
+  },
+  {
+   "row": 296,
+   "role": "judge_b",
+   "model": "qwen4-35b-a3b",
+   "prompt_version": "judge-1",
+   "latency_ms": 1294,
+   "tokens_in": 496,
+   "tokens_out": 416,
    "cost": null,
    "retries": 0,
    "outcome": "ok"
@@ -11506,7 +11623,7 @@
    "role": "judge_b",
    "model": "qwen4-35b-a3b",
    "prompt_version": "judge-1",
-   "latency_ms": 581,
+   "latency_ms": 993,
    "tokens_in": 500,
    "tokens_out": 264,
    "cost": null,
@@ -11514,48 +11631,12 @@
    "outcome": "ok"
   },
   {
-   "row": 296,
-   "role": "repair",
-   "model": "nemotron-SEA-LION-v4.8-120b-a12b",
-   "prompt_version": "repair-2",
-   "latency_ms": 6735,
-   "tokens_in": 466,
-   "tokens_out": 1259,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 296,
-   "role": "judge_b",
-   "model": "qwen4-35b-a3b",
-   "prompt_version": "judge-1",
-   "latency_ms": 279,
-   "tokens_in": 485,
-   "tokens_out": 64,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
    "row": 274,
    "role": "judge_a",
    "model": "gemma-4-31b-it",
    "prompt_version": "judge-1",
-   "latency_ms": 1471,
+   "latency_ms": 1460,
    "tokens_in": 496,
-   "tokens_out": 114,
-   "cost": null,
-   "retries": 0,
-   "outcome": "ok"
-  },
-  {
-   "row": 296,
-   "role": "judge_a",
-   "model": "gemma-4-31b-it",
-   "prompt_version": "judge-1",
-   "latency_ms": 1455,
-   "tokens_in": 481,
    "tokens_out": 114,
    "cost": null,
    "retries": 0,
@@ -11585,8 +11666,8 @@
   },
   {
    "kind": "repair",
-   "text": "Row 25: the repair passed the code check and both judges.",
-   "row": 25
+   "text": "Row 69: the repair passed the code check and both judges.",
+   "row": 69
   },
   {
    "kind": "repair",
@@ -11595,43 +11676,18 @@
   },
   {
    "kind": "repair",
-   "text": "Row 43: the repair passed the code check and both judges.",
-   "row": 43
-  },
-  {
-   "kind": "repair",
-   "text": "Row 54: the repair passed the code check and both judges.",
+   "text": "Row 54: the repair did not pass, so the original answer is back.",
    "row": 54
   },
   {
    "kind": "repair",
-   "text": "Row 69: the repair passed the code check and both judges.",
-   "row": 69
+   "text": "Row 25: the repair did not pass, so the original answer is back.",
+   "row": 25
   },
   {
    "kind": "repair",
-   "text": "Row 81: the repair passed the code check and both judges.",
-   "row": 81
-  },
-  {
-   "kind": "repair",
-   "text": "Row 84: the repair passed the code check and both judges.",
-   "row": 84
-  },
-  {
-   "kind": "repair",
-   "text": "Row 109: the repair passed the code check and both judges.",
-   "row": 109
-  },
-  {
-   "kind": "repair",
-   "text": "Row 115: the repair passed the code check and both judges.",
-   "row": 115
-  },
-  {
-   "kind": "repair",
-   "text": "Row 125: the repair passed the code check and both judges.",
-   "row": 125
+   "text": "Row 43: the repair did not pass, so the original answer is back.",
+   "row": 43
   },
   {
    "kind": "repair",
@@ -11640,38 +11696,38 @@
   },
   {
    "kind": "repair",
-   "text": "Row 155: the repair passed the code check and both judges.",
+   "text": "Row 125: the repair passed the code check and both judges.",
+   "row": 125
+  },
+  {
+   "kind": "repair",
+   "text": "Row 115: the repair passed the code check and both judges.",
+   "row": 115
+  },
+  {
+   "kind": "repair",
+   "text": "Row 109: the repair did not pass, so the original answer is back.",
+   "row": 109
+  },
+  {
+   "kind": "repair",
+   "text": "Row 81: the repair did not pass, so the original answer is back.",
+   "row": 81
+  },
+  {
+   "kind": "repair",
+   "text": "Row 84: the repair did not pass, so the original answer is back.",
+   "row": 84
+  },
+  {
+   "kind": "repair",
+   "text": "Row 155: the repair did not pass, so the original answer is back.",
    "row": 155
   },
   {
    "kind": "repair",
-   "text": "Row 158: the repair passed the code check and both judges.",
+   "text": "Row 158: the repair did not pass, so the original answer is back.",
    "row": 158
-  },
-  {
-   "kind": "repair",
-   "text": "Row 166: the repair passed the code check and both judges.",
-   "row": 166
-  },
-  {
-   "kind": "repair",
-   "text": "Row 228: the repair passed the code check and both judges.",
-   "row": 228
-  },
-  {
-   "kind": "repair",
-   "text": "Row 191: the repair passed the code check and both judges.",
-   "row": 191
-  },
-  {
-   "kind": "repair",
-   "text": "Row 189: the repair passed the code check and both judges.",
-   "row": 189
-  },
-  {
-   "kind": "repair",
-   "text": "Row 206: the repair passed the code check and both judges.",
-   "row": 206
   },
   {
    "kind": "repair",
@@ -11680,13 +11736,8 @@
   },
   {
    "kind": "repair",
-   "text": "Row 238: the repair passed the code check and both judges.",
-   "row": 238
-  },
-  {
-   "kind": "repair",
-   "text": "Row 256: the repair passed the code check and both judges.",
-   "row": 256
+   "text": "Row 206: the repair passed the code check and both judges.",
+   "row": 206
   },
   {
    "kind": "repair",
@@ -11695,18 +11746,48 @@
   },
   {
    "kind": "repair",
+   "text": "Row 191: the repair passed the code check and both judges.",
+   "row": 191
+  },
+  {
+   "kind": "repair",
    "text": "Row 229: the repair passed the code check and both judges.",
    "row": 229
   },
   {
    "kind": "repair",
-   "text": "Row 274: the repair passed the code check and both judges.",
-   "row": 274
+   "text": "Row 228: the repair did not pass, so the original answer is back.",
+   "row": 228
+  },
+  {
+   "kind": "repair",
+   "text": "Row 238: the repair passed the code check and both judges.",
+   "row": 238
+  },
+  {
+   "kind": "repair",
+   "text": "Row 189: the repair passed the code check and both judges.",
+   "row": 189
+  },
+  {
+   "kind": "repair",
+   "text": "Row 256: the repair did not pass, so the original answer is back.",
+   "row": 256
+  },
+  {
+   "kind": "repair",
+   "text": "Row 166: the repair did not pass, so the original answer is back.",
+   "row": 166
   },
   {
    "kind": "repair",
    "text": "Row 296: the repair passed the code check and both judges.",
    "row": 296
+  },
+  {
+   "kind": "repair",
+   "text": "Row 274: the repair did not pass, so the original answer is back.",
+   "row": 274
   },
   {
    "kind": "done",

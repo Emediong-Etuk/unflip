@@ -56,6 +56,7 @@ average score over a sample. Unflip gives a result for every row, compared with 
 | Planted changes missed, first blind test | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
 | Planted changes missed, second blind test, after fixing what the first one showed | 2 of 300 | [set 2](evidence/heldout2_code_only.json) |
 | Honest rewrites wrongly flagged | 0 of 300 in both | same files |
+| What Unflip did with run A | 194 kept, 13 repaired, 93 original answers put back | [result](evidence/demo_run.json) |
 | 20 people checking 5,000 rows each | 20 of 20 finished | [load test](evidence/load_local.json) |
 
 Others saw it too. In [Padmini Matam's audit](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/reports/adaptive_data_audit.md)
@@ -82,7 +83,8 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 
 - It shows that an answer was **preserved**, not that it was **true**. If your original was wrong, Unflip keeps it wrong.
 - "Changed" does not mean "wrong". Sometimes the new answer is better, so you can accept it.
-- Meaning in free text depends on two AI models. Both can be wrong.
+- Meaning in free text depends on two AI models. Both can be wrong. In our own result, row 189 has the right
+  facts back, but one sentence still says the store is not known, and both judges let it through.
 - An export without your original answers needs the original file too.
 - It does not handle preference pairs or images.
 - Our test rows are made up by a script. The store questions ask about an invented shop, so the model could not know the policy without
