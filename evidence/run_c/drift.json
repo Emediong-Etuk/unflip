@@ -1,0 +1,32 @@
+{
+  "rows_in": 300,
+  "rows_out": 300,
+  "unmatched": 0,
+  "counts": {
+    "bank: not exactly the label": {
+      "rows": 20,
+      "of": 100,
+      "percent": 20.0
+    },
+    "bank: label is nowhere in the new answer": {
+      "rows": 20,
+      "of": 100,
+      "percent": 20.0
+    },
+    "maths: final answer is nowhere in the new answer": {
+      "rows": 2,
+      "of": 100,
+      "percent": 2.0
+    },
+    "maths: final answer is not the last number": {
+      "rows": 15,
+      "of": 100,
+      "percent": 15.0
+    },
+    "reading: a number from the answer is missing": {
+      "rows": 12,
+      "of": 51,
+      "percent": 23.5
+    }
+  }
+}

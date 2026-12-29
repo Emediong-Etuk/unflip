@@ -1,0 +1,11 @@
+{
+  "dataset_id": "82edbe4c-20e3-491d-a81d-b6b0310aae1e",
+  "status": "succeeded",
+  "row_count": 300,
+  "progress": {
+    "percent": 100,
+    "processed_rows": 300,
+    "total_rows": 300
+  },
+  "error_data": null
+}

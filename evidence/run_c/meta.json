@@ -1,0 +1,16 @@
+{
+  "run": "run_c",
+  "uploaded_dataset_id": "c4091deb-fe17-483a-ab92-abca6aeb73a8",
+  "uploaded_at": "2026-12-29T20:02:46+00:00",
+  "input_sha256": "cbade18c3fc6a936087823158507351add7fc9e7489dbaacc4611eb86fad2666",
+  "settings": {},
+  "estimated_credits": 3.0,
+  "run_id": "dataset-82edbe4c-20e3-491d-a81d-b6b0310aae1e-1798574635952",
+  "dataset_id": "82edbe4c-20e3-491d-a81d-b6b0310aae1e",
+  "idempotency_key": "unflip-bench-run_c-c4091deb-fe17-483a-ab92-abca6aeb73a8",
+  "started_at": "2026-12-29T20:03:56+00:00",
+  "final_status": "succeeded",
+  "finished_at": "2026-12-29T20:10:31+00:00",
+  "export_sha256": "a3ea879c41b81e7c1b3b032e038cee97fa2ccac8bda39f94928fee55a3fd09fa",
+  "export_rows": 300
+}
