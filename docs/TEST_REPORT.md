@@ -6,7 +6,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 
 | Check | Result |
 |---|---|
-| Backend tests: checker, file reading, agents, crash recovery, API | 231 passed on SQLite |
+| Backend tests: checker, file reading, agents, crash recovery, API | 235 passed on SQLite |
 | Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |

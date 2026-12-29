@@ -96,6 +96,7 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 | Run B run | `dataset-72437941-6960-4375-8bce-c60048294638-1798563614071` |
 | Times, settings and SHA-256 of input and export | [meta.json](evidence/run_a/meta.json) · [run B](evidence/run_b/meta.json) |
 | A 20-row live run started on the public site | [dataset, run, result](evidence/live_production.json) |
+| The live run in the walkthrough video | [dataset, run, result](evidence/live_video.json) |
 
 ## What it cannot do
 
@@ -112,5 +113,5 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 ## Credits
 
 Adaption (Adaptive Data, hosted models, Python SDK), FastAPI, SQLAlchemy, Polars, RE2, Pydantic, Postgres on Neon, React, Vite, Tailwind CSS,
-Motion, driver.js, Playwright, axe-core, Hypothesis and pytest. The audit is by Padmini Matam. We link to other people's work and copy none of their data.
+Motion, driver.js, Playwright, axe-core, Hypothesis and pytest. The voice in the videos is generated with [ElevenLabs](https://elevenlabs.io). The audit is by Padmini Matam. We link to other people's work and copy none of their data.
 Built between 1 and 31 December 2026 with Claude Code.

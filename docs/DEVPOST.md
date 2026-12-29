@@ -1,0 +1,58 @@
+# Devpost text
+
+**Name:** Unflip
+
+**Tagline:** Adaptive Data rewrote your answers. Unflip finds the ones it changed.
+
+**Try it:** https://unflip.onrender.com (free hosting, so the first visit can take about a minute)
+
+**Code:** https://github.com/Emediong-Etuk/unflip
+
+**Built with:** Adaption Adaptive Data, Adaption hosted models, Python, FastAPI, Postgres on Neon, Polars, React, TypeScript, Tailwind CSS, Playwright, Docker, Render
+
+## Inspiration
+
+Adaptive Data improves a training set by writing a new answer for every row. We wondered whether the new answer still says what the old one said. So we ran 300 rows through it. Every one-word label came back right. But 6 invoice verdicts flipped from CORRECT to INCORRECT, and all 100 store answers lost their link. Adaption's own quality score still went up, from 7.0 to 8.1.
+
+We ran the same rows again with written rules not to change labels, verdicts, numbers or links. 104 of 300 answers changed anyway.
+
+This was one run of each, on data we made up. Other people's runs vary a lot, and some lose very little.
+
+## What it does
+
+Drop in your Adaption export. There is no account.
+
+1. An agent suggests what must never change, such as the verdict, the total or the link. You confirm it with one click.
+2. Code compares every row with your original.
+3. Two different AI judges read only the rows code cannot settle. If they disagree, the row comes to you.
+4. A repair agent puts back what changed. Every repair is checked again by code and both judges. If it does not pass, your original answer goes back.
+5. You download a clean file, a report, and a small script that checks the result again on your own computer, offline.
+
+You can also start a real 20-row Adaptive Data run from the site, or send the clean file back to Adaption, ready for training.
+
+## How we built it
+
+One rule shaped it: **an agent can never mark its own work as passed.** Agents suggest, code checks, and a person decides what is left.
+
+The checker is plain Python with no AI in it. The agents use models hosted by Adaption, and the two judges are different models. Every step is saved in Postgres, so a run carries on after the server is killed. In our video we kill it with 2,535 of 10,000 rows done, and it finishes all 10,000.
+
+## Challenges
+
+- Code can see that a number is back, but not what a sentence means. One repair had the right link and still said it did not know the store's policy. Now code and both judges must agree on every repair.
+- Our first blind test missed 22 of 300 planted changes. We fixed the causes and made a new test set, saved before its first score.
+
+## What we are proud of
+
+We publish the results that do not flatter us. In the second blind test, with the judges, Unflip caught 272 of 300 planted changes, left 20 for a person, and **missed 8**. Our target was 98% caught, so we did not reach it. No untouched row was wrongly flagged.
+
+## What we learned
+
+A better quality score does not mean the answer stayed the same. Those are two different questions, and training data needs both.
+
+## What is next
+
+Catching the kinds of change we still miss, such as "17 cars" becoming "17 goats", then preference pairs.
+
+## Limits
+
+Unflip shows that an answer was preserved, not that it was true. A changed answer is not always a wrong one, so you have the last word on every row. Unflip is independent and is not made by Adaption.
