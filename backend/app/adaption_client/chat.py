@@ -75,6 +75,8 @@ class HostedModels:
                     options = [m.strip() for m in wanted.split(",") if m.strip() in have]
                     if role == "judge_b":  # the two judges must be different models
                         options = [m for m in options if m != chosen.get("judge_a")]
+                    if role == "repair":  # no model may judge its own repair
+                        options = [m for m in options if m not in (chosen.get("judge_a"), chosen.get("judge_b"))]
                     chosen[role] = options[0] if options else None
                 self._models = chosen
             return self._models

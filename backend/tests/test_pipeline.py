@@ -361,3 +361,14 @@ def test_contract_is_remembered_for_the_same_shape(sessions, make_worker):
     with sessions() as s:
         assert s.get(Run, b).contract["source"] == "remembered"
         assert "same shape" in " ".join(s.scalars(select(Event.text).where(Event.run_id == b)))
+
+
+def test_no_model_does_two_jobs_that_check_each_other(monkeypatch):
+    from types import SimpleNamespace as N
+    from app import config
+    from app.adaption_client import HostedModels
+    monkeypatch.setattr(config, "MODELS", {r: "one,two,three" for r in ("contract", "judge_a", "judge_b", "repair")})
+    for have, want in ((["one", "two", "three"], ["one", "two", "three"]), (["one", "two"], ["one", "two", None]), (["one"], ["one", None, None])):
+        m = HostedModels("k")
+        m.client = N(models=N(list=lambda type: N(data=[N(id=x) for x in have])))
+        assert [m.models()[r] for r in ("judge_a", "judge_b", "repair")] == want
