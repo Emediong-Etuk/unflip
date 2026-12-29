@@ -1,0 +1,108 @@
+"""Hosted chat models. Agents get no tools and may only answer with JSON that fits a schema."""
+import json
+import re
+import threading
+import time
+from dataclasses import dataclass
+
+import adaption
+from pydantic import BaseModel, ValidationError
+
+from .. import config
+
+
+class AgentUnavailable(Exception):
+    """The model could not be reached. temporary=True means trying later may work."""
+
+    def __init__(self, message, temporary=True):
+        super().__init__(message)
+        self.temporary = temporary
+
+
+class BadReply(Exception):
+    """The model answered, twice, with something that does not fit the schema."""
+
+
+@dataclass
+class AgentReply:
+    text: str
+    tokens_in: int = 0
+    tokens_out: int = 0
+
+
+class HostedModels:
+    """Calls Adaption's hosted models with one key."""
+
+    def __init__(self, api_key=None):
+        # The SDK backs off with jitter and honours Retry-After on 429 and 5xx.
+        self.client = adaption.Adaption(api_key=api_key, max_retries=4, timeout=60)
+        self._models = None
+        self._lock = threading.Lock()
+
+    def models(self):
+        with self._lock:
+            if self._models is None:
+                try:
+                    have = {m.id for m in self.client.models.list(type="hosted").data}
+                except adaption.APIStatusError as e:
+                    raise AgentUnavailable(f"model list: HTTP {e.status_code}", e.status_code in (408, 409, 429) or e.status_code >= 500)
+                except adaption.APIError as e:
+                    raise AgentUnavailable(f"model list: {type(e).__name__}")
+                chosen = {}
+                for role, wanted in config.MODELS.items():
+                    options = [m.strip() for m in wanted.split(",") if m.strip() in have]
+                    if role == "judge_b":  # the two judges must be different models
+                        options = [m for m in options if m != chosen.get("judge_a")]
+                    chosen[role] = options[0] if options else None
+                self._models = chosen
+            return self._models
+
+    def complete(self, role, system, user):
+        model = self.models()[role]
+        if not model:
+            raise AgentUnavailable(f"no hosted model available for {role}", temporary=False)
+        try:
+            r = self.client.chat.completions.create(
+                model=model, temperature=0, max_completion_tokens=6000, response_format={"type": "json_object"},
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        except adaption.APIStatusError as e:
+            raise AgentUnavailable(f"HTTP {e.status_code}", e.status_code in (408, 409, 429) or e.status_code >= 500)
+        except adaption.APIError as e:
+            raise AgentUnavailable(type(e).__name__)
+        usage = r.usage
+        text = (r.choices[0].message.content if r.choices else "") or ""
+        return AgentReply(text, usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0)
+
+
+def parse(text, schema):
+    text = re.sub(r"(?s)<think>.*?</think>", "", text).strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in the reply")
+    return schema.model_validate(json.loads(text[start:end + 1]))
+
+
+def ask(models, role, version, system, user, schema: type[BaseModel], log):
+    """One call, plus one retry that shows the model its error. log(**fields) records the call."""
+    started, tin, tout, problem = time.monotonic(), 0, 0, ""
+    name = ""
+    for attempt in range(2):
+        try:
+            name = models.models()[role] or "none"
+            reply = models.complete(role, system, user + problem)
+        except AgentUnavailable as e:
+            log(role=role, model=name or "unknown", prompt_version=version, latency_ms=int((time.monotonic() - started) * 1000),
+                tokens_in=tin, tokens_out=tout, retries=attempt, outcome=f"unavailable: {e}"[:40])
+            raise
+        tin, tout = tin + reply.tokens_in, tout + reply.tokens_out
+        try:
+            result = parse(reply.text, schema)
+        except (ValueError, ValidationError, RecursionError) as e:
+            problem = f"\n\nYour last reply could not be used: {str(e)[:500]}\nReply again with only the JSON object."
+            continue
+        log(role=role, model=name, prompt_version=version, latency_ms=int((time.monotonic() - started) * 1000),
+            tokens_in=tin, tokens_out=tout, retries=attempt, outcome="ok")
+        return result
+    log(role=role, model=name, prompt_version=version, latency_ms=int((time.monotonic() - started) * 1000),
+        tokens_in=tin, tokens_out=tout, retries=1, outcome="bad reply twice")
+    raise BadReply(role)
