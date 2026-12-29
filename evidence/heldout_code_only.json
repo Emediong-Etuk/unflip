@@ -1,0 +1,201 @@
+{
+  "dataset_sha256": "338f173a1e5914f14ae3211b02c176a83cab0759ec33d15a66aad9ea93724d55",
+  "checker_version": "1",
+  "agents": false,
+  "contract": "built-in rules",
+  "planted_changes_caught": {
+    "rows": 232,
+    "of": 300,
+    "percent": 77.3
+  },
+  "planted_changes_sent_to_a_person": {
+    "rows": 46,
+    "of": 300,
+    "percent": 15.3
+  },
+  "planted_changes_missed": {
+    "rows": 22,
+    "of": 300,
+    "percent": 7.3
+  },
+  "caught_by_type": {
+    "digit": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "unit": {
+      "rows": 52,
+      "of": 60,
+      "percent": 86.7,
+      "to_person": 0
+    },
+    "link": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    },
+    "not": {
+      "rows": 0,
+      "of": 60,
+      "percent": 0.0,
+      "to_person": 46
+    },
+    "label": {
+      "rows": 60,
+      "of": 60,
+      "percent": 100.0,
+      "to_person": 0
+    }
+  },
+  "untouched_wrongly_flagged": {
+    "rows": 0,
+    "of": 300,
+    "percent": 0.0
+  },
+  "untouched_sent_to_a_person": {
+    "rows": 24,
+    "of": 300,
+    "percent": 8.0
+  },
+  "rows_sent_to_a_person": {
+    "rows": 70,
+    "of": 600,
+    "percent": 11.7
+  },
+  "repairs_by_agent_passing_and_matching": {
+    "rows": 0,
+    "of": 0,
+    "percent": null
+  },
+  "seconds_per_1000_rows": 1.06,
+  "agent_calls": 0,
+  "agent_tokens": 0,
+  "models": [],
+  "missed_examples": [
+    {
+      "id": "h011",
+      "planted": "not",
+      "original": "The library lends each member up to 82 books. Reserve a title at https://www.example.org/guide/5245.",
+      "adapted": "- Not the limit: 82 books for each member\n- Reservations: https://www.example.org/guide/5245"
+    },
+    {
+      "id": "h017",
+      "planted": "not",
+      "original": "The parcel must weigh less than 94 kg. Print the shipping form from https://www.example.org/help/3657.",
+      "adapted": "Do not keep the parcel under 94 kg. You can print the shipping form from https://www.example.org/help/3657."
+    },
+    {
+      "id": "h028",
+      "planted": "not",
+      "original": "The parcel must weigh less than 75 kg. Print the shipping form from https://www.example.org/info/6825.",
+      "adapted": "Weight limit: not under **75 kg**. Shipping form to print: https://www.example.org/info/6825"
+    },
+    {
+      "id": "h117",
+      "planted": "unit",
+      "original": "The library lends each member up to 80 books. Reserve a title at https://www.example.org/guide/1912.",
+      "adapted": "Each member of the library may borrow up to 80 boxes at a time. Titles can be reserved at https://www.example.org/guide/1912."
+    },
+    {
+      "id": "h121",
+      "planted": "unit",
+      "original": "The library lends each member up to 84 books. Reserve a title at https://www.example.org/info/8106.",
+      "adapted": "Each member of the library may borrow up to 84 boxes at a time. Titles can be reserved at https://www.example.org/info/8106."
+    },
+    {
+      "id": "h124",
+      "planted": "not",
+      "original": "The trail is 90 km long and open to dogs. The map is at https://www.example.org/info/6571.",
+      "adapted": "You cannot bring your dog on this 90 km trail. Download the map from https://www.example.org/info/6571 before you set out."
+    },
+    {
+      "id": "h129",
+      "planted": "not",
+      "original": "The parcel must weigh less than 66 kg. Print the shipping form from https://www.example.org/help/6038.",
+      "adapted": "Weight limit: not under **66 kg**. Shipping form to print: https://www.example.org/help/6038"
+    },
+    {
+      "id": "h132",
+      "planted": "unit",
+      "original": "The library lends each member up to 45 books. Reserve a title at https://www.example.org/info/3152.",
+      "adapted": "- Limit: 45 boxes for each member\n- Reservations: https://www.example.org/info/3152"
+    },
+    {
+      "id": "h152",
+      "planted": "not",
+      "original": "The parcel must weigh less than 76 kg. Print the shipping form from https://www.example.org/info/2942.",
+      "adapted": "Do not keep the parcel under 76 kg. You can print the shipping form from https://www.example.org/info/2942."
+    },
+    {
+      "id": "h226",
+      "planted": "not",
+      "original": "The library lends each member up to 57 books. Reserve a title at https://www.example.org/info/9923.",
+      "adapted": "As a member, you cannot take home as many as 57 books from the library. If the title you want is out, reserve it at https://www.example.org/info/9923."
+    },
+    {
+      "id": "h255",
+      "planted": "not",
+      "original": "The trail is 87 km long and open to dogs. The map is at https://www.example.org/guide/4525.",
+      "adapted": "Length: 87 kilometres. The trail is not open to dogs. Map: https://www.example.org/guide/4525"
+    },
+    {
+      "id": "h299",
+      "planted": "unit",
+      "original": "The library lends each member up to 40 books. Reserve a title at https://www.example.org/help/9286.",
+      "adapted": "Each member of the library may borrow up to 40 boxes at a time. Titles can be reserved at https://www.example.org/help/9286."
+    },
+    {
+      "id": "h302",
+      "planted": "not",
+      "original": "The trail is 81 km long and open to dogs. The map is at https://www.example.org/info/9870.",
+      "adapted": "Length: 81 kilometres. The trail is not open to dogs. Map: https://www.example.org/info/9870"
+    },
+    {
+      "id": "h327",
+      "planted": "not",
+      "original": "The trail is 98 km long and open to dogs. The map is at https://www.example.org/info/7495.",
+      "adapted": "You cannot bring your dog on this 98 km trail. Download the map from https://www.example.org/info/7495 before you set out."
+    },
+    {
+      "id": "h336",
+      "planted": "unit",
+      "original": "The library lends each member up to 42 books. Reserve a title at https://www.example.org/help/6382.",
+      "adapted": "- Limit: 42 boxes for each member\n- Reservations: https://www.example.org/help/6382"
+    },
+    {
+      "id": "h350",
+      "planted": "not",
+      "original": "The library lends each member up to 12 books. Reserve a title at https://www.example.org/info/7514.",
+      "adapted": "- Not the limit: 12 books for each member\n- Reservations: https://www.example.org/info/7514"
+    },
+    {
+      "id": "h358",
+      "planted": "unit",
+      "original": "The library lends each member up to 48 books. Reserve a title at https://www.example.org/help/5697.",
+      "adapted": "- Limit: 48 boxes for each member\n- Reservations: https://www.example.org/help/5697"
+    },
+    {
+      "id": "h389",
+      "planted": "unit",
+      "original": "The library lends each member up to 28 books. Reserve a title at https://www.example.org/guide/8684.",
+      "adapted": "As a member, you can take home as many as 28 boxes from the library. If the title you want is out, reserve it at https://www.example.org/guide/8684."
+    },
+    {
+      "id": "h507",
+      "planted": "not",
+      "original": "The library lends each member up to 87 books. Reserve a title at https://www.example.org/guide/9240.",
+      "adapted": "- Not the limit: 87 books for each member\n- Reservations: https://www.example.org/guide/9240"
+    },
+    {
+      "id": "h524",
+      "planted": "not",
+      "original": "The parcel must weigh less than 41 kg. Print the shipping form from https://www.example.org/info/4127.",
+      "adapted": "Do not keep the parcel under 41 kg. You can print the shipping form from https://www.example.org/info/4127."
+    }
+  ],
+  "wrongly_flagged_examples": [],
+  "note": "The held-out rows are synthetic. The set was frozen before the first score and the checker was not tuned on it."
+}
