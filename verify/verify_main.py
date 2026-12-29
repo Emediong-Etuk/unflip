@@ -44,7 +44,7 @@ def verify(original_path, adapted_path, clean_path, report_path):
             problems.append(f"contract: unsafe pattern for {field['name']}")
             contract = {**contract, "protected": []}
     for key in sorted(set(listed) & set(original) & set(adapted) & set(final)):
-        row, o, a, c = listed[key], original[key]["answer"], adapted[key]["answer"], final[key]["answer"]
+        row, o, a, c = listed[key], original[key]["answer"], adapted[key]["answer"], final[key][report["clean_column"]]
         bad = lambda why: problems.append(f"row {key}: {why}")
         first = check_row(contract, o, a)["state"]
         if first != row["code_result"]:

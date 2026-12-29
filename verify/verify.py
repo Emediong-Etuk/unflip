@@ -487,6 +487,7 @@ def _whole(name, plain_label, kind, allowed=()):
 
 FALLBACK = [{**f, "fallback": True} for f in
             (_whole("numbers", "Every number", "number"), _whole("links", "Every link", "url"), POLARITY)]
+_FREE_LINES = {"http", "https", "note", "notes", "reason", "reasoning", "explanation", "why", "comment", "comments", "summary", "rationale"}
 _SLOT = re.compile(r"(?m)^([A-Za-z][A-Za-z0-9_ ]{1,30}):[ \t]*\S")
 
 
@@ -517,7 +518,7 @@ def find_slots(answers):
         for name in dict.fromkeys(_SLOT.findall(plain(a))):
             slots.setdefault(name.strip(), []).append(a)
     for name, having in list(slots.items())[:200]:
-        if len(having) < max(2, n * 0.05) or name.casefold() in ("http", "https", "note"):
+        if len(having) < max(2, n * 0.05) or name.casefold() in _FREE_LINES:
             continue
         field = {"name": re.sub(r"\W+", "_", name.casefold()).strip("_"), "plain_label": "The " + name.replace("_", " ").casefold(),
                  "extract": {"type": "line_prefix", "value": name + ":"}, "allowed_values": []}
@@ -616,7 +617,7 @@ def verify(original_path, adapted_path, clean_path, report_path):
             problems.append(f"contract: unsafe pattern for {field['name']}")
             contract = {**contract, "protected": []}
     for key in sorted(set(listed) & set(original) & set(adapted) & set(final)):
-        row, o, a, c = listed[key], original[key]["answer"], adapted[key]["answer"], final[key]["answer"]
+        row, o, a, c = listed[key], original[key]["answer"], adapted[key]["answer"], final[key][report["clean_column"]]
         bad = lambda why: problems.append(f"row {key}: {why}")
         first = check_row(contract, o, a)["state"]
         if first != row["code_result"]:
