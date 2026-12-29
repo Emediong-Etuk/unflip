@@ -128,7 +128,7 @@ function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean;
         </div>
         <div {...tag("repaired")}>
           {row.state === "REPAIRED" && <details open={first}><summary className="link min-h-11 content-center font-semibold">Repaired. Code and both judges checked it again</summary><p className="mt-1 rounded-lg bg-green-pale p-3 font-mono text-[14px] break-words whitespace-pre-wrap">{row.clean}</p></details>}
-          {row.state === "ORIGINAL_RESTORED" && <p>{row.decided_by === "person" ? "You kept the original answer." : row.tries.length ? `The repair did not pass after ${plural(row.tries.length, "try", "tries")}, so your original answer is back.` : "Your original answer is back in the clean file."}</p>}
+          {row.state === "ORIGINAL_RESTORED" && <p>{row.decided_by === "person" ? "You kept the original answer." : row.tries.length && !row.tries.some((t) => t.judges === "same") ? `The repair did not pass after ${plural(row.tries.length, "try", "tries")}, so your original answer is back.` : "Your original answer is back in the clean file."}</p>}
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-3">

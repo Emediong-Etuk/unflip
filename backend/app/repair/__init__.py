@@ -8,12 +8,14 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..adaption_client import AgentUnavailable, BadReply, ask
 from ..adaption_client.datasets import as_data
 from ..checker import KEPT, check_row, extract, numbers, urls
+from ..checker.core import plain, squash
 from ..judges import judge
 
-VERSION = "repair-2"
+VERSION = "repair-3"
 MAX_TRIES = 2
 SYSTEM = """An answer was rewritten and some protected information was changed or lost. Make the smallest edit to the adapted answer
-that puts the original protected values back, and keep the rest of its wording. The result must say what the original answer says.
+that puts the original protected values back. Keep the helpful wording, tone and detail of the adapted answer wherever it agrees with the
+original. Do not simply copy the original answer: the program can do that itself.
 - Use the exact values, units and format of the original answer.
 - If another sentence argues for a wrong value, or says that the answer is not known, correct or remove that sentence too.
 - Do not mention the edit or the original answer.
@@ -67,7 +69,8 @@ def repair(models, contract, prompt, original, adapted, fields, log):
                 raise AgentUnavailable("both judges")
             tries[-1]["judges"] = decision
             if decision == "same":
-                return "REPAIRED", answer, tries
+                # A copy of the original is safe, but it is not a repair, and it is not counted as one.
+                return ("ORIGINAL_RESTORED", original, tries) if squash(plain(answer)) == squash(plain(original)) else ("REPAIRED", answer, tries)
             feedback = ("\n\nYour last edit has the right values, but reviewers did not agree that it says the same as the original answer: "
                         + as_data({"your_answer": answer[:8000], "passages": [v.get("adapted_quote", "") for v in votes if v["verdict"] != "same"]}))
             continue

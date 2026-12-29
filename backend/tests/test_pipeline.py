@@ -189,6 +189,13 @@ def test_a_repair_with_the_right_values_and_the_wrong_message_is_refused(fake):
     assert repair(m, c, "q", POLICY, broken, fields, lambda **k: None)[:2] == ("REPAIRED", GOOD)
 
 
+def test_a_copy_of_the_original_is_not_called_a_repair(fake):
+    from app.checker import FALLBACK, check_row
+    c, broken, yes = {"protected": FALLBACK}, "Shipping is free over $57. Rates: https://a.example.com/rates.", quoting("same", "Shipping is free over $75.")
+    m = fake(repair=lambda u: {"answer": "**" + POLICY + "**"}, judge_a=yes, judge_b=yes)
+    assert repair(m, c, "q", POLICY, broken, check_row(c, POLICY, broken)["fields"], lambda **k: None)[:2] == ("ORIGINAL_RESTORED", POLICY)
+
+
 def test_a_replaced_answer_goes_straight_back_to_the_original(fake):
     from app.checker import FALLBACK, check_row
     c, new, m = {"protected": FALLBACK}, "I cannot see your store's policy, but shops usually do the following. " * 6, fake()

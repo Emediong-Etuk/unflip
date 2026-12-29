@@ -2,7 +2,7 @@ export type Field = { field: string; state: string; original: string; adapted: s
 export type Vote = { judge: string; model?: string; verdict: string; said?: string; original_quote?: string; adapted_quote?: string };
 export type RowT = {
   n: number; prompt: string; original: string; adapted: string; clean: string | null; code_result: string; fields: Field[]; note: string;
-  votes: Vote[]; tries: { result: string }[]; state: string; decided_by: string | null; can_undo: boolean;
+  votes: Vote[]; tries: { result: string; judges?: string }[]; state: string; decided_by: string | null; can_undo: boolean;
 };
 export type Protected = { name: string; plain_label: string; kind: string; allowed_values: string[]; fallback?: boolean };
 export type Counts = { found: Record<string, number>; final: Record<string, number>; changed: number; total: number };
