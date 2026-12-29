@@ -36,7 +36,7 @@ for noisy in ("httpx", "httpcore", "adaption", "uvicorn.access"):  # run links a
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = Path(os.environ.get("UNFLIP_STATIC", ROOT / "frontend/dist"))
 EVIDENCE = ROOT / "evidence"
-DEMO = EVIDENCE / "demo_run.json"
+DEMO = Path(os.environ.get("UNFLIP_DEMO", EVIDENCE / "demo_run.json"))
 limits = RateLimit()
 KEY = os.environ.get("ADAPTION_API_KEY")
 worker = Worker(models=HostedModels(KEY) if KEY else None, adaptive=AdaptiveData(KEY) if KEY else None)
@@ -301,6 +301,9 @@ async def add_original(run_id: str, file: UploadFile = File(...)):
     return {"ok": True}
 
 
+OWN_KEY_ROWS = 300
+
+
 class Live(BaseModel):
     rows: list[dict[str, str]] | None = None
     api_key: str | None = Field(None, max_length=300, repr=False)
@@ -309,39 +312,49 @@ class Live(BaseModel):
 @app.post("/api/live")
 def live(request: Request, body: Live):
     """Run Adaptive Data on up to 20 rows, then check the result. A visitor's own key stays in memory."""
+    return begin_live(request, body.rows, body.api_key)
+
+
+@app.post("/api/live-file")
+async def live_file(request: Request, file: UploadFile = File(...), api_key: str = Form("", max_length=300)):
+    _, rows = await read_upload(file)
+    return await run_in_threadpool(begin_live, request, [{k: v or "" for k, v in r.items()} for r in rows], api_key or None)
+
+
+def begin_live(request, rows, api_key):
     who = network_id(request)
-    if body.api_key and not re.fullmatch(r"[\x21-\x7e]{8,300}", body.api_key):
+    if api_key and not re.fullmatch(r"[\x21-\x7e]{8,300}", api_key):
         raise HTTPException(400, "This does not look like an Adaption key. Copy it again without spaces.")
-    if not body.api_key and worker.adaptive is None:
+    if not api_key and worker.adaptive is None:
         raise HTTPException(503, "Live runs are not available right now. Open the finished real result instead.")
-    rows = body.rows
     if rows is None:
         bench = [json.loads(x) for x in (ROOT / "bench/data/original.jsonl").read_text(encoding="utf-8").splitlines()]
         rows = [{k: r[k] for k in ("prompt", "completion")} for r in bench[:config.LIVE_ROWS]]
-    if not rows or len(rows) > config.LIVE_ROWS:
-        raise HTTPException(400, f"A live run takes 1 to {config.LIVE_ROWS} rows. For more, run Adaptive Data yourself and drop the export here.")
+    most = OWN_KEY_ROWS if api_key else config.LIVE_ROWS
+    if not rows or len(rows) > most:
+        raise HTTPException(400, f"A live run takes 1 to {most} rows. For more, run Adaptive Data yourself and drop the export here.")
     try:
         cols = analyse_original(rows)
     except (NeedsChoice, NoOriginals):
         cols = None
     if not cols or not cols["prompt"]:
         raise HTTPException(400, "Name the two columns “prompt” and “completion”, then try again.")
-    if sum(len(v) for r in rows for v in r.values()) > 100_000:
+    if sum(len(v) for r in rows for v in r.values()) > (1_000_000 if api_key else 100_000):
         raise HTTPException(400, "These rows are too long for a live run. Use shorter examples.")
     ready = [{"unflip_id": f"live{i:03d}", "prompt": r.get(cols["prompt"], ""), "completion": r.get(cols["answer"], "")} for i, r in enumerate(rows, 1)]
     with Session() as s:
-        if not body.api_key:
+        if not api_key:
             if used(s, "live", who) >= config.LIVE_PER_VISITOR:
                 raise HTTPException(429, f"You have used your {config.LIVE_PER_VISITOR} live runs for today. Open the finished real result, or use your own key.")
             if used(s, "live") >= config.LIVE_PER_DAY or used(s, "credits", amount=True) >= config.LIVE_CREDITS_PER_DAY:
                 raise HTTPException(429, "Today's shared live runs are used up. Open the finished real result, or use your own key.")
             s.add(Usage(day=today(), who=who, what="live"))
-        run = new_run(request, kind="live", state="adapting", filename="live run", own_key=bool(body.api_key), pending={"rows": ready},
+        run = new_run(request, kind="live", state="adapting", filename="live run", own_key=bool(api_key), pending={"rows": ready},
                       info={"live": {"mapping": {"prompt": "prompt", "completion": "completion"}, "rows": len(ready)}})
         s.add(run)
         s.flush()
-        if body.api_key:
-            worker.add_key(run.id, body.api_key)  # before the commit, so no worker sees the run without it
+        if api_key:
+            worker.add_key(run.id, api_key)  # before the commit, so no worker sees the run without it
         s.commit()
     worker.wake.set()
     return {"id": run.id}
