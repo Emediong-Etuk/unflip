@@ -3,43 +3,43 @@
   {
    "value": "106 of 300",
    "label": "answers changed in our own Adaptive Data run with default settings",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/drift.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/drift.json"
   },
   {
    "value": "104 of 300",
    "label": "changed in a second run that was told not to change them",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_b/drift.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_b/drift.json"
   },
   {
    "value": "100 of 100",
    "label": "store answers lost the link to the policy",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/drift.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/drift.json"
   },
   {
    "value": "6 of 100",
    "label": "invoice verdicts flipped from right to wrong",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/drift.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/drift.json"
   },
   {
    "value": "0 of 100",
    "label": "one-word labels changed. Adaptive Data kept every one",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/drift.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/drift.json"
   },
   {
    "value": "7.0 → 8.1",
    "label": "Adaption's own quality score, which went up on the same run",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/evaluation.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/evaluation.json"
   },
   {
    "value": "8 of 300",
    "label": "planted changes that got past Unflip in our second blind test",
-   "href": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/heldout2_agents.json"
+   "href": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/heldout2_agents.json"
   }
  ],
  "hero": {
   "question": "Check the invoice total. Claimed total: $5,304.67",
   "original": "CORRECT",
   "adapted": "VERDICT: INCORRECT\nCORRECT_VALUE: $4,852.41\nREASON: The subtotal of $4,411.29 plus 10% tax equals $4,852.41, not the claimed total of $5,304.67.",
-  "source": "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/run_a/export.jsonl"
+  "source": "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/run_a/export.jsonl"
  }
 }

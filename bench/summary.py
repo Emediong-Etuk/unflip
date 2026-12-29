@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 E = Path(__file__).parent.parent / "evidence"
-BASE = "https://github.com/Emediong-Etuk/unflip/blob/claude/focused-thompson-55wayf/evidence/"
+BASE = "https://github.com/Emediong-Etuk/unflip/blob/main/evidence/"
 read = lambda name: json.loads((E / name).read_text(encoding="utf-8"))
 
 a, score = read("run_a/drift.json")["changed"], read("run_a/evaluation.json")["quality"]
