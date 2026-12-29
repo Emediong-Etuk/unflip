@@ -25,6 +25,6 @@
 | No accounts, chat, images or preference pairs | They do not help answer "did my answers change?". |
 | The investigator can only make a decision stricter | An agent that picks its own steps is useful for finding things. Letting it approve rows would add a new way to be wrong. |
 | Its tools are plain code that reads one row | The row may hold text that tries to give it orders. There is nothing harmful it could be told to do. |
-| The site keeps itself awake only until 31 December | Render's free hours are shared by all of the owner's free sites. A longer time could stop the others, so the owner decides. |
+| The site keeps itself awake until 8 January, the last day of judging | A judge should not wait a minute for a sleeping server. Render's free hours are shared by all of the owner's free sites, so it stops then. |
 | Run C uses three public datasets | They are openly licensed, and other people wrote the answers. We drew the rows and wrote the counting rules before seeing the result. |
 | Files that another tool rewrote work too | Name the new column `new_answer`. We did not test this beyond the file reader, so we do not advertise it. |

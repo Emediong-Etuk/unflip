@@ -16,9 +16,10 @@ flowchart LR
   K -- unclear --> J[judge A + judge B<br/>different models]
   J -- both: same --> V[investigator<br/>picks its own tools]
   V -- agrees --> KEPT
-  V -- finds a change<br/>or cannot tell --> N
+  J -- disagree or unsure --> V
+  V -- finds a change --> R
+  V -- cannot tell --> N[needs you]
   J -- both: different --> R
-  J -- disagree or unsure --> N[needs you]
   K -- changed or lost --> R[repair agent]
   R --> K2[checker, then<br/>both judges again]
   K2 -- passes --> REPAIRED
@@ -44,13 +45,14 @@ flowchart LR
 
 ## The agent that chooses its own steps
 
-Two judges can be wrong together: both read "17 goats" and saw "17 cars". The investigator gets only the rows that both judges want to
-keep. It has five tools, all plain code: compare the numbers and what they count, list every "not" and "never", list the words that differ,
+Two judges can be wrong together: both read "17 goats" and saw "17 cars". The investigator gets the rows that both judges want to
+keep, and the rows they disagree about. It has five tools, all plain code: compare the numbers and what they count, list every "not" and "never", list the words that differ,
 compare the links, and search both texts. After each result it decides what to look at next, or gives its verdict. The page shows every
 step it chose and why.
 
-It has freedom in how it looks, and none in what it can do. It can stop a row and send it to a person. It cannot keep a row that the
-judges did not keep, change an answer, or see another row. If it gives no verdict in time, the row goes to a person. It uses a
+It decides how to look and what happens next, in one direction only. When it finds a change, it hands the row to the repair agent. When it
+cannot tell, the row goes to a person. It cannot keep a row that the judges did not keep, write an answer, or see another row. If it is
+wrong about a change, the worst result is that your original answer goes back in the file. If it gives no verdict in time, the row goes to a person. It uses a
 different model from both judges. When no such model is available, the judges' decision stands, and the agent table shows that it did not run.
 
 ## Why a restart loses nothing

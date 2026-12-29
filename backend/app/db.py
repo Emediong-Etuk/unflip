@@ -61,8 +61,8 @@ class Row(Base):
 
     @classmethod
     def changed(cls):
-        """Rows whose answer changed: found by code, or agreed by both judges and so marked."""
-        return or_(cls.code_result.in_(("CHANGED", "LOST")), cls.note == "judges: changed")
+        """Rows whose answer changed: found by code, agreed by both judges, or found by the investigator, and so marked."""
+        return or_(cls.code_result.in_(("CHANGED", "LOST")), cls.note.in_(("judges: changed", "investigator: changed")))
 
 
 class Contract(Base):

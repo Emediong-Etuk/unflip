@@ -26,9 +26,9 @@ MODELS = {
 }
 # The free server sleeps after 15 quiet minutes. Until this day it opens its own address every 10 minutes, so nobody has
 # to wait for it to wake up. Render's 750 free hours a month are shared by all of an owner's free sites, and when they run out every
-# one of them stops. So a longer period is the owner's choice.
+# one of them stops. The owner chose the last day of judging.
 PUBLIC_URL = os.environ.get("RENDER_EXTERNAL_URL", "")
-KEEP_AWAKE_UNTIL = os.environ.get("UNFLIP_KEEP_AWAKE_UNTIL", "2026-12-31")
+KEEP_AWAKE_UNTIL = os.environ.get("UNFLIP_KEEP_AWAKE_UNTIL", "2027-01-08")
 LEASE_SECONDS = _int("UNFLIP_LEASE_SECONDS", 30)
 WORKERS = _int("UNFLIP_WORKERS", 3)              # take any run, and may wait a long time for a model
 FIRST_STEP_WORKERS = _int("UNFLIP_FIRST_STEP_WORKERS", 2)  # only read new files, so nobody waits behind other people's repairs

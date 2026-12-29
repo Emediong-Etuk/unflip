@@ -54,8 +54,9 @@ def test_tools_take_any_text(tool):
 
 
 @pytest.mark.parametrize("a,b,look_says,state", [
-    ("same", "same", "same", "KEPT"), ("same", "same", "changed", "NEEDS_YOU"), ("same", "same", "cannot_tell", "NEEDS_YOU"),
+    ("same", "same", "same", "KEPT"), ("same", "same", "changed", "ORIGINAL_RESTORED"), ("same", "same", "cannot_tell", "NEEDS_YOU"),
     ("same", "changed", "same", "NEEDS_YOU"), ("cannot_tell", "same", "same", "NEEDS_YOU"),
+    ("same", "changed", "changed", "ORIGINAL_RESTORED"), ("same", "changed", "cannot_tell", "NEEDS_YOU"), ("changed", "changed", "same", "ORIGINAL_RESTORED"),
 ])
 def test_it_can_only_make_a_decision_stricter(fake, sessions, make_worker, tmp_path, a, b, look_says, state):
     m = fake(judge_a=vote(a), judge_b=vote(b), investigate=script({"tool": "word_differences"}, end(look_says)))
@@ -63,11 +64,11 @@ def test_it_can_only_make_a_decision_stricter(fake, sessions, make_worker, tmp_p
     drain(make_worker(models=m))
     row = rows_of(sessions, rid)[0]
     assert row.code_result == "UNSURE" and row.state == state
-    assert row.decided_by == ("judges" if state == "KEPT" else None)
-    assert (row.votes[-1]["judge"] == "investigate") == (a == b == "same")  # it is only asked about rows the judges would keep
+    assert row.decided_by == {"KEPT": "judges", "NEEDS_YOU": None}.get(state, "code")
+    assert (row.votes[-1]["judge"] == "investigate") == (not a == b == "changed")  # when both say "changed" there is nothing to add
     with sessions() as s:
         text = " ".join(s.scalars(select(Event.text).where(Event.run_id == rid)))
-    assert ("investigator" in text) == (a == b == "same")
+    assert ("investigator found a change" in text) == (look_says == "changed")
     assert verify(sessions, rid, tmp_path).returncode == 0
 
 

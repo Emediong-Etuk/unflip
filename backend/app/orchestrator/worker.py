@@ -450,12 +450,13 @@ class Worker:
             result = judge(models, *args)
             if result[0] == "unavailable" and any(v.get("temporary") for v in result[1]):
                 raise AgentUnavailable("both judges")
-            if result[0] == "same":  # both judges would keep it, so a third agent tries to prove them wrong
-                look = investigate(models, *args)
+            if result[0] in ("same", "person"):  # an agent that picks its own tools looks again. It can only make things stricter
+                look = investigate(models, *args, agreed=result[0] == "same")
                 if look["verdict"] == "unavailable" and look.get("temporary"):
                     raise AgentUnavailable("investigator")
                 if look["verdict"] != "unavailable":
-                    return ("same" if look["verdict"] == "same" else "doubt"), result[1] + [look]
+                    decision = "found" if look["verdict"] == "changed" else "doubt" if result[0] == "same" and look["verdict"] != "same" else result[0]
+                    return decision, result[1] + [look]
             return result
 
         for row, (decision, votes) in self._parallel(run, rows, work):
@@ -466,13 +467,15 @@ class Worker:
             elif decision == "changed":
                 row.stage, row.note = "repair", "judges: changed"
                 say(s, run.id, "judge", f"Both judges say the answer in row {row.n} changed.", row.n)
+            elif decision == "found":
+                row.stage, row.note = "repair", "investigator: changed"
+                say(s, run.id, "judge", f"Row {row.n}: the investigator found a change after {len(votes[-1]['steps'])} checks and sent it to be repaired.", row.n)
             elif decision == "doubt":
-                why = ("Both judges say the answer is the same, but the investigator found a difference." if votes[-1]["verdict"] == "changed"
-                       else "Both judges say the answer is the same, but the investigator could not confirm it.")
+                why = "Both judges say the answer is the same, but the investigator could not confirm it."
                 self._final(row, "NEEDS_YOU", None, row.original, why)
                 say(s, run.id, "judge", f"Row {row.n}: {why} Saved for you.", row.n)
             else:
-                said = [v["verdict"] for v in votes]
+                said = [v["verdict"] for v in votes if v["judge"] != "investigate"]
                 if "void" in said:
                     why = "A judge quoted words that are not in the text, so that vote does not count."
                 elif {"unavailable", "unusable"} & set(said):

@@ -2,7 +2,7 @@
 
 **Adaptive Data rewrote your answers. Unflip finds the ones it changed.**
 
-**Live: https://unflip.onrender.com** (free hosting: after a quiet spell, the first visit can take about a minute)
+**Live: https://unflip.onrender.com** (free hosting: if it is asleep, the first visit can take about a minute)
 
 **Watch: [the one-minute pitch](https://unflip.onrender.com/videos/pitch.mp4) · [how it works, in two and a half minutes](https://unflip.onrender.com/videos/walkthrough.mp4)**
 
@@ -70,13 +70,14 @@ flowchart LR
   D -- changed --> F[Repair agent]
   F --> G[Code and both<br/>judges again]
   E -- both say same --> V[Investigator picks its<br/>own tools to prove them wrong]
-  E -- disagree --> H((You decide))
-  V -- finds a change --> H
+  E -- disagree --> V
+  V -- finds a change --> F
+  V -- cannot tell --> H((You decide))
   G -- fails --> I[Original goes back]
 ```
 
 **An agent can never mark its own work as passed.** Agents suggest. Code checks. Judges only see what code cannot settle. One vote never decides.
-When both judges would keep a row, an investigator chooses its own tools and tries to prove them wrong. It can stop a row, never approve one. While a row waits for you, the clean file holds your original answer.
+When both judges would keep a row, or disagree, an investigator chooses its own tools and tries to prove them wrong. When it finds a change, it sends the row to be repaired. It can never approve one. While a row waits for you, the clean file holds your original answer.
 
 More: [architecture](docs/ARCHITECTURE.md) · [decisions](docs/DECISIONS.md) · [test report](docs/TEST_REPORT.md)
 

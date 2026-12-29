@@ -30,7 +30,7 @@ Drop in your Adaption export. There is no account.
 
 1. An agent suggests what must never change, such as the verdict, the total or the link. You confirm it with one click.
 2. Code compares every row with your original.
-3. Two different AI judges read only the rows code cannot settle. If they disagree, the row comes to you.
+3. Two different AI judges read only the rows code cannot settle. An investigator then picks its own tools to prove them wrong. What it cannot settle comes to you.
 4. A repair agent puts back what changed. Every repair is checked again by code and both judges. If it does not pass, your original answer goes back.
 5. You download a clean file, a report, and a small script that checks the result again on your own computer, offline.
 
@@ -48,7 +48,7 @@ The checker is plain Python with no AI in it. The agents use models hosted by Ad
 |---|---|---|
 | Contract agent | Reads a sample and suggests what must never change | You confirm it |
 | Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote never decides, and a quote that is not in the text cancels the vote |
-| Investigator | Tries to prove the judges wrong when both would keep a row. It picks from five tools, up to five steps | It can only stop a row, never approve one |
+| Investigator | Looks again when both judges would keep a row, or disagree. It picks from five tools, up to five steps, and sends a change to be repaired | It can never approve a row. Its finding only leads to a checked repair or your original answer |
 | Repair agent | Rewrites a changed answer so the original facts are back | Code, then both judges |
 
 The orchestrator decides which agent runs next and calls the tools: Adaption uploads, Adaptive Data runs, exports, scores and hosted models. One agent, the investigator, also chooses its own tools and their order. Its tools only read the two texts of one row, because those texts come from other people's files, and an instruction hidden in a row must not be able to make anything happen.

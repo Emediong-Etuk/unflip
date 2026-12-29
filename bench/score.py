@@ -44,7 +44,7 @@ for kind in ("prose", "label", "form"):  # three datasets, as an owner would hav
     with db.Session() as s:
         contract = s.get(db.Run, rid).contract
         for r in s.scalars(select(db.Row).where(db.Row.run_id == rid)):
-            final[r.prompt] = {"code": r.code_result, "state": r.state, "judged_changed": r.note == "judges: changed", "look": next((v for v in r.votes if v["judge"] == "investigate"), None), "clean": r.clean, "contract": contract}
+            final[r.prompt] = {"code": r.code_result, "state": r.state, "judged_changed": r.note in ("judges: changed", "investigator: changed"), "judges_same": [v["verdict"] for v in r.votes if v["judge"] != "investigate"] == ["same"] * 2, "look": next((v for v in r.votes if v["judge"] == "investigate"), None), "clean": r.clean, "contract": contract}
         calls += [(c.role, c.model, c.tokens_in, c.tokens_out, c.latency_ms, c.outcome) for c in s.scalars(select(db.AgentCall).where(db.AgentCall.run_id == rid))]
 seconds = time.perf_counter() - started
 
@@ -56,7 +56,9 @@ repairs = [r for r in data if final[r["id"]]["state"] == "REPAIRED"]
 # "Matches the known answer" is judged against the original, the only truth in this set.
 ok = [r for r in repairs if check_row(final[r["id"]]["contract"], r["original"], final[r["id"]]["clean"])["state"] == "KEPT"]
 missed = [r for r in planted if not flagged(r) and not person(r)]
-stopped = [r for r in data if (final[r["id"]]["look"] or {}).get("verdict", "same") != "same"]  # the judges alone would have kept these
+look = lambda r: (final[r["id"]]["look"] or {}).get("verdict", "same")
+stopped = [r for r in data if final[r["id"]]["judges_same"] and look(r) != "same"]  # the judges alone would have kept these
+settled = [r for r in data if final[r["id"]]["look"] and not final[r["id"]]["judges_same"] and look(r) == "changed"]  # these would have gone to a person
 looks = [f["look"] for f in final.values() if f["look"]]
 out = {
     "dataset": SET, "dataset_sha256": hashlib.sha256(raw).hexdigest(), "checker_version": CHECKER_VERSION, "agents": agents, "contract": "built-in rules",
@@ -71,7 +73,8 @@ out = {
     "repairs_by_agent_passing_and_matching": rate(len(ok), len(repairs)),
     "investigator": {"rows_it_looked_at": len(looks), "steps_it_chose": dict(Counter(s["tool"] for v in looks for s in v["steps"])),
                      "different_orders_of_steps": len({tuple(s["tool"] for s in v["steps"]) for v in looks}),
-                     "planted_changes_it_stopped": sum(bool(r["planted"]) for r in stopped), "untouched_rows_it_stopped": sum(not r["planted"] for r in stopped)},
+                     "planted_changes_it_stopped": sum(bool(r["planted"]) for r in stopped), "untouched_rows_it_stopped": sum(not r["planted"] for r in stopped),
+                     "split_votes_it_settled": {"planted": sum(bool(r["planted"]) for r in settled), "untouched": sum(not r["planted"] for r in settled)}},
     "planted_changes_missed_by_the_judges_without_it": rate(len(missed) + sum(bool(r["planted"]) for r in stopped), len(planted)),
     "seconds_per_1000_rows": round(1000 * seconds / len(data), 2),
     "agent_calls": len(calls), "agent_tokens": sum(c[2] + c[3] for c in calls), "models": sorted({f"{c[0]}: {c[1]}" for c in calls}),

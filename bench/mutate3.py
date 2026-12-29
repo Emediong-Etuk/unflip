@@ -3,7 +3,7 @@
     python bench/mutate3.py      # writes bench/data/heldout3.jsonl
 
 Why it exists: the investigator was added because of what the second set showed, so the second set is no longer unseen.
-This file was written and committed after the investigator was finished and before its first score.
+This file was committed before its first score. The investigator got more freedom after that, before any score with agents was seen.
 """
 import hashlib, json, re
 from pathlib import Path

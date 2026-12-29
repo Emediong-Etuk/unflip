@@ -136,7 +136,7 @@ function RowCard({ row, first, decide, busy, run }: { row: RowT; first: boolean;
           {row.votes.filter((v) => v.judge !== "investigate").map((v) => <p key={v.judge}>{v.judge === "judge_a" ? "Judge A" : "Judge B"}{v.model ? ` (${v.model})` : ""} says: {SAID[v.verdict] ?? v.verdict}.{v.adapted_quote ? ` It points to “${v.adapted_quote}”.` : ""}</p>)}
           {row.votes.filter((v) => v.judge === "investigate").map((v) => <div key="investigate" className="mt-2"><p>Investigator{v.model ? ` (${v.model})` : ""} says: {SAID[v.verdict] ?? v.verdict}. {v.why}</p>
             {!!v.steps?.length && <details><summary className="link min-h-11 content-center">The {plural(v.steps.length, "check")} it chose</summary><ol className="ml-5 list-decimal">{v.steps.map((s, i) => <li key={i}>{TOOL[s.tool] ?? s.tool}{s.text ? ` “${s.text}”` : ""}{s.why ? `: ${s.why}` : ""}</li>)}</ol></details>}</div>)}
-          {row.note && !row.note.startsWith("judges:") && <p>{row.note}</p>}
+          {row.note && !/^(judges|investigator):/.test(row.note) && <p>{row.note}</p>}
         </div>
         <div {...tag("repaired")}>
           {row.state === "REPAIRED" && <details open={first}><summary className="link min-h-11 content-center font-semibold">Repaired. Code and both judges checked it again</summary><p className="mt-1 rounded-lg bg-green-pale p-3 font-mono text-[14px] break-words whitespace-pre-wrap">{row.clean}</p></details>}

@@ -1,8 +1,8 @@
-"""An agent that looks again at rows both judges want to keep. It chooses its own tools and its own order.
+"""An agent that looks again at rows both judges want to keep, or disagree about. It chooses its own tools and its own order.
 
 Two judges can be wrong together: both read "17 goats" and saw "17 cars". The investigator does not only read, it measures. It can
-only make the result stricter: when it finds a difference, or cannot make up its mind, the row goes to a person. It can never keep
-a row that the judges did not keep, and never change an answer. The tools only read the two texts of this one row.
+only make the result stricter: when it finds a difference it hands the row to the repair agent, and when it cannot make up its mind the
+row goes to a person. It can never keep a row that the judges did not keep, and never change an answer. The tools only read the two texts of this one row.
 """
 import re
 from typing import Literal
@@ -13,10 +13,13 @@ from ..adaption_client import AgentUnavailable, BadReply, ask
 from ..adaption_client.datasets import as_data
 from ..checker.core import _NEG, _NOUN_AFTER, _no_urls, _number_matches, plain, squash, urls
 
-VERSION = "investigate-1"
+VERSION = "investigate-2"
 MAX_STEPS = 5
-SYSTEM = """Two reviewers say that an adapted answer still gives the same facts as the original answer. Reviewers sometimes miss small changes.
-Your job is to try to prove them wrong. Use tools to look for a real difference, and choose the next tool from what the last one showed.
+AGREED = """Two reviewers say that an adapted answer still gives the same facts as the original answer. Reviewers sometimes miss small changes.
+Your job is to try to prove them wrong. """
+SPLIT = """Two reviewers could not agree whether an adapted answer still gives the same facts as the original answer.
+Your job is to find out whether a fact really changed. """
+SYSTEM = """Use tools to look for a real difference, and choose the next tool from what the last one showed.
 
 Tools:
 - numbers: every number in both answers with the words around it. Shows whether a number still counts or measures the same thing.
@@ -79,7 +82,7 @@ def use(tool, text, original, adapted):
     return both(lambda t: [s[:300] for s in _lines(t) if wanted and wanted in squash(s)][:10])
 
 
-def investigate(models, contract, prompt, original, adapted, fields, log):
+def investigate(models, contract, prompt, original, adapted, fields, log, agreed=True):
     """Returns a vote like a judge's, with the steps the agent chose. verdict: same, changed, cannot_tell, or unavailable."""
     out = {"judge": "investigate", "verdict": "cannot_tell", "why": "", "steps": []}
     if not models.models().get("investigate"):
@@ -91,7 +94,7 @@ def investigate(models, contract, prompt, original, adapted, fields, log):
     for n in range(MAX_STEPS + 1):
         rest = MAX_STEPS - n
         try:
-            step = ask(models, "investigate", VERSION, SYSTEM, talk + f"\n\nTool calls left: {rest}." + ("" if rest else " Finish now."), Step, log)
+            step = ask(models, "investigate", VERSION, (AGREED if agreed else SPLIT) + SYSTEM, talk + f"\n\nTool calls left: {rest}." + ("" if rest else " Finish now."), Step, log)
         except AgentUnavailable as e:
             return {**out, "verdict": "unavailable", "temporary": e.temporary}
         except BadReply:
