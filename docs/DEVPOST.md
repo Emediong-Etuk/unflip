@@ -20,7 +20,7 @@ Adaptive Data improves a training set by writing a new answer for every row. We 
 
 We ran the same rows again with written rules not to change labels, verdicts, numbers or links. 104 of 300 answers changed anyway.
 
-Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. Only 2 of 100 maths answers changed, and some reading answers got better.
+Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. All 100 maths answers lost the last line, such as "#### 76", that marks the final answer in that dataset, although only 2 final numbers changed. Some reading answers got better.
 
 This was one run of each. Other people's runs vary a lot, and some lose very little.
 
@@ -83,5 +83,7 @@ A better quality score does not mean the answer stayed the same. Those are two d
 Catching the kinds of change we still miss, such as "needs volunteers" becoming "Not needed: volunteers", then preference pairs.
 
 ## Limits
+
+On long answers the investigator is strict. In the public data it flagged 19 of 56, some of them only for a small detail that was left out. Your original goes back then, which is safe but can lose a better new answer.
 
 Unflip shows that an answer was preserved, not that it was true. A changed answer is not always a wrong one, so you have the last word on every row. Unflip is independent and is not made by Adaption.

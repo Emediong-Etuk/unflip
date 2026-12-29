@@ -30,10 +30,11 @@ again, and 84 of the 100 policy answers came back as the question, reworded. Thi
 | Public dataset | Changed |
 |---|---|
 | Banking77, one label per customer message | **20 of 100** got another label. In 6 of them the new label is not in the list of allowed labels at all |
-| GSM8K, school maths | **2 of 100** final answers. Both questions can be read in two ways |
+| GSM8K, school maths | **100 of 100** lost the last line, such as `#### 76`, that marks the final answer. The number itself changed in 2, and both questions can be read in two ways |
 | Dolly 15k, reading questions | **12 of the 51** answers with numbers lost at least one. Some of the new answers are better than the old ones |
 
-[Counts](evidence/run_c/drift.json) · [raw export](evidence/run_c/export.jsonl) · [how the rows were drawn](bench/real_data.py)
+We had not planned to count the lost line. The contract agent noticed it, and Unflip put it back in 93 answers. In the other 7 the original answer went back.
+[What Unflip did](evidence/run_c/unflip.json) · [counts](evidence/run_c/drift.json) · [raw export](evidence/run_c/export.jsonl) · [how the rows were drawn](bench/real_data.py)
 
 This is one run of each. Your data may do better or worse.
 

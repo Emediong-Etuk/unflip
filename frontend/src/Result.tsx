@@ -38,11 +38,12 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
   const fixed = [repaired && `repaired ${repaired.toLocaleString("en")}`, back && `put your original back in ${back.toLocaleString("en")}`].filter(Boolean).join(", and ");
   const by = ["new_answer", "rewritten_answer"].includes(run.adapted_column?.toLowerCase() ?? "") ? "Another tool" : "Adaptive Data";
   const mine = counts.final.ACCEPTED_BY_USER ?? 0;
+  const pub = run.kind === "demo" && run.filename === "run_c_export.jsonl";  // most of its maths answers lost a line, but still say the same number
 
   return (
     <section className="py-8">
       {run.kind === "demo" && <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px]">
-        {run.filename === "run_c_export.jsonl"
+        {pub
           ? <span>Our finished Adaptive Data run on 300 public rows that other people wrote: maths from <a className="link" href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a> (MIT), bank questions from <a className="link" href="https://huggingface.co/datasets/PolyAI/banking77">Banking77</a> (CC BY 4.0) and reading questions from <a className="link" href="https://huggingface.co/datasets/databricks/databricks-dolly-15k">Dolly 15k</a> (CC BY-SA 3.0). A changed answer is not always a worse one. This copy is yours to try.</span>
           : <span>This is our own finished Adaptive Data run. Try anything, this copy is yours.</span>}
         <button className="btn btn-side" onClick={start}>Take the 60-second tour</button></p>}
@@ -52,7 +53,7 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
           <button className="btn border border-card" onClick={() => { localStorage.setItem("unflip:toured", "1"); setOffer(false); }}>No thanks</button></div></div>}
       <div data-tour="headline"><Title>
         {by} rewrote {plural(counts.total, "answer")}.{" "}
-        {counts.changed ? <span className="text-coral">{counts.changed.toLocaleString("en")} no longer {counts.changed === 1 ? "says" : "say"} the same thing.</span>
+        {counts.changed ? <span className="text-coral">{counts.changed.toLocaleString("en")} {pub ? "lost or changed a part that matters." : `no longer ${counts.changed === 1 ? "says" : "say"} the same thing.`}</span>
           : need ? "None clearly changed, but some need a look." : <span className="text-green">No change was found.</span>}
       </Title>
       <p className="mt-4 max-w-3xl text-lg">
@@ -60,6 +61,7 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
         Unflip compared every new answer with your original{fixed && `, ${fixed}`}.{" "}
         {need ? <strong>{need.toLocaleString("en")} unclear {need === 1 ? "row needs" : "rows need"} you.</strong> : "The clean file is ready to use."}
       </p></div>
+      {pub && <p className="mt-3 max-w-3xl">All 100 maths answers lost their last line, such as <code>#### 76</code>. The final number is still in the text in 98 of them, but a script that looks for that line finds nothing. In the bank questions, 20 of 100 labels changed.</p>}
       {mine > 0 && <p className="mt-3">You chose the new answer in {plural(mine, "row")}.</p>}
       {run.partial && <p className="mt-4 rounded-xl bg-amber-pale px-4 py-3">Adaption stopped before the end, so this result covers only the rows that came back.</p>}
       {need > 0 && <p className="mt-3 max-w-2xl">Until you decide, the clean file holds your original answer in {need === 1 ? "that row" : "those rows"}.</p>}

@@ -92,6 +92,22 @@ Two judges can be wrong together, so we added the investigator, an agent that pi
 
 These rows also showed two faults in our checker that made-up rows had not: `4*3` was read as 43, and maths such as `$24 \div 3$` as 24 dollars. Both are fixed, with tests.
 
+### The same rows through all of Unflip
+
+[Every row and every vote](../evidence/run_c/unflip.json). It took 47 minutes and 816 agent calls.
+
+| | Ended as |
+|---|---|
+| 100 maths answers | 93 repaired, 7 originals put back |
+| 100 bank labels | 80 kept, 20 originals put back |
+| 100 reading answers | 56 kept, 5 repaired, 29 originals put back, 10 for a person |
+
+- **It found something we had not looked for.** All 100 maths originals end with a line such as `#### 76`, which this dataset uses to mark the final answer. None of the
+  new answers has it. The number is still in the text in 98 of them, but a script that looks for that line finds nothing. We counted this after seeing the result, so it is not one of our planned counts.
+- **The investigator is strict on long answers.** It looked at 56 reading rows and flagged 19. Some changes are real: "most of the other 24" became all 24, and a horse became a pony.
+  Others are small details left out, such as "often" or "mathematical". 18 of the 19 originals went back. That is safe, but it can throw away a better new answer. You can still choose the new answer in each row.
+- We did not tune anything after seeing this.
+
 ## Many people at once
 
 20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.
