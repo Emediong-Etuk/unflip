@@ -14,7 +14,7 @@ import secrets
 import tempfile
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import partial
 from pathlib import Path
 
@@ -37,6 +37,7 @@ set_regex_engine(re2_finditer)
 log = logging.getLogger("unflip.worker")
 ACTIVE = ("adapting", "uploaded", "checking", "judging", "repairing")
 CHUNK = 250
+AGENT_BATCH = 30
 MAX_FAILURES = 6
 
 
@@ -389,25 +390,31 @@ class Worker:
         thread, so they get plain values, copied here, and never the run or the row itself."""
         contract = copy.deepcopy(run.contract)
         with ThreadPoolExecutor(config.JUDGE_CONCURRENCY) as pool:
-            jobs = [(row, pool.submit(work, contract, row.prompt, row.original, row.adapted, copy.deepcopy(row.fields), self._logger(run, row.n)))
-                    for row in rows]
+            jobs = {pool.submit(work, contract, row.prompt, row.original, row.adapted, copy.deepcopy(row.fields), self._logger(run, row.n)): row
+                    for row in rows}
             down = None
-            for row, job in jobs:
+            for job in as_completed(jobs):  # saved as they arrive, so one slow answer does not hold up the rest
+                if job.cancelled():
+                    continue
                 try:
-                    yield row, job.result()
+                    yield jobs[job], job.result()
                 except AgentUnavailable as e:
                     down = e
+                if down or self.stop_flag.is_set():
+                    for waiting in jobs:
+                        waiting.cancel()
             if down:
                 raise Pause("The AI models are busy.")
 
     def _judge(self, s, run):
-        rows = s.scalars(select(Row).where(Row.run_id == run.id, Row.stage == "judge").order_by(Row.n).limit(config.JUDGE_CONCURRENCY)).all()
+        rows = s.scalars(select(Row).where(Row.run_id == run.id, Row.stage == "judge").order_by(Row.n).limit(AGENT_BATCH)).all()
         if not rows:
             self._save(s, run, state="repairing")
             return
         models = self.agents_for(run)
         left = self._budget(s, run)
-        if left < len(rows):
+        rows = rows[:left]
+        if not rows:
             open_rows = s.scalars(select(Row).where(Row.run_id == run.id, Row.stage == "judge")).all()
             for row in open_rows:
                 self._final(row, "NEEDS_YOU", None, row.original, "Not reviewed: the shared limit for AI judges was reached.")
@@ -446,13 +453,16 @@ class Worker:
     # ------------------------------------------------------------ repair
 
     def _repair(self, s, run):
-        rows = s.scalars(select(Row).where(Row.run_id == run.id, Row.stage == "repair").order_by(Row.n).limit(config.JUDGE_CONCURRENCY)).all()
+        rows = s.scalars(select(Row).where(Row.run_id == run.id, Row.stage == "repair").order_by(Row.n).limit(AGENT_BATCH)).all()
         if not rows:
             self._finish(s, run)
             self._save(s, run)
             return
         models = self.agents_for(run)
-        if models is not None and self._budget(s, run) < len(rows):
+        left = self._budget(s, run) if models is not None else 0
+        if left:
+            rows = rows[:left]
+        elif models is not None:
             models = None
             if not run.info.get("repair_limited"):
                 set_info(run, repair_limited=True)
