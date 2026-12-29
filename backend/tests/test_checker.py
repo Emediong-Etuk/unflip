@@ -160,14 +160,14 @@ number = st.decimals(min_value=0, max_value=10**9, places=2).map(str) | st.integ
 @given(st.text(max_size=300))
 def test_anything_equals_itself(text):
     if text.strip():
-        for f in (NUM, URL, LAB, FACT["protected"][2]):
+        for f in (NUM, URL, LAB, FACT["protected"][-1]):
             assert state(f, text, text) == KEPT
 
 
 @settings(max_examples=300, deadline=None)
 @given(st.text(max_size=200), st.text(max_size=200))
 def test_never_crashes(a, b):
-    for f in (NUM, URL, LAB, VERDICT, VALUE, JS, FACT["protected"][2]):
+    for f in (NUM, URL, LAB, VERDICT, VALUE, JS, FACT["protected"][-1]):
         assert state(f, a, b) in (KEPT, CHANGED, LOST, UNSURE)
 
 
@@ -223,9 +223,26 @@ def test_re_and_re2_agree(p, text):
     assert std == re2_finditer(p, text)
 
 
-def test_builtin_contract_and_coverage():
-    c = builtin_contract(["spam", "ham"] * 50)
-    assert c["task_kind"] == "classification" and c["protected"][0]["allowed_values"] == ["ham", "spam"]
-    cov = coverage({"protected": [VERDICT]}, ["VERDICT: CORRECT", "nothing here"])
-    assert cov["label"] == {"share": 0.5, "failures": [1]}
+def test_builtin_contract_on_labels():
+    c = builtin_contract(["spam", "ham"] * 50 + ["rare"])
+    assert c["task_kind"] == "classification" and c["protected"][0]["allowed_values"] == ["ham", "rare", "spam"]
+
+
+def test_builtin_contract_on_a_mixed_file():
+    import json
+    rows = [json.loads(l) for l in open(CHECKER.parents[2] / "bench/data/original.jsonl", encoding="utf-8")]
+    c = builtin_contract([r["completion"] for r in rows])
+    main = {f["name"]: f["kind"] for f in c["protected"] if not f.get("fallback")}
+    assert main == {"answer": "label", "verdict": "label", "correct_value": "number"}
+    by = {k: next(r["completion"] for r in rows if r["kind"] == k) for k in ("ticket", "invoice", "policy")}
+    assert check_row(c, by["ticket"], "Sure! " + LONG)["state"] == LOST
+    assert check_row(c, by["invoice"], by["invoice"].replace("REASON: The", "REASON: In short, the"))["state"] == KEPT
+    assert check_row(c, by["policy"], by["policy"] + " Thanks.")["state"] == KEPT
+    cov = coverage(c, [r["completion"] for r in rows])
+    assert all(f["share"] == 1 for f in cov["fields"].values()) and len(cov["uncovered"]) == 100
+
+
+def test_coverage_finds_bad_fields():
+    cov = coverage({"protected": [VERDICT]}, ["VERDICT: CORRECT", "VERDICT: PERHAPS", "nothing here"])
+    assert cov["fields"]["label"] == {"share": 0.5, "applies": 2, "failures": [1]} and cov["uncovered"] == [1, 2]
     assert extract(VERDICT, "VERDICTS are hard") == []

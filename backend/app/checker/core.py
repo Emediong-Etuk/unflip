@@ -423,6 +423,9 @@ def check_field(field, old_text, new_text):
     out = lambda state, a, b: {"field": field["name"], "state": state, "original": str(a)[:300], "adapted": str(b)[:300]}
 
     if kind == "label":
+        allowed = {_label(v) for v in field.get("allowed_values") or []}
+        if where == "whole" and allowed and _label(old) not in allowed:
+            return None
         state, shown = _compare_label(field, old, new_values, new_text)
         return out(state, _label(old), shown)
     if where == "pattern" and len(old_values) > 1:
@@ -459,7 +462,9 @@ def check_row(contract, original, adapted):
         return {"state": KEPT, "fields": [], "note": "identical"}
     if not clean(adapted).strip():
         return {"state": LOST, "fields": [], "note": "the adapted answer is empty"}
-    fields = [r for r in (check_field(f, original, adapted) for f in contract["protected"]) if r]
+    fields = [r for r in (check_field(f, original, adapted) for f in contract["protected"] if not f.get("fallback")) if r]
+    if not fields:  # fallback fields cover rows that have no label and no fixed line
+        fields = [r for r in (check_field(f, original, adapted) for f in contract["protected"] if f.get("fallback")) if r]
     if not [f for f in fields if f["field"] != "polarity"]:
         return {"state": UNSURE, "fields": fields, "note": "nothing in this answer that code can check"}
     return {"state": max((f["state"] for f in fields), key=_ORDER.get), "fields": fields, "note": ""}
@@ -476,36 +481,83 @@ def _whole(name, plain_label, kind, allowed=()):
             "extract": {"type": "whole", "value": ""}, "allowed_values": list(allowed)}
 
 
+FALLBACK = [{**f, "fallback": True} for f in
+            (_whole("numbers", "Every number", "number"), _whole("links", "Every link", "url"), POLARITY)]
+_SLOT = re.compile(r"(?m)^([A-Za-z][A-Za-z0-9_ ]{1,30}):[ \t]*\S")
+
+
+def _values(items):
+    seen = {}
+    for v in items:
+        if clean(v).strip():
+            seen.setdefault(_label(v), clean(v).strip())
+    return seen
+
+
+def find_slots(answers):
+    """Labels and fixed lines that repeat across the answers. Works on files that mix several kinds of answer."""
+    n, fields = len(answers), []
+    count = {}
+    for a in answers:
+        count.setdefault(_label(a), []).append(a)
+    enough = 2 if n < 20 else 3
+    labels = {k: clean(v[0]).strip() for k, v in count.items() if k and len(v) >= enough and len(k) <= 80 and len(k.split()) <= 8}
+    labelled = sum(len(count[k]) for k in labels)
+    if labels and len(labels) <= 30 and labelled >= max(2, n * 0.05):
+        if labelled >= n * 0.8:  # nearly everything is a label, so rare answers are labels too
+            labels.update({k: clean(v[0]).strip() for k, v in count.items() if k and len(k) <= 80 and len(k.split()) <= 8})
+        if len(labels) <= 30:
+            fields.append(_whole("answer", "The answer itself", "label", sorted(labels.values())))
+    slots = {}
+    for a in answers:
+        for name in dict.fromkeys(_SLOT.findall(plain(a))):
+            slots.setdefault(name.strip(), []).append(a)
+    for name, having in list(slots.items())[:200]:
+        if len(having) < max(2, n * 0.05) or name.casefold() in ("http", "https", "note"):
+            continue
+        field = {"name": re.sub(r"\W+", "_", name.casefold()).strip("_"), "plain_label": "The " + name.replace("_", " ").casefold(),
+                 "extract": {"type": "line_prefix", "value": name + ":"}, "allowed_values": []}
+        got = [extract(field, a)[0] for a in having]
+        values = _values(got)
+        if len(values) <= 30 and len(values) <= len(got) / 2 and max(len(k.split()) for k in values) <= 6 and not all(numbers(v) for v in got):
+            fields.append({**field, "kind": "label", "allowed_values": sorted(values.values())})
+        elif sum(bool(numbers(v)) and len(v.split()) <= 4 for v in got) >= len(got) * 0.95:
+            fields.append({**field, "kind": "number"})
+        # Other lines, such as a reason, are free wording and may improve.
+    return fields[:12]
+
+
 def builtin_contract(answers):
     """Used when no agent is available or its proposal does not fit the data."""
-    values = {}
-    for a in answers:
-        if clean(a).strip():
-            values.setdefault(_label(a), clean(a).strip())
-    if values and len(values) <= 30 and len(values) <= max(2, len(answers) // 2) and max(map(len, values)) <= 80:
-        return {"task_kind": "classification", "source": "built-in rules",
-                "protected": [_whole("answer", "The answer itself", "label", sorted(values.values()))],
-                "reason": f"There are only {len(values)} different answers, so each one is treated as a label."}
-    return {"task_kind": "factual_text", "source": "built-in rules",
-            "protected": [_whole("numbers", "Every number", "number"), _whole("links", "Every link", "url"), dict(POLARITY)],
-            "reason": "The answers are written text, so every number and link must stay."}
+    slots = find_slots(answers)
+    kinds = {f["extract"]["type"] for f in slots}
+    kind = "classification" if kinds == {"whole"} else "structured" if kinds == {"line_prefix"} else "factual_text"
+    names = ", ".join(f["plain_label"].casefold() for f in slots)
+    return {"task_kind": kind, "source": "built-in rules", "protected": slots + [dict(f) for f in FALLBACK],
+            "reason": f"Found a repeating pattern: {names}. Elsewhere, every number and link must stay." if slots else
+                      "The answers are written text, so every number and link must stay."}
 
 
 def coverage(contract, answers):
-    """Per field: share of answers it finds a usable value in, and the rows where it fails.
+    """How well a contract fits. A field only applies to answers that have its slot.
 
-    Numbers and links found anywhere in the text only apply where the original has one, so they always fit.
+    share: of the answers where the slot exists, how many hold a usable value. uncovered: answers no main field applies to.
     """
-    out = {}
+    out, covered = {}, set()
     for f in contract["protected"]:
-        if f["extract"]["type"] == "whole" and f["kind"] in ("number", "url", "polarity"):
-            out[f["name"]] = {"share": 1.0, "failures": []}
+        if f.get("fallback") or f["kind"] == "polarity" or (f["extract"]["type"] == "whole" and f["kind"] in ("number", "url")):
             continue
         allowed = {_label(v) for v in f.get("allowed_values") or []}
-        bad = []
+        applies, bad = 0, []
         for i, a in enumerate(answers):
             got = extract(f, a)
-            if not got or (f["kind"] == "label" and allowed and _label(got[0]) not in allowed):
-                bad.append(i)
-        out[f["name"]] = {"share": 1 - len(bad) / max(1, len(answers)), "failures": bad}
-    return out
+            if not got:
+                continue
+            fits = not (f["kind"] == "label" and allowed) or _label(got[0]) in allowed
+            if not fits and f["extract"]["type"] == "whole":
+                continue  # another kind of answer; it shows up as uncovered instead
+            fits = fits and not (f["kind"] == "number" and not numbers(got[0]) and len(got[0].split()) > 3)
+            applies += 1
+            covered.add(i) if fits else bad.append(i)
+        out[f["name"]] = {"share": 1 - len(bad) / applies if applies else 0.0, "applies": applies, "failures": bad}
+    return {"fields": out, "uncovered": [i for i in range(len(answers)) if i not in covered]}
