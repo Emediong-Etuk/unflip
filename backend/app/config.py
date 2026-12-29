@@ -14,7 +14,7 @@ MODELS = {
     "contract": os.environ.get("UNFLIP_CONTRACT_MODEL", "glm-5.3-flash,qwen4-35b-a3b,gemma-4-31b-it"),
     "judge_a": os.environ.get("UNFLIP_JUDGE_A_MODEL", "gemma-4-31b-it,glm-5.3-flash"),
     "judge_b": os.environ.get("UNFLIP_JUDGE_B_MODEL", "qwen4-35b-a3b,deepseek-v4.1-flash-1017"),
-    "repair": os.environ.get("UNFLIP_REPAIR_MODEL", "nemotron-SEA-LION-v4.8-120b-a12b,glm-5.3-flash,deepseek-v4.1-flash-1017"),
+    "repair": os.environ.get("UNFLIP_REPAIR_MODEL", "glm-5.3-flash,nemotron-SEA-LION-v4.8-120b-a12b,deepseek-v4.1-flash-1017"),
 }
 LEASE_SECONDS = _int("UNFLIP_LEASE_SECONDS", 30)
 WORKERS = _int("UNFLIP_WORKERS", 3)
