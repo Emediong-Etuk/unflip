@@ -75,7 +75,7 @@ test("the whole path without a mouse", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   const choose = page.getByRole("button", { name: "Choose a file" });
   await choose.focus();
-  const [picker] = await Promise.all([page.waitForEvent("filechooser"), page.keyboard.press("Enter")]);
+  const [picker] = await Promise.all([page.waitForEvent("filechooser"), choose.press("Enter")]);
   await picker.setFiles(FILE);
   await expect(page.getByRole("heading", { name: "These should never change" })).toBeFocused();
   for (let i = 0; i < 12; i++) {
