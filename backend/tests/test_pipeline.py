@@ -379,3 +379,20 @@ def test_no_model_does_two_jobs_that_check_each_other(monkeypatch):
         m = HostedModels("k")
         m.client = N(models=N(list=lambda type: N(data=[N(id=x) for x in have])))
         assert [m.models()[r] for r in ("judge_a", "judge_b", "repair")] == want
+
+
+def test_a_slow_model_is_replaced_but_a_judge_never_is():
+    from types import SimpleNamespace as N
+    from app.adaption_client import HostedModels
+    m, asked = HostedModels("k"), []
+    m._models, m.spare = {"repair": "slow", "judge_a": "slow"}, {"repair": ["quick"]}
+
+    def call(model, system, user, retries=None):
+        asked.append(model)
+        if model == "slow":
+            raise AgentUnavailable("timeout")
+        return N(text="ok", model=model)
+    m._call = call
+    assert m.complete("repair", "", "").model == "quick" and asked == ["slow", "quick"]
+    with pytest.raises(AgentUnavailable):
+        m.complete("judge_a", "", "")

@@ -29,6 +29,7 @@ class AgentReply:
     text: str
     tokens_in: int = 0
     tokens_out: int = 0
+    model: str = ""
 
 
 class PerMinute:
@@ -56,9 +57,9 @@ class HostedModels:
 
     def __init__(self, api_key=None):
         # The SDK backs off with jitter and honours Retry-After on 429 and 5xx.
-        self.client = adaption.Adaption(api_key=api_key, max_retries=4, timeout=60)
+        self.client = adaption.Adaption(api_key=api_key, max_retries=2, timeout=40)
         self.pace = PerMinute(config.MODEL_CALLS_PER_MINUTE)
-        self._models = None
+        self._models, self.spare = None, {}
         self._lock = threading.Lock()
 
     def models(self):
@@ -70,13 +71,15 @@ class HostedModels:
                     raise AgentUnavailable(f"model list: HTTP {e.status_code}", e.status_code in (408, 409, 429) or e.status_code >= 500)
                 except adaption.APIError as e:
                     raise AgentUnavailable(f"model list: {type(e).__name__}")
-                chosen = {}
+                chosen, self.spare = {}, {}
                 for role, wanted in config.MODELS.items():
                     options = [m.strip() for m in wanted.split(",") if m.strip() in have]
                     if role == "judge_b":  # the two judges must be different models
                         options = [m for m in options if m != chosen.get("judge_a")]
                     if role == "repair":  # no model may judge its own repair
                         options = [m for m in options if m not in (chosen.get("judge_a"), chosen.get("judge_b"))]
+                    if role in ("contract", "repair"):  # the judges never change model, so they can never become the same one
+                        self.spare[role] = options[1:2]
                     chosen[role] = options[0] if options else None
                 self._models = chosen
             return self._models
@@ -85,9 +88,18 @@ class HostedModels:
         model = self.models()[role]
         if not model:
             raise AgentUnavailable(f"no hosted model available for {role}", temporary=False)
+        try:
+            return self._call(model, system, user, retries=0 if self.spare.get(role) else None)
+        except AgentUnavailable as e:
+            if not e.temporary or not self.spare.get(role):
+                raise
+        return self._call(self.spare[role][0], system, user)
+
+    def _call(self, model, system, user, retries=None):
+        client = self.client if retries is None else self.client.with_options(max_retries=retries)
         self.pace.wait()
         try:
-            r = self.client.chat.completions.create(
+            r = client.chat.completions.create(
                 model=model, temperature=0, max_completion_tokens=6000, response_format={"type": "json_object"},
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
         except adaption.APIStatusError as e:
@@ -96,7 +108,7 @@ class HostedModels:
             raise AgentUnavailable(type(e).__name__)
         usage = r.usage
         text = (r.choices[0].message.content if r.choices else "") or ""
-        return AgentReply(text, usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0)
+        return AgentReply(text, usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0, model)
 
 
 def parse(text, schema):
@@ -119,6 +131,7 @@ def ask(models, role, version, system, user, schema: type[BaseModel], log):
             log(role=role, model=name or "unknown", prompt_version=version, latency_ms=int((time.monotonic() - started) * 1000),
                 tokens_in=tin, tokens_out=tout, retries=attempt, outcome=f"unavailable: {e}"[:40])
             raise
+        name = reply.model or name
         tin, tout = tin + reply.tokens_in, tout + reply.tokens_out
         try:
             result = parse(reply.text, schema)
