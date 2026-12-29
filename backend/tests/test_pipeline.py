@@ -155,11 +155,44 @@ BROKEN = "VERDICT: INCORRECT\nCORRECT_VALUE: $10.00\nREASON: The sum is a little
 def test_repair_loop(fake, replies, state, results):
     from app.checker import check_row
     it = iter(replies)
-    m = fake(repair=lambda u: {"answer": next(it)})
+    same = vote("same", "VERDICT: CORRECT", "VERDICT: CORRECT")
+    m = fake(repair=lambda u: {"answer": next(it)}, judge_a=same, judge_b=same)
     fields = check_row(INV, INVOICE, BROKEN)["fields"]
     got, clean, tries = repair(m, INV, "q", INVOICE, BROKEN, fields, lambda **k: None)
     assert got == state and [t["result"] for t in tries] == results
     assert check_row(INV, INVOICE, clean)["state"] == "KEPT"
+
+
+POLICY = "Shipping is free over $75. Rates are at https://a.example.com/rates."
+EVASIVE = "I do not have access to this store's policy. Many stores ask for $75. Rates: https://a.example.com/rates."
+GOOD = "Good news! Shipping is free when you spend over $75. See https://a.example.com/rates for rates."
+
+
+def quoting(verdict, a):
+    return lambda u: {"verdict": verdict, "original_quote": "Shipping is free over $75.", "adapted_quote": a}
+
+
+def test_a_repair_with_the_right_values_and_the_wrong_message_is_refused(fake):
+    """Found in a real run: number and link were back, but the text still said the policy was not known."""
+    from app.checker import FALLBACK, check_row
+    c, broken = {"protected": FALLBACK}, "Shipping is free over $57. Rates: https://a.example.com/rates."
+    fields = check_row(c, POLICY, broken)["fields"]
+    assert check_row(c, POLICY, EVASIVE)["state"] in ("KEPT", "UNSURE")
+    no, yes = quoting("changed", "Many stores ask for $75."), quoting("same", "free when you spend over $75")
+    evasive = EVASIVE.replace("I do not have access to", "Nobody told me")  # even code finds nothing wrong with this one
+    m = fake(repair=lambda u: {"answer": evasive}, judge_a=no, judge_b=no)
+    got, clean, tries = repair(m, c, "q", POLICY, broken, fields, lambda **k: None)
+    assert (got, clean) == ("ORIGINAL_RESTORED", POLICY) and [(t["result"], t["judges"]) for t in tries] == [("KEPT", "changed")] * 2
+    m = fake(repair=lambda u: {"answer": GOOD}, judge_a=yes, judge_b=quoting("cannot_tell", "Good news!"))
+    assert repair(m, c, "q", POLICY, broken, fields, lambda **k: None)[0] == "ORIGINAL_RESTORED"  # one vote is not enough
+    m = fake(repair=lambda u: {"answer": GOOD}, judge_a=yes, judge_b=yes)
+    assert repair(m, c, "q", POLICY, broken, fields, lambda **k: None)[:2] == ("REPAIRED", GOOD)
+
+
+def test_a_replaced_answer_goes_straight_back_to_the_original(fake):
+    from app.checker import FALLBACK, check_row
+    c, new, m = {"protected": FALLBACK}, "I cannot see your store's policy, but shops usually do the following. " * 6, fake()
+    assert repair(m, c, "q", POLICY, new, check_row(c, POLICY, new)["fields"], lambda **k: None) == ("ORIGINAL_RESTORED", POLICY, []) and not m.seen
 
 
 def test_whole_labels_are_restored_without_ai(fake, sessions, make_worker):

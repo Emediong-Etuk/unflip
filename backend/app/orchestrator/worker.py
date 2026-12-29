@@ -5,6 +5,7 @@ continues from the last saved row. No agent sets a final state here: agents retu
 check_row() or a person moves a row to a final state. Two agreeing judges are the one exception the design allows,
 for rows the checker has said it cannot settle, and those rows are listed separately in the report.
 """
+import copy
 import datetime as dt
 import json
 import logging
@@ -14,6 +15,7 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import adaption
@@ -383,8 +385,12 @@ class Worker:
         return max(0, min(config.MAX_JUDGED_ROWS - judged, int(config.DAILY_AGENT_CALLS - used(s, "agent", amount=True)) // 2))
 
     def _parallel(self, run, rows, work):
+        """work(contract, prompt, original, adapted, fields, log) runs in other threads. A database session must stay in one
+        thread, so they get plain values, copied here, and never the run or the row itself."""
+        contract = copy.deepcopy(run.contract)
         with ThreadPoolExecutor(config.JUDGE_CONCURRENCY) as pool:
-            jobs = [(row, pool.submit(work, row)) for row in rows]
+            jobs = [(row, pool.submit(work, contract, row.prompt, row.original, row.adapted, copy.deepcopy(row.fields), self._logger(run, row.n)))
+                    for row in rows]
             down = None
             for row, job in jobs:
                 try:
@@ -409,8 +415,8 @@ class Worker:
             self._save(s, run)
             return
 
-        def work(row):
-            result = judge(models, run.contract, row.prompt, row.original, row.adapted, row.fields, self._logger(run, row.n))
+        def work(*args):
+            result = judge(models, *args)
             if result[0] == "unavailable" and any(v.get("temporary") for v in result[1]):
                 raise AgentUnavailable("both judges")
             return result
@@ -452,18 +458,15 @@ class Worker:
                 set_info(run, repair_limited=True)
                 say(s, run.id, "repair", "The shared limit for AI repairs was reached. The remaining changed rows get their original answer back.")
 
-        def work(row):
-            return repair(models, run.contract, row.prompt, row.original, row.adapted, row.fields, self._logger(run, row.n))
-
-        for row, (state, clean, tries) in self._parallel(run, rows, work):
+        for row, (state, clean, tries) in self._parallel(run, rows, partial(repair, models)):
             row.tries = tries
             # The checker has the last word, on the exact text that will be exported.
             if state == "REPAIRED" and check_row(run.contract, row.original, clean)["state"] != KEPT:
                 state, clean = "ORIGINAL_RESTORED", row.original
             self._final(row, state, "code", clean)
             if tries:
-                say(s, run.id, "repair", f"Row {row.n}: the repair passed the check." if state == "REPAIRED" else
-                    f"Row {row.n}: the repair did not pass the check, so the original answer is back.", row.n)
+                say(s, run.id, "repair", f"Row {row.n}: the repair passed the code check and both judges." if state == "REPAIRED" else
+                    f"Row {row.n}: the repair did not pass, so the original answer is back.", row.n)
             self._save(s, run)
 
     def _finish(self, s, run):

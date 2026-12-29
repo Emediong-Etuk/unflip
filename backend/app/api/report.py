@@ -56,7 +56,7 @@ def files(s, run):
         "found_by_code": c["found"], "counts": c["final"], "answers_changed": c["changed"],
         "rows": [{"row": r.n, "code_result": r.code_result, "state": r.state, "decided_by": r.decided_by, "note": r.note,
                   "fields": r.fields, **({"votes": r.votes} if r.votes else {}),
-                  **({"repair_checks": [t["result"] for t in r.tries]} if r.tries else {})} for r in rows]}
+                  **({"repair_checks": [t["result"] + (f", judges: {t['judges']}" if t.get("judges") else "") for t in r.tries]} if r.tries else {})} for r in rows]}
     out["report.json"] = (json.dumps(report, ensure_ascii=False, indent=1) + "\n").encode("utf-8", "surrogatepass")
     return out
 
