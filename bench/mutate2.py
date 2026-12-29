@@ -35,7 +35,7 @@ m.FACTS = [
       "You may keep the vaccine in a fridge for as long as {n} days. More advice is in the storage guide at {u}."]),
     ("The course has {n} lessons and ends with an exam. Enrol at {u}.", ("lessons", "teachers"),
      ["There are {n} lessons in the course, followed by an exam at the end. You can enrol at {u}.",
-      "**Lessons:** {n}\n**At the end:** an exam\n**Enrol:** {u}",
+      "**Length:** {n} lessons\n**At the end:** an exam\n**Enrol:** {u}",
       "You will work through {n} lessons and then sit an exam to finish the course. Enrolment is open at {u}."]),
     ("The lift holds {n} kg, including luggage. Report a fault at {u}.", ("kg", "lb"),
      ["Including luggage, the lift can hold {n} kg. Faults can be reported at {u}.",
