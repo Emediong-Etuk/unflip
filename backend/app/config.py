@@ -1,13 +1,18 @@
 import os
+import re
 
 
 def _int(name, default):
     return int(os.environ.get(name, default))
 
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./unflip.db")
-if DATABASE_URL.startswith(("postgres://", "postgresql://")):
-    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL.split("://", 1)[1]
+def database_url(text):
+    """Accepts what hosts let you copy, such as psql 'postgresql://...', with spaces or quotes around it."""
+    found = re.search(r"postgres(?:ql)?://[^\s'\"]+", text)
+    return "postgresql+psycopg://" + found[0].split("://", 1)[1] if found else text.strip()
+
+
+DATABASE_URL = database_url(os.environ.get("DATABASE_URL") or "sqlite:///./unflip.db")
 
 # Preferred hosted models, best first. At startup the first ones the key can reach are used.
 MODELS = {

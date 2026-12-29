@@ -330,3 +330,9 @@ def test_event_stream(client):
     with client.stream("GET", f"/api/runs/{rid}/events") as r:
         body = "".join(r.iter_text())
     assert "Code checked every row" in body and "event: end" in body
+
+
+@pytest.mark.parametrize("text", ["postgres://u:p@h/d?sslmode=require", " postgresql://u:p@h/d?sslmode=require\n", "psql 'postgresql://u:p@h/d?sslmode=require'"])
+def test_database_address_can_be_pasted_as_copied(text):
+    assert config.database_url(text) == "postgresql+psycopg://u:p@h/d?sslmode=require"
+    assert config.database_url("sqlite:///x.db") == "sqlite:///x.db"

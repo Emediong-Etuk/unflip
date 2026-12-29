@@ -121,7 +121,8 @@ def make_engine(url=None):
             conn.execute("PRAGMA foreign_keys=ON")
             conn.execute("PRAGMA journal_mode=WAL")
         return engine
-    return create_engine(url, pool_size=10, max_overflow=10, pool_pre_ping=True, hide_parameters=True)
+    return create_engine(url, pool_size=10, max_overflow=10, pool_pre_ping=True, hide_parameters=True,
+                         connect_args={"prepare_threshold": None} if "-pooler." in url else {})  # a shared pooler may not keep prepared statements
 
 
 engine = make_engine()
