@@ -1,7 +1,9 @@
 # How Unflip is built
 
-One rule shapes everything: **an agent can never mark its own work as passed.** Agents propose, vote or rewrite. A plain
-code check, or a person, decides.
+One rule shapes everything: **an agent can never mark its own work as passed.** Code decides every row it can. A
+row that code cannot settle is kept only when two different models both say the answer is the same. Otherwise it is repaired or goes to
+a person. A repair needs the code check and both judges. So two judges who are both wrong can let a changed row through, and that
+happened with 8 of 300 planted changes in our [second blind test](TEST_REPORT.md#blind-tests).
 
 ```mermaid
 flowchart LR
@@ -63,7 +65,8 @@ A row that still needs a person carries its **original** answer in the clean fil
 ## Safety
 
 - Dataset text is data. It is sent to agents as quoted JSON, agents have no tools, and a reply must fit a fixed schema. An
-  instruction hidden in a row can at worst change one opinion, which code then checks.
+  instruction hidden in a row cannot change a row that code has settled, and a judge's quote must really be in the text. It could still
+  get a row that code was unsure about kept, if it fooled both judges. The report marks every row the judges decided.
 - The Adaption key is read from the environment. A visitor's own key is held in memory for that run only.
 - A run opens only through its link, which holds 128 random bits. Anyone you give the link to can open it, and the page says so. Files are deleted after 24 hours, or at once on request.
 - Patterns run on RE2, which cannot be made to hang by a crafted pattern.

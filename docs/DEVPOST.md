@@ -12,7 +12,7 @@
 
 **Licence:** MIT
 
-**Built with:** Adaption Adaptive Data, Adaption hosted models, Python, FastAPI, Postgres on Neon, Polars, React, TypeScript, Tailwind CSS, Playwright, Docker, Render
+**Built with:** Adaption Adaptive Data, Adaption hosted models, Python, FastAPI, Postgres on Neon, Polars, React, TypeScript, Tailwind CSS, Playwright, Docker, Render, ElevenLabs (the voice in the videos), Claude Code (used to build it)
 
 ## Inspiration
 
@@ -36,7 +36,7 @@ You can also start a real 20-row Adaptive Data run from the site, or send the cl
 
 ## How we built it
 
-One rule shaped it: **an agent can never mark its own work as passed.** Agents suggest, code checks, and a person decides what is left.
+One rule shaped it: **an agent can never mark its own work as passed.** Code decides every row it can. Two judges must agree on what code cannot settle, a repair needs code and both judges, and a person decides the rest.
 
 The checker is plain Python with no AI in it. The agents use models hosted by Adaption, and the two judges are different models. Every step is saved in Postgres, so a run carries on after the server is killed. In our video we kill it with 2,535 of 10,000 rows done, and it finishes all 10,000.
 
@@ -66,6 +66,8 @@ When something goes wrong: replies must fit a fixed schema and get one retry, ca
 ## What we are proud of
 
 We publish the results that do not flatter us. In the second blind test, with the judges, Unflip caught 272 of 300 planted changes, left 20 for a person, and **missed 8**. Our target was 98% caught, so we did not reach it. No untouched row was wrongly flagged.
+
+The judges are a trade, and we show both sides. On the same 600 rows, code alone missed only 2 changes but left 132 rows for a person to read. With the judges, a person reads 20, and 8 changes get past. If a missed change matters more to you than your time, tick "code only".
 
 ## What we learned
 

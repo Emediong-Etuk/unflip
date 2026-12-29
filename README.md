@@ -62,8 +62,8 @@ flowchart LR
   G -- fails --> I[Original goes back]
 ```
 
-**An agent can never mark its own work as passed.** Agents suggest. Code checks. Judges only see what code cannot settle, and one
-vote never decides. While a row waits for you, the clean file holds your original answer.
+**An agent can never mark its own work as passed.** Agents suggest. Code checks. Judges only see what code cannot settle. One vote never decides,
+but two judges who are both wrong can let a change through. That is most of what we [missed](#results). While a row waits for you, the clean file holds your original answer.
 
 More: [architecture](docs/ARCHITECTURE.md) · [decisions](docs/DECISIONS.md) · [test report](docs/TEST_REPORT.md)
 

@@ -13,7 +13,7 @@ export const Tiles = memo(function Tiles({ tiles }: { tiles: string }) {
     <div aria-hidden className="grid grid-cols-[repeat(auto-fill,minmax(17px,1fr))] gap-[3px]">
       {cells.map((c, i) => <span key={i + c} className={`tile ${c === "." ? "" : `on t-${c}`}`}>{GLYPH[c]}</span>)}
     </div>
-    <p className="mt-3 text-[15px] text-soft">{per > 1 ? `Each tile is ${per} rows. ` : "Each tile is one row. "}<span className="whitespace-nowrap">✓ kept</span>, <span className="whitespace-nowrap">≠ changed</span>, <span className="whitespace-nowrap">∅ lost</span>, <span className="whitespace-nowrap">? unsure</span>, <span className="whitespace-nowrap">↺ fixed</span>, <span className="whitespace-nowrap">! needs you</span></p>
+    <p className="mt-3 text-[15px] text-soft">{per > 1 ? `Each tile is ${per} rows. ` : "Each tile is one row. "}<span className="whitespace-nowrap">✓ kept</span>, <span className="whitespace-nowrap">≠ changed</span>, <span className="whitespace-nowrap">∅ lost</span>, <span className="whitespace-nowrap">? unsure</span>, <span className="whitespace-nowrap">↺ repaired or put back</span>, <span className="whitespace-nowrap">! needs you</span></p>
   </div>;
 });
 

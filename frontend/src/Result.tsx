@@ -34,7 +34,8 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
   }), [act, run.id, reload]);
 
   const start = () => { localStorage.setItem("unflip:toured", "1"); setOffer(false); if (show !== "changed") setShow("changed"); setTimeout(tour, show === "changed" ? 0 : 500); };
-  const fixed = (counts.final.REPAIRED ?? 0) + (counts.final.ORIGINAL_RESTORED ?? 0);
+  const repaired = counts.final.REPAIRED ?? 0, back = counts.final.ORIGINAL_RESTORED ?? 0;
+  const fixed = [repaired && `${repaired.toLocaleString("en")} repaired`, back && `${back.toLocaleString("en")} put back to your original`].filter(Boolean).join(", ");
   const mine = counts.final.ACCEPTED_BY_USER ?? 0;
 
   return (
@@ -48,7 +49,7 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
           <button className="btn border border-card" onClick={() => { localStorage.setItem("unflip:toured", "1"); setOffer(false); }}>No thanks</button></div></div>}
       <div data-tour="headline"><Title>
         <span className={counts.changed ? "text-coral" : "text-green"}>{counts.changed.toLocaleString("en")} of {plural(counts.total, "answer")} changed.</span>{" "}
-        {fixed > 0 && <>{fixed.toLocaleString("en")} {fixed === 1 ? "is" : "are"} fixed. </>}{need ? <>{need.toLocaleString("en")} unclear {need === 1 ? "one needs" : "ones need"} you.</> : "Nothing needs you."}
+        {fixed && <>{fixed}. </>}{need ? <>{need.toLocaleString("en")} unclear {need === 1 ? "one needs" : "ones need"} you.</> : "Nothing needs you."}
       </Title></div>
       {mine > 0 && <p className="mt-3">You chose the new answer in {plural(mine, "row")}.</p>}
       {run.partial && <p className="mt-4 rounded-xl bg-amber-pale px-4 py-3">Adaption stopped before the end, so this result covers only the rows that came back.</p>}
