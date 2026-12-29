@@ -125,6 +125,20 @@ test("the finished result and its tour", async ({ page }) => {
   await expect(page.getByText("New here?")).toHaveCount(0);
 });
 
+test("a file added before the choice about AI is on screen stays with code only", async ({ page }) => {
+  let open = () => {};
+  const held = new Promise<void>((done) => { open = done; });
+  await page.route("**/api/config", async (route) => { await held; await route.continue(); });
+  await page.goto("/");
+  await expect(page.getByText("The choice about AI models is loading")).toBeVisible();
+  await expect(page.getByText("This server uses code only")).toHaveCount(0);
+  const made = page.waitForResponse((r) => r.url().endsWith("/api/runs") && r.request().method() === "POST");
+  await page.getByLabel("Adaption export file").setInputFiles(FILE);
+  const { id } = await (await made).json();
+  open();
+  expect((await (await page.request.get(`/api/runs/${id}`)).json()).code_only).toBe(true);
+});
+
 test("a wrong file gets a useful message", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Adaption export file").setInputFiles({ name: "x.csv", mimeType: "text/csv", buffer: Buffer.from("prompt,completion\na,b\n") });

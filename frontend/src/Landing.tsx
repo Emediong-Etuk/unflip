@@ -93,7 +93,7 @@ function CheckFile({ config, go }: { config: ConfigT | null; go: (id: string) =>
     if (file.size > 20 * 1024 * 1024) throw new Error("This file is over 20 MB, the limit on the public site.");
     const form = new FormData();
     form.append("file", file);
-    form.append("code_only", String(codeOnly));
+    form.append("code_only", String(codeOnly || !config)); // before the choice is on screen, nothing goes to a model
     go((await api<{ id: string }>("/runs", { form })).id);
   });
   return (
@@ -112,7 +112,8 @@ function CheckFile({ config, go }: { config: ConfigT | null; go: (id: string) =>
             <input type="checkbox" className="mt-1 size-6 shrink-0 accent-ink" checked={codeOnly} onChange={(e) => setCodeOnly(e.target.checked)} />
             <span><strong>Use code only and send nothing to an AI model.</strong> Otherwise up to 30 original rows, and rows that code cannot settle or needs to repair, go to models hosted by Adaption.</span>
           </label>
-        ) : <p className="mt-6 border-t border-line pt-5">This server uses code only, so nothing you add is sent to an AI model.</p>}
+        ) : <p className="mt-6 border-t border-line pt-5">{config ? "This server uses code only, so nothing you add is sent to an AI model."
+          : "The choice about AI models is loading. Until it is here, files are checked by code only and nothing is sent to an AI model."}</p>}
         <p className="mt-3 text-[15px] text-soft">Your file is deleted after {config?.keep_hours ?? 24} hours, or at once when you press Delete now. Your original file is never changed.</p>
       </div>
     </section>

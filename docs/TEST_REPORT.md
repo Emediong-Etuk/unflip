@@ -12,7 +12,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
 | Send the clean run A file back to Adaption, from our test server | Accepted as dataset `e083aa94-dcdc-447b-8d22-450735a406ef` |
 | Browser tests against the public site | 16 passed, 2 skipped because they need a local setup |
-| Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 18 of 18 passed |
+| Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 20 of 20 passed |
 | The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
 | The run A result, downloaded and rechecked with `verify.py` | PASS, 300 rows |
 | Secret scan and dependency audit | Run on every push, see the Actions tab |
@@ -84,7 +84,7 @@ after seeing this. [All the misses](../evidence/heldout2_agents.json)
 | "Delete now" failed in one setup. | A request without a length was refused. | Fixed, with a test. |
 | The first two deployments failed. | The database address was not set yet. | Set by the owner. The next one started. |
 | On the live site, a file that needs no AI model waited 74 seconds before anything happened, while the server was idle. | There were three workers, and three other runs held them all while they waited for models. | One worker now only takes work that needs no model, two only take the first step of new files, and 4 of the 24 model calls a minute are kept for that step. A test repeats the case. It fails on the old code. |
-| Our browser tests on the live site sometimes used the AI models, and so used up calls meant for visitors. | They looked for the "code only" box before the page had it. | They now wait for it. |
+| Our browser tests on the live site sometimes used the AI models, and so used up calls meant for visitors. | The page said "This server uses code only" for a moment, until its settings had loaded. On the public site that was not true, so a file added in that moment could have gone to the models. | Until the choice is on screen, the page says it is loading and files really are checked by code only. A test holds the settings back and checks this. |
 | With three browsers watching at once, the free server reached its limit of 0.15 of a processor, and checks took over 30 seconds. | The live progress stream asked the database six questions twice a second for every viewer. | It now asks one small question and counts only after something changed. Speed still depends on the free server, so our browser tests visit the public site one at a time. |
 | Long answers could not be scrolled with a keyboard. | The box could not be focused. Found by axe on the real run A rows. | Fixed. |
 | The first public smoke test failed one check of 12. | The check was wrong: it expected a run link to be refused to others. Links are private because they cannot be guessed, and the page says so. | The check now tries a wrong link. |
