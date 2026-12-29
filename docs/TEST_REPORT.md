@@ -1,0 +1,64 @@
+# Test report
+
+All runs are from 29 December 2026 unless a line says otherwise. Failures are listed with what fixed them.
+
+## What passes now
+
+| Check | Result |
+|---|---|
+| Backend tests: checker, file reading, agents, crash recovery, API | 230 passed on SQLite |
+| Pipeline and API tests on Postgres 16 | 62 passed (before the last two tests were added) |
+| Browser tests: desktop and a 360 px phone, keyboard only, axe WCAG AA | 18 of 18 passed |
+| The checker broken on purpose in eight ways | All eight caught, [`break_checker.json`](../evidence/break_checker.json) |
+| The run A result, downloaded and rechecked with `verify.py` | PASS, 300 rows |
+| Secret scan and dependency audit | Run on every push, see the Actions tab |
+
+## Blind tests
+
+Each set has 600 made-up rows: 300 honest rewrites and 300 with one planted change. Each was committed to git before its first score.
+
+| | Set 1, first score | Set 2, first score |
+|---|---|---|
+| Checker | version 1 | version 2 |
+| Caught by code | 232 of 300 (77.3%) | 225 of 300 (75.0%) |
+| Unsure, so judges or a person look | 46 (15.3%) | 73 (24.3%) |
+| **Missed** | **22 (7.3%)** | **2 (0.7%)** |
+| Untouched rows wrongly flagged | 0 of 300 | 0 of 300 |
+| Untouched rows that need a closer look | 24 (8.0%) | 59 (19.7%) |
+| File | [set 1](../evidence/heldout_code_only.json) | [set 2](../evidence/heldout2_code_only.json) |
+
+Set 1 missed our target of 98% caught. It showed two gaps: an added "not", and a counted thing that changed ("books" to "boxes").
+We fixed both. Set 1 was then no longer unseen, so we wrote set 2 with new subjects and scored that once. The price of the fix is
+visible too: more honest rows now need a closer look.
+
+## Many people at once
+
+20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.
+
+| | Before | After |
+|---|---|---|
+| Finished without an error | 20 of 20 | 20 of 20 |
+| Time until the checks finished, p50 / p95 | 72.9 / 76.7 s | 57.5 / 64.9 s |
+| Peak server memory | about 550 MB | 213 MB |
+| File | [before](../evidence/load_local_before.json) | [after](../evidence/load_local.json) |
+
+"After" reads two uploads at a time. The slowest upload waited 43 seconds for its turn. One person alone: 5,000 rows in about 3 seconds.
+
+## What went wrong, and what we did
+
+| What we saw | Cause | Fix |
+|---|---|---|
+| A repair in a real run had the right number and link, but still said "I don't have access to the specific store policy". Code passed it. | Code can see values, not meaning. | A repair now needs the code check and both judges. |
+| 25 "repairs" were copies of the original answer. | The repair model took the short way. | Code counts a copy as "original restored". We changed the model. |
+| One test run crashed once and passed about 80 times after. | Not proven. Later we found threads sharing one database session, which can cause this. | Threads now get plain values only. No crash since. |
+| The first load test failed for all 20 people. | The test database had stopped. | Restarted it and ran again. |
+| Those errors wrote dataset rows into the log. | The database library adds values to its messages. | Values and messages are hidden. A test checks it. |
+| The second Adaptive Data run was refused. | Adaption allows a few launches an hour, and an estimate counts as one. | Our script waits as long as Adaption asks. The site no longer asks for an estimate first. |
+| The new call limiter could wait forever. | Rounding gave a wait of zero. | Fixed before release. Its own test caught it. |
+| Checking 5,000 rows took 7 seconds. | Slow number search. | About 3 seconds now. |
+| "Delete now" failed in one setup. | A request without a length was refused. | Fixed, with a test. |
+
+## Not tested yet
+
+- The public server. The smoke test runs after each deployment.
+- The Docker image, which has not been built on a machine with Docker.

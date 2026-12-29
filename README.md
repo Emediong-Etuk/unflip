@@ -1,1 +1,96 @@
-# unflip
+# Unflip
+
+**Adaptive Data rewrote your answers. Unflip finds the ones it changed.**
+
+Adaptive Data improves a training set by writing a new answer for every row. Sometimes the new answer no longer says what yours said.
+We ran 300 rows through it with default settings, and **106 answers changed**:
+
+| Kind of answer | Changed | What happened |
+|---|---|---|
+| Support ticket labels | **0 of 100** | Every label came back exactly right |
+| Invoice checks | **6 of 100** | A correct verdict became INCORRECT, with a wrong total |
+| Store policy answers | **100 of 100** | The link was gone, and many said the policy was not known |
+
+Adaption's own quality score went **up** on that run, from 7.0 to 8.1. A better style score cannot show that an answer flipped.
+[Counts](evidence/run_a/drift.json) · [raw export](evidence/run_a/export.jsonl) · [score](evidence/run_a/evaluation.json)
+
+Unflip compares every new answer with your original, repairs what changed, and gives you a clean file that anyone can check again.
+
+## Look at it in 60 seconds
+
+1. Press **See a real result**. It is the run above, not a mock-up.
+2. Open one changed row. Your answer and the new one are side by side.
+3. Press **Download**, unzip it, and run `python verify.py`. It works offline and prints PASS. Edit one digit and it fails.
+
+You can also drop in your own Adaption export. There is no account.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Adaption export] --> B[Agent suggests<br/>what must not change] --> C((You confirm))
+  C --> D[Code checks<br/>every row]
+  D -- unclear --> E[Two different<br/>AI judges]
+  D -- changed --> F[Repair agent]
+  F --> G[Code and both<br/>judges again]
+  E -- disagree --> H((You decide))
+  G -- fails --> I[Original goes back]
+```
+
+**An agent can never mark its own work as passed.** Agents suggest. Code checks. Judges only see what code cannot settle, and one
+vote never decides. While a row waits for you, the clean file holds your original answer.
+
+More: [architecture](docs/ARCHITECTURE.md) · [decisions](docs/DECISIONS.md) · [test report](docs/TEST_REPORT.md)
+
+## Why this needs Adaptive Data
+
+Unflip reads Adaption's exports, starts Adaptive Data runs, uses Adaption's hosted models for every agent, and can send the clean
+file back as a raw dataset, ready for training. Adaption's Custom Evals are useful, and they answer another question: they give an
+average score over a sample. Unflip gives a result for every row, compared with the answer you started with.
+
+## Results
+
+| What we measured | Result | File |
+|---|---|---|
+| Answers changed, default settings | 106 of 300 | [run A](evidence/run_a/drift.json) |
+| Planted changes missed, first blind test | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
+| Planted changes missed, second blind test, after fixing what the first one showed | 2 of 300 | [set 2](evidence/heldout2_code_only.json) |
+| Honest rewrites wrongly flagged | 0 of 300 in both | same files |
+| 20 people checking 5,000 rows each | 20 of 20 finished | [load test](evidence/load_local.json) |
+
+Others saw it too. In [Padmini Matam's audit](https://github.com/Padmini-Matam/numeric-fact-checker/blob/main/reports/adaptive_data_audit.md)
+of 5,000 rows, 1,308 verdicts changed although the instructions said not to change them. That is their own measurement. Drift varies a lot:
+other public runs lost very little.
+
+## Run it yourself
+
+```bash
+docker compose up
+```
+
+Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTION_API_KEY` first to switch the agents on.
+
+## Proof
+
+| | |
+|---|---|
+| Run A dataset | `dff72c2c-111b-40c0-9bb9-3b3d14a44007` |
+| Run A run | `dataset-dff72c2c-111b-40c0-9bb9-3b3d14a44007-1798560544417` |
+| Times, settings and SHA-256 of input and export | [meta.json](evidence/run_a/meta.json) |
+
+## What it cannot do
+
+- It shows that an answer was **preserved**, not that it was **true**. If your original was wrong, Unflip keeps it wrong.
+- "Changed" does not mean "wrong". Sometimes the new answer is better, so you can accept it.
+- Meaning in free text depends on two AI models. Both can be wrong.
+- An export without your original answers needs the original file too.
+- It does not handle preference pairs or images.
+- Our test rows are made up by a script. The store questions ask about an invented shop, so the model could not know the policy without
+  reading the answer it was given. Your data may drift more or less.
+- The public examples from other people are not a fair sample.
+
+## Credits
+
+Adaption (Adaptive Data, hosted models, Python SDK), FastAPI, SQLAlchemy, Polars, RE2, Pydantic, Postgres, React, Vite, Tailwind CSS,
+Motion, driver.js, Playwright, axe-core, Hypothesis and pytest. The audit is by Padmini Matam. We link to other people's work and copy none of their data.
+Built between 1 and 31 December 2026 with Claude Code.
