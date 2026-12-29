@@ -14,6 +14,13 @@ We ran 300 rows through it with default settings, and **106 answers changed**:
 Adaption's own quality score went **up** on that run, from 7.0 to 8.1. A better style score cannot show that an answer flipped.
 [Counts](evidence/run_a/drift.json) · [raw export](evidence/run_a/export.jsonl) · [score](evidence/run_a/evaluation.json)
 
+**Telling it not to change them did not fix it.** We ran the same 300 rows again with written rules: never change a label, verdict,
+number or link. **104 answers changed.** Labels were again perfect and wrong invoice verdicts fell to 4, but every policy link was lost
+again, and 84 of the 100 policy answers came back as the question, reworded. This time Adaption's score went down, from 7.0 to 6.4.
+[Counts](evidence/run_b/drift.json) · [raw export](evidence/run_b/export.jsonl) · [score](evidence/run_b/evaluation.json)
+
+This is one run of each on data we made up. Your data may do better or worse.
+
 Unflip compares every new answer with your original, repairs what changed, and gives you a clean file that anyone can check again.
 
 ## Look at it in 60 seconds
@@ -53,6 +60,7 @@ average score over a sample. Unflip gives a result for every row, compared with 
 | What we measured | Result | File |
 |---|---|---|
 | Answers changed, default settings | 106 of 300 | [run A](evidence/run_a/drift.json) |
+| Answers changed, with rules against it | 104 of 300 | [run B](evidence/run_b/drift.json) |
 | Planted changes missed, first blind test | 22 of 300 | [set 1](evidence/heldout_code_only.json) |
 | Planted changes missed, second blind test, after fixing what the first one showed | 2 of 300 | [set 2](evidence/heldout2_code_only.json) |
 | Honest rewrites wrongly flagged | 0 of 300 in both | same files |
@@ -77,6 +85,8 @@ Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTIO
 |---|---|
 | Run A dataset | `dff72c2c-111b-40c0-9bb9-3b3d14a44007` |
 | Run A run | `dataset-dff72c2c-111b-40c0-9bb9-3b3d14a44007-1798560544417` |
+| Run B dataset | `72437941-6960-4375-8bce-c60048294638` |
+| Run B run | `dataset-72437941-6960-4375-8bce-c60048294638-1798563614071` |
 | Times, settings and SHA-256 of input and export | [meta.json](evidence/run_a/meta.json) |
 
 ## What it cannot do

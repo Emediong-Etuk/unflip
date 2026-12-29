@@ -63,6 +63,14 @@ visible too: more honest rows now need a closer look.
 In run A, 13 rows were repaired. We read all of them. Row 189 has the right number of days and the right link, but it still says "I don't
 know which specific store you purchased the printer from". Code and both judges passed it. We left it in the published result.
 
+In run B, row u0271 has the right verdict and total, but they sit inside what looks like internal notes comparing four draft answers.
+Unflip compares the verdict and the total, so it keeps this row. It does not check that an answer still has its three-line format.
+
+## Run B, checked two ways
+
+Unflip and the separate script `bench/count_drift.py` both found 104 changed rows: 4 invoices and all 100 policy answers. We read every
+invoice that changed. In all four, our arithmetic shows the original was right.
+
 ## Not tested yet
 
 - The public server. The smoke test runs after each deployment.
