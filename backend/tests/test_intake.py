@@ -116,3 +116,8 @@ def test_rows_that_did_not_come_back():
     back = [{"prompt": "p1", "completion": "a", "enhanced_completion": "x"}, {"prompt": "p2", "completion": "b", "enhanced_completion": "y"}]
     assert missing_rows(back, analyse(back), original, analyse_original(original)) == {
         "original_rows": 5, "returned_rows": 2, "exact_duplicate_removed": 2, "missing_no_duplicate_found": 1}
+
+
+def test_a_file_that_another_tool_rewrote():
+    rows = [{"question": f"q{i}", "answer": f"a{i}", "new_answer": f"A{i}"} for i in range(4)]
+    assert analyse(rows) == {"adapted": "new_answer", "answer": "answer", "prompt": "question", "id": None}

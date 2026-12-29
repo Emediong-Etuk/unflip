@@ -203,7 +203,7 @@ def accept(s, run, rows, original=None, answer_column=None, original_column=None
         run.state, run.pending = "needs_input", {"rows": rows, "original": None}
         if str(e) == "no_adapted":
             raise BadFile("This file has no new answers in it. Unflip needs the file you downloaded after an Adaptive Data run, "
-                          "which has a column called enhanced_completion.")
+                          "which has a column called enhanced_completion. If another tool rewrote your answers, name that column new_answer.")
         set_info(run, ask={"type": "original", "text": "This export does not include your original answers, so there is nothing to compare with. "
                                                        "Add the file you uploaded to Adaption."})
 

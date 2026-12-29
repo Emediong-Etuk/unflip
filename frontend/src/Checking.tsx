@@ -18,7 +18,7 @@ export const Tiles = memo(function Tiles({ tiles }: { tiles: string }) {
 });
 
 const HEADING: Record<string, string> = {
-  adapting: "Adaption is writing new answers", uploaded: "Reading your rows", checking: "Checking every row", judging: "Two judges are reading the unclear rows", repairing: "Putting answers back",
+  adapting: "Adaption is writing new answers", uploaded: "Reading your rows", checking: "Checking every row", judging: "Agents are reading the unclear rows", repairing: "Putting answers back",
 };
 
 export default function Checking({ run, events }: { run: RunT; events: EventT[] }) {
