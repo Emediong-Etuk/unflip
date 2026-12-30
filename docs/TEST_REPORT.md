@@ -140,6 +140,22 @@ The numbers above are from its second version. We then gave it a third verdict: 
 - **The investigator did well.** Among others it found 20% that became 22 to 23%, "most" that became all, and an age of 143 that became 144. Both judges had missed the first two.
 - Both faults came from real, long answers. Our short made-up rows had not shown them.
 
+### The third try, after both fixes
+
+[Every row and every vote](../evidence/run_c/unflip.json). 41 minutes, 693 agent calls. This is the second example on the site.
+
+| | First | Second | **Third** |
+|---|---|---|---|
+| Maths answers repaired, of 100 | 93 | 0 | **94**, each with its own last line back |
+| Reading answers kept or repaired, of 100 | 61 | 62 | **78** |
+| Reading answers where the original went back | 29 | 17 | **13** |
+| Reading answers for a person | 10 | 21 | **9** |
+| Rows the investigator flagged, of those it read | 19 of 56 | 12 of 95 | **6 of 55** |
+
+- The same 20 bank labels changed each time, and the originals went back.
+- **Two tries before this one were worse, and we changed the program after seeing them.** So these rows are not a blind test.
+- The agents do not say the same thing each time. The rows that code cannot settle can end differently in the next run.
+
 ## Many people at once
 
 20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.

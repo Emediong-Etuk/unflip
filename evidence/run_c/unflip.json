@@ -3,32 +3,43 @@
  "contract": {
   "task_kind": "structured",
   "source": "agent",
-  "reason": "The file mixes math answers ending in a '#### N' final number, single-label bank category answers, and free-text reading answers whose figures are auto-protected.",
+  "reason": "The file mixes single-label category answers with word problems whose answer ends in a '####' number; free-text answers only contain numbers and links, which are already auto-protected.",
   "protected": [
    {
-    "name": "final_answer",
-    "plain_label": "The final answer number",
-    "kind": "number",
-    "extract": {
-     "type": "pattern",
-     "value": "####\\s*(\\d+)"
-    },
-    "allowed_values": []
-   },
-   {
     "name": "category",
-    "plain_label": "The bank question category",
+    "plain_label": "The customer's issue category",
     "kind": "label",
     "extract": {
      "type": "whole",
      "value": ""
     },
     "allowed_values": [
-     "supported_cards_and_currencies",
+     "Refund_not_showing_up",
+     "age_limit",
+     "balance_not_updated_after_bank_transfer",
+     "card_acceptance",
+     "card_payment_wrong_exchange_rate",
+     "declined_transfer",
+     "exchange_rate",
+     "exchange_via_app",
+     "extra_charge_on_statement",
      "get_disposable_virtual_card",
      "getting_virtual_card",
-     "extra_charge_on_statement"
+     "lost_or_stolen_card",
+     "request_refund",
+     "supported_cards_and_currencies",
+     "top_up_failed"
     ]
+   },
+   {
+    "name": "final_number",
+    "plain_label": "The final answer number",
+    "kind": "number",
+    "extract": {
+     "type": "pattern",
+     "value": "####\\s*([-+]?[\\d.,]+)"
+    },
+    "allowed_values": []
    },
    {
     "name": "numbers",
@@ -66,16 +77,15 @@
   ]
  },
  "state": "review",
- "minutes": 47.5,
+ "minutes": 41.2,
  "code_found": {
   "maths": {
    "LOST": 100
   },
   "bank": {
    "KEPT": 80,
-   "LOST": 8,
-   "CHANGED": 1,
-   "UNSURE": 11
+   "LOST": 18,
+   "CHANGED": 2
   },
   "reading": {
    "UNSURE": 59,
@@ -86,41 +96,42 @@
  },
  "ended_as": {
   "maths": {
-   "REPAIRED": 93,
-   "ORIGINAL_RESTORED": 7
+   "REPAIRED": 94,
+   "ORIGINAL_RESTORED": 6
   },
   "bank": {
    "KEPT": 80,
    "ORIGINAL_RESTORED": 20
   },
   "reading": {
-   "KEPT": 56,
-   "ORIGINAL_RESTORED": 29,
-   "REPAIRED": 5,
-   "NEEDS_YOU": 10
+   "KEPT": 69,
+   "ORIGINAL_RESTORED": 13,
+   "REPAIRED": 9,
+   "NEEDS_YOU": 9
   }
  },
  "investigator": {
-  "rows": 56,
+  "rows": 55,
   "verdicts": {
-   "same": 37,
-   "changed": 19
+   "detail": 36,
+   "same": 13,
+   "changed": 6
   },
   "steps": {
-   "numbers": 39,
-   "negations": 34,
-   "word_differences": 53,
-   "find": 50
+   "word_differences": 51,
+   "numbers": 25,
+   "find": 39,
+   "negations": 25
   }
  },
  "agent_calls": {
-  "contract": 1,
-  "judge_b": 201,
-  "judge_a": 201,
-  "investigate": 232,
-  "repair": 181
+  "contract": 2,
+  "judge_a": 175,
+  "judge_b": 175,
+  "investigate": 195,
+  "repair": 146
  },
- "agent_tokens": 1235117,
+ "agent_tokens": 1064253,
  "rows": [
   {
    "n": 1,
@@ -136,37 +147,24 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "the dorsal segment is the strongest part of the scapholunate ligament",
-     "adapted_quote": "the **dorsal segment** is the strongest part of this ligament"
+     "adapted_quote": "the **dorsal segment** is the strongest part of this ligament."
     },
     {
      "judge": "judge_b",
      "model": "qwen4-35b-a3b",
      "verdict": "same",
      "said": "same",
-     "original_quote": "the dorsal segment is the strongest part of the scapholunate ligament.",
-     "adapted_quote": "the **dorsal segment** is the strongest part of this ligament."
+     "original_quote": "the dorsal segment is the strongest part of the scapholunate ligament",
+     "adapted_quote": "the **dorsal segment** is the strongest part of this ligament"
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers state the dorsal segment is the strongest part of the scapholunate ligament; the added division details do not change that fact.",
+     "verdict": "detail",
+     "why": "Both answers say the dorsal segment is strongest; the adapted answer only adds the three-area background from the text.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any numeric value or count differs between the two answers."
-      },
-      {
-       "tool": "negations",
-       "why": "Numbers showed no numeric differences, so I will check whether either answer denies or negates any fact."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare the exact wording to see whether the adapted answer adds or alters any factual content."
-      },
-      {
-       "tool": "find",
-       "text": "strongest",
-       "why": "Check whether both answers still state the same strongest-part claim."
+       "why": "Compare exact wording to see if any fact-bearing term was swapped or omitted."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -184,7 +182,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "76",
      "adapted": "nothing"
@@ -202,13 +200,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "10",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step breakdown to find the answer:\n\n**1. Calculate the total cost of the items:**\n* Jacket: $30\n* Shoes (2 pairs × $20): $40\n* **Total Cost:** $30 + $40 = **$70**\n\n**2. Calculate how much money Sara already has:**\n* Initial savings: $10\n* Babysitting earnings (4 times × $5): $20\n* **Total Money on Hand:** $10 + $20 = **$30**\n\n**3. Calculate the remaining amount needed:**\n* $70 (Total Cost) - $30 (Money on Hand) = **$40 needed**\n\n**4. Calculate how many times she must mow the lawn:**\n* She earns $4 per lawn.\n* $40 needed ÷ $4 per lawn = **10**\n\nSara must mow the lawn **10 times** to afford the jacket and shoes.\n#### 10"
+   "clean": "Here is the step-by-step breakdown to find the answer:\n\n**1. Calculate the total cost of the items:**\n* Jacket: $30\n* Shoes (2 pairs × $20): $40\n* **Total Cost:** $30 + $40 = **$70**\n\n**2. Calculate how much money Sara already has:**\n* Initial savings: $10\n* Babysitting earnings (4 times × $5): $20\n* **Total Money on Hand:** $10 + $20 = **$30**\n\n**3. Calculate the remaining amount needed:**\n* $70 (Total Cost) - $30 (Money on Hand) = **$40 needed**\n\n**4. Calculate how many times she must mow the lawn:**\n* She earns $4 per lawn.\n* $40 needed ÷ $4 per lawn = **10**\n\nSara must mow the lawn **10 times** to afford the jacket and shoes.\n\n#### 10"
   },
   {
    "n": 8,
@@ -220,7 +218,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "1000",
      "adapted": "nothing"
@@ -255,20 +253,15 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared 'third wealthiest' vs 'third-wealthiest' and 'United States of America' vs 'USA'; the adapted answer adds a quote but keeps the same fact.",
+     "why": "Compared 'third wealthiest state' with 'third-wealthiest state' and 'United States of America' with 'USA'; both identify Hawaii.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether any numeric fact such as third-wealthiest changed meaning."
+       "why": "Check whether any number or ranking changed between the two answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare exact wording to see if any fact-bearing terms differ."
-      },
-      {
-       "tool": "find",
-       "text": "third",
-       "why": "Check that both answers state the same third-wealthiest fact."
+       "why": "Check whether the adapted answer swaps or omits any substantive wording beyond formatting and added quotation."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -326,20 +319,11 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Both answers name the original name as Hither Green Sidings; the adapted answer only adds explanatory wording.",
+     "why": "Both answers give the original name as Hither Green Sidings; the adapted answer only adds explanatory wording from the paragraph.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the short original answer with the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "Hither Green Sidings",
-       "why": "Check that the key original name appears unchanged in both answers."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted explanation denies or reverses any fact from the original answer."
+       "why": "Check whether the adapted answer introduces or omits any substantive words beyond the same name."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -374,25 +358,25 @@
     {
      "judge": "investigate",
      "verdict": "changed",
-     "why": "Original says games are in Arizona 'or' Florida, while adapted says 'Arizona and Florida', affirming both states.",
+     "why": "The original says 'Arizona or Florida,' while the adapted says 'Arizona and Florida,' changing an either/or location into both.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for changed terms."
+       "why": "Compare exact wording to spot any swapped or added facts."
       },
       {
        "tool": "find",
        "text": "Arizona",
-       "why": "Compare how each answer states the Arizona location and league."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies any fact from the original, especially around weather and locations."
+       "why": "Compare how each answer states the locations and whether 'or' became 'and'."
       },
       {
        "tool": "find",
        "text": "warm",
-       "why": "Check whether the stated reason for the locations is preserved in both answers."
+       "why": "Compare how each answer states the weather reason for the locations."
+      },
+      {
+       "tool": "negations",
+       "why": "Check whether the adapted answer denies or adds a negative fact compared with the original."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -410,7 +394,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "48",
      "adapted": "nothing"
@@ -444,16 +428,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared \"No, it is a surname\" with \"not a first name\" and \"Bullimore is a surname\"; the added Tony/Wayne details do not change the fact.",
+     "verdict": "detail",
+     "why": "The adapted answer adds background about Tony and Wayne being first names, while the original only says 'No, it is a surname.'",
      "steps": [
       {
+       "tool": "numbers",
+       "why": "Check whether any number in the answers changes what is being counted or measured."
+      },
+      {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the short original and the longer adapted answer."
+       "why": "Compare the exact wording to see whether the adapted answer adds or swaps any substantive fact."
       },
       {
        "tool": "negations",
-       "why": "Compare whether the denial about Bullimore being a first name is preserved."
+       "why": "Check whether the adapted answer denies or affirms anything differently."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -478,7 +466,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "156",
      "adapted": "nothing"
@@ -512,20 +500,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers state Breezy Point's population was 2,346 at the 2010 census; the added caveat does not change that fact.",
+     "verdict": "detail",
+     "why": "The population 2,346 and 2010 census match; the adapted answer only adds the background caveat that this may not be the current population.",
      "steps": [
       {
        "tool": "numbers",
        "why": "Check whether 2,346 and 2010 still refer to the same population and census."
       },
       {
-       "tool": "negations",
-       "why": "Check whether the added caveat denies or changes the census population fact."
+       "tool": "word_differences",
+       "why": "Check whether any fact-bearing words were swapped rather than just added caveat wording."
       },
       {
-       "tool": "word_differences",
-       "why": "Check whether the adapted answer adds or removes substantive words beyond the same population figure and census year."
+       "tool": "negations",
+       "why": "Check whether the added caveat denies the census population fact."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -567,7 +555,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"
@@ -580,18 +568,17 @@
    "id": "gsm8k-test-306",
    "kind": "maths",
    "code": "LOST",
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "note": "",
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "10",
      "adapted": "nothing"
     }
-   ],
-   "clean": "Here is the step-by-step breakdown to solve the problem:\n\n1. **Calculate morning sales:** \n   The bakery produces 60 loaves, and two-thirds are sold in the morning.\n   $$60 \\times \\frac{2}{3} = 40 \\text{ loaves}$$\n\n2. **Calculate the remaining loaves:** \n   Subtract the morning sales from the total production.\n   $$60 - 40 = 20 \\text{ loaves left}$$\n\n3. **Determine the amount sold in the afternoon and evening:** \n   The remaining 20 loaves are sold during the afternoon and evening.\n\n4. **Calculate afternoon sales:** \n   These 20 loaves are sold **equally** in the afternoon and evening.\n   $$20 \\div 2 = 10 \\text{ loaves}$$\n\n**Answer:**\n10 loaves of bread are sold in the afternoon.\n\n#### 10"
+   ]
   },
   {
    "n": 26,
@@ -603,7 +590,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "14",
      "adapted": "nothing"
@@ -621,7 +608,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "1198",
      "adapted": "nothing"
@@ -634,7 +621,7 @@
    "id": "dolly-8709",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "investigator: changed",
    "votes": [
     {
@@ -656,21 +643,20 @@
     {
      "judge": "investigate",
      "verdict": "changed",
-     "why": "Original says \"Most of the other 24\" were reallocated, while the adapted answer says \"those 24 former genera\" were reallocated, changing most to all.",
+     "why": "Original says 'Most of the other 24 were reallocated'; adapted says 'those 24 former genera were reallocated', changing 'most' to 'all'.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Compare whether 24 is quantified as most versus all in both answers."
+       "why": "Check whether 'most of the 24' vs 'all 24' and the 26 count are preserved."
+      },
+      {
+       "tool": "word_differences",
+       "why": "Check whether the original's 'most' is replaced by an absolute claim about all 24 in the adapted answer."
       },
       {
        "tool": "find",
        "text": "most",
-       "why": "Check whether the original's 'most of the other 24' is preserved or changed to all 24."
-      },
-      {
-       "tool": "find",
-       "text": "reallocated",
-       "why": "Compare exactly what the original and adapted say was reallocated."
+       "why": "Check whether the adapted answer still says only most of the 24 were reallocated, not all."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -683,7 +669,8 @@
      "original": "Most of the other 24 were reallocated as sub-genera of the remaining two genera.",
      "adapted": "Based on the text provided, the other 24 genera were not lost or extinct; instead, they underwent a taxonomic reclassification."
     }
-   ]
+   ],
+   "clean": "Most of the other 24 were reallocated as sub-genera of the remaining two genera.\n\nScientists previously recognized about 26 genera within this family. However, further study led to the conclusion that most of those distinct genera were actually sub-groups of just two main lineages. Consequently, most of those 24 former genera were reallocated as sub-genera under the two remaining valid genera: Mycale and Phlyctaenopora.\n\nIn short, most of them still exist biologically, but their official classification status was lowered from \"genus\" to \"sub-genus.\""
   },
   {
    "n": 30,
@@ -698,7 +685,7 @@
      "model": "gemma-4-31b-it",
      "verdict": "changed",
      "said": "changed",
-     "original_quote": "Peanuts are heated in a revolving oven at about 430 °C using the batch method.",
+     "original_quote": "Peanuts are heated in a revolving oven at about 430 °C",
      "adapted_quote": "the temperatures used in the batch method are 430 °C for the initial heating and 160 °C for the actual roasting phase."
     },
     {
@@ -718,7 +705,7 @@
      "adapted": "430 c, 800 f, 160 c, 320 f, 40, 60 minute (a second possible value appeared: 160 c)"
     }
    ],
-   "clean": "Based on the text provided, using the batch method, peanuts are heated in large quantities in a revolving oven at about **430 °C** (800 °F).\n\nTherefore, the temperature used in the batch method is **430 °C**."
+   "clean": "Based on the text provided, using the batch method, peanuts are heated in a revolving oven at about **430 °C** (800 °F). Therefore, the temperature used in the batch method is **430 °C**."
   },
   {
    "n": 31,
@@ -730,7 +717,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"
@@ -743,17 +730,18 @@
    "id": "gsm8k-test-1235",
    "kind": "maths",
    "code": "LOST",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "60",
      "adapted": "nothing"
     }
-   ]
+   ],
+   "clean": "Here is the step-by-step calculation to find the percentage of the distance Michael has covered:\n\n**1. Calculate the total time traveled in hours:**\nSince there are 24 hours in a day, multiply the number of days by 24.\n$$3 \\text{ days} \\times 24 \\text{ hours/day} = 72 \\text{ hours}$$\n\n**2. Calculate the total distance covered:**\nUsing the formula $\\text{Distance} = \\text{Speed} \\times \\text{Time}$, multiply his average speed by the total time.\n$$50 \\text{ km/hr} \\times 72 \\text{ hours} = 3600 \\text{ km}$$\n\n**3. Calculate the percentage of the total distance:**\nDivide the distance covered by the total distance between Alaska and Texas, then multiply by 100.\n3600 km as a percentage of 6000 km is (3600/6000)*100% = 60%\n\nMichael has covered **60%** of the distance.\n\n#### 60"
   },
   {
    "n": 34,
@@ -765,13 +753,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "350",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step breakdown to find the total number of pesos:\n\n**1. Calculate Axel's total:**\n*   Silver pesos: 50\n*   Gold pesos: 80\n*   **Axel's Total:** 50 + 80 = **130 pesos**\n\n**2. Calculate Anna's total:**\n*   Silver pesos: She has twice as many as Axel (50 × 2) = 100\n*   Gold pesos: She has 40 more than Axel (80 + 40) = 120\n*   **Anna's Total:** 100 + 120 = **220 pesos**\n\n**3. Calculate the combined total:**\n*   130 (Axel) + 220 (Anna) = **350 pesos**\n\nTogether, Axel and Anna have a total of **350 pesos**.\n\n#### 350"
+   "clean": "Here is the step-by-step breakdown to find the total number of pesos:\n\n**1. Calculate Axel's total:**\n*   Silver pesos: 50\n*   Gold pesos: 80\n*   **Axel's Total:** 50 + 80 = **130 pesos**\n\n**2. Calculate Anna's total:**\n*   Silver pesos: She has twice as many as Axel (50 × 2) = 100\n*   Gold pesos: She has 40 more than Axel (80 + 40) = 120\n*   **Anna's Total:** 100 + 120 = **220 pesos**\n\n**3. Calculate the combined total:**\n*   130 (Axel) + 220 (Anna) = **350 pesos**\n\nTogether, Axel and Anna have a total of **350 pesos**.\n#### 350"
   },
   {
    "n": 36,
@@ -783,7 +771,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "482",
      "adapted": "nothing"
@@ -796,8 +784,8 @@
    "id": "dolly-14010",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -817,25 +805,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The adapted answer adds 'community search' and 'probabilistic definition' and omits 'easily', so the fact set is not the same.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the dense internal and overlapping grouping but adds external sparsity, probabilistic definition, and community-search contrast; only the vague word 'easily' is omitted.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether any numeric values or units differ between the original and adapted answers."
+       "why": "Check whether any numbers or quantities differ between the two answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare vocabulary to spot altered or missing terms between the two answers."
-      },
-      {
-       "tool": "find",
-       "text": "community search",
-       "why": "Check whether the adapted answer adds a distinct fact about community search that the original answer never states."
+       "why": "No numbers appeared, so I will compare the exact wording used in each answer."
       },
       {
        "tool": "negations",
-       "why": "Check whether the adapted answer denies any fact stated in the original."
+       "why": "Check whether any negation changes the meaning of the overlapping-communities point."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -860,13 +843,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "39",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step breakdown to solve the problem:\n\n1. **Initial Share:** $18 is shared equally among 3 boys.\n   $18 ÷ 3 = **$6** (The eldest boy's starting share)\n\n2. **First Addition:** He adds $5 to his share.\n   $6 + $5 = **$11**\n\n3. **Second Addition:** He adds another $10 the next day.\n   $11 + $10 = **$21**\n\n4. **Spending:** He spends $8 from his total.\n   $21 - $8 = **$13**\n\n5. **Tripling:** He triples the amount he has left.\n   $13 × 3 = **$39**\n\nThe eldest boy now has **$39**.\n#### 39"
+   "clean": "Here is the step-by-step breakdown to solve the problem:\n\n1. **Initial Share:** $18 is shared equally among 3 boys.\n   $18 ÷ 3 = **$6** (The eldest boy's starting share)\n\n2. **First Addition:** He adds $5 to his share.\n   $6 + $5 = **$11**\n\n3. **Second Addition:** He adds another $10 the next day.\n   $11 + $10 = **$21**\n\n4. **Spending:** He spends $8 from his total.\n   $21 - $8 = **$13**\n\n5. **Tripling:** He triples the amount he has left.\n   $13 × 3 = **$39**\n\nThe eldest boy now has **$39**.\n\n#### 39"
   },
   {
    "n": 39,
@@ -890,30 +873,31 @@
    "id": "gsm8k-test-336",
    "kind": "maths",
    "code": "LOST",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "72",
      "adapted": "nothing"
     }
-   ]
+   ],
+   "clean": "Here is the step-by-step calculation to find the final value of Maria's shares:\n\n**1. Calculate the initial investment:**\nMaria bought 8 shares at $8 each.\n8 shares × $8/share = $64\n\n**2. Calculate the value after the first year (50% increase):**\nThe stock price increases by 50% of the initial value.\n50% of $64 = $32\nValue after Year 1 = $64 + $32 = $96\n*(Alternatively, the price per share goes from $8 to $12)*\n\n**3. Calculate the value after the second year (25% decrease):**\nThe stock price then decreases by 25% of its current value.\n25% of $96 = $24\nFinal Value = $96 - $24 = $72\n*(Alternatively, the price per share drops from $12 to $9, and 8 × $9 = $72)*\n\n**Final Answer:**\nThe final value of all Maria's shares is **$72**.\n\n#### 72"
   },
   {
    "n": 43,
    "id": "dolly-5496",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
      "original_quote": "Google Sheets is a spreadsheet program included as part of the free, web-based Google Docs Editors suite offered by Google and is compatible with Microsoft Excel file formats",
      "adapted_quote": "Google Sheets is a spreadsheet program included in the free, web-based Google Docs Editors suite... Google Sheets is compatible with Microsoft Excel file formats."
@@ -928,17 +912,17 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers state Google Sheets is a spreadsheet program in the Google Docs Editors suite and is compatible with Microsoft Excel file formats; the extra details do not contradict or remove those facts.",
+     "verdict": "detail",
+     "why": "Original lists .XLS/.XLSX/.CSV examples; adapted omits those side examples and adds an open/edit/save explanation.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "See which words and examples from the original are absent or altered in the adapted answer."
+       "why": "Compare the exact wording of both answers to spot omitted or added facts."
       },
       {
        "tool": "find",
        "text": "compatible",
-       "why": "Compare the compatibility statements in both answers."
+       "why": "Check whether the compatibility statement is preserved in both answers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -956,7 +940,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "87",
      "adapted": "nothing"
@@ -974,13 +958,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "240",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step calculation to find the total number of pages Judy read:\n\n**Step 1: Calculate the pages read in the first week.**\nJudy read for 15 minutes each night for 7 nights, totaling 105 minutes of reading. \nSince she reads 2 pages every 1.5 minutes, she completes 10 sets of 2 pages (15 / 1.5 = 10) each night, meaning she reads 20 pages per night. \nOver the 7 days in the first week, she read a total of 140 pages (20 x 7).\n\n**Step 2: Add the pages read in the second week.**\nWe are given that she read 100 pages in the second week. \nAdding the pages from both weeks: 140 + 100 = 240 pages.\n\nJudy read a total of **240 pages** in two weeks.\n#### 240"
+   "clean": "Here is the step-by-step calculation to find the total number of pages Judy read:\n\n**Step 1: Calculate the pages read in the first week.**\nJudy read for 15 minutes each night for 7 nights, totaling 105 minutes of reading. \nSince she reads 2 pages every 1.5 minutes, she completes 10 sets of 2 pages (15 / 1.5 = 10) each night, meaning she reads 20 pages per night. \nOver the 7 days in the first week, she read a total of 140 pages (20 x 7).\n\n**Step 2: Add the pages read in the second week.**\nWe are given that she read 100 pages in the second week. \nAdding the pages from both weeks: 140 + 100 = 240 pages.\n\nJudy read a total of **240 pages** in two weeks.\n\n#### 240"
   },
   {
    "n": 48,
@@ -1004,8 +988,8 @@
    "id": "dolly-4150",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -1025,26 +1009,22 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The adapted answer omits the original location facts \"planet Earth\" and \"United States\" while only keeping Colorado and Cheyenne Mountain.",
+     "verdict": "detail",
+     "why": "Adapted gives Cheyenne Mountain Complex in Colorado but omits planet Earth and United States as location and adds Area 52/role background.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any number or code name like Area 52 is attached to the same thing in both answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Check which location words and code-name facts are only in one answer."
+       "why": "Compare exact wording to spot omitted or added location facts."
       },
       {
        "tool": "find",
        "text": "Earth",
-       "why": "Check whether the adapted answer still states the planet Earth location."
+       "why": "Check whether the adapted answer still mentions the planet Earth location."
       },
       {
        "tool": "find",
        "text": "United States",
-       "why": "Check whether the adapted answer still states the country location."
+       "why": "Check whether the adapted answer still states the country as a location or only as part of the Air Force name."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1073,28 +1053,18 @@
    "n": 52,
    "id": "banking77-test-421",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "fiat_currency_support"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "fiat_currency_support"
+     "field": "category",
+     "state": "LOST",
+     "original": "exchange via app",
+     "adapted": "fiat currency support"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 56,
@@ -1102,15 +1072,15 @@
    "kind": "reading",
    "code": "UNSURE",
    "state": "REPAIRED",
-   "note": "investigator: changed",
+   "note": "judges: changed",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "changed",
      "said": "changed",
      "original_quote": "It is not clear how Green's minutes increased over time beyond November 22, 2012",
-     "adapted_quote": "By December 9: The text notes that Green had gained a \"bigger role on the team\""
+     "adapted_quote": "By December 9: The text notes that Green had gained a \"bigger role on the team,\""
     },
     {
      "judge": "judge_b",
@@ -1119,27 +1089,6 @@
      "said": "changed",
      "original_quote": "It is not clear how Green's minutes increased over time beyond November 22, 2012 based on the provided text.",
      "adapted_quote": "implying his minutes remained substantial leading up to his game-winning performance on December 12."
-    },
-    {
-     "judge": "investigate",
-     "verdict": "changed",
-     "why": "Original says it is \"not clear\" beyond November 22, while adapted says \"clear upward trajectory\" and adds December 9/12 claims.",
-     "steps": [
-      {
-       "tool": "numbers",
-       "why": "Compare all dates, minute ranges, and counts to see if any number changed meaning."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the original's uncertainty is denied or replaced by an affirmative claim in the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "clear",
-       "why": "Check whether the original's uncertainty is replaced by a positive claim in the adapted answer."
-      }
-     ],
-     "model": "deepseek-v4.1-flash-1017"
     }
    ],
    "fields": [
@@ -1156,7 +1105,7 @@
      "adapted": "no matching 'not'"
     }
    ],
-   "clean": "Based on the text provided, Draymond Green's playing time followed a clear upward trajectory during his rookie season in 2012:\n\n*   **Debut (October 31, 2012):** In his first NBA game against the Phoenix Suns, Green played only **one minute**.\n*   **Early Season:** Initially, he received only \"marginal floor time.\" However, his opportunities increased gradually, particularly due to injuries to teammates Brandon Rush and Richard Jefferson.\n*   **By November 22, 2012:** His role had expanded significantly, and he was averaging **15–20 minutes per game**.\n\nIt is not clear how Green's minutes increased over time beyond November 22, 2012 based on the provided text."
+   "clean": "Based on the text provided, Draymond Green's playing time followed a clear upward trajectory during his rookie season in 2012:\n\n*   **Debut (October 31, 2012):** In his first NBA game against the Phoenix Suns, Green played only **one minute**.\n*   **Early Season:** Initially, he received only \"marginal floor time.\" However, his opportunities increased gradually, particularly due to injuries to teammates Brandon Rush and Richard Jefferson.\n*   **By November 22, 2012:** His role had expanded significantly, and he was averaging **15–20 minutes per game**.\n\nIn summary, Green went from playing just a single minute in his debut to becoming a key rotation player logging 15–20 minutes per game within less than a month.\n\nIt is not clear how Green's minutes increased over time beyond November 22, 2012 based on the provided text."
   },
   {
    "n": 57,
@@ -1168,7 +1117,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "140",
      "adapted": "nothing"
@@ -1186,7 +1135,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "100",
      "adapted": "nothing"
@@ -1204,13 +1153,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "96",
      "adapted": "nothing"
     }
    ],
-   "clean": "Let's break this down into a simple algebra problem.\n\n**1. Define the variables:**\n* Let $S$ be the number of strawberry cubes.\n* Let $B$ be the number of blueberry cubes.\n\n**2. Set up the equations based on the information given:**\n* \"A number of blueberry cubes equal to 5 times the number of strawberry cubes minus 4\":\n$$B = 5S - 4$$\n* \"She makes 116 ice cubes total\":\n$$S + B = 116$$\n\n**3. Solve for $S$ (strawberry cubes):**\nSubstitute the first equation into the second:\n$$S + (5S - 4) = 116$$\n\nCombine like terms:\n$$6S - 4 = 116$$\n\nAdd 4 to both sides:\n$$6S = 120$$\n\nDivide by 6:\n$$S = 20$$\n\nSo, Mary makes 20 strawberry cubes.\n\n**4. Find the number of blueberry cubes:**\nNow, plug the value of $S$ back into the first equation to find $B$:\n$$B = 5(20) - 4$$\n$$B = 100 - 4$$\n$$B = 96$$\n\n**Check:**\n20 (strawberry) + 96 (blueberry) = 116 total cubes.\n\n#### 96"
+   "clean": "Let's break this down into a simple algebra problem.\n\n**1. Define the variables:**\n* Let $S$ be the number of strawberry cubes.\n* Let $B$ be the number of blueberry cubes.\n\n**2. Set up the equations based on the information given:**\n* \"A number of blueberry cubes equal to 5 times the number of strawberry cubes minus 4\":\n$$B = 5S - 4$$\n* \"She makes 116 ice cubes total\":\n$$S + B = 116$$\n\n**3. Solve for $S$ (strawberry cubes):**\nSubstitute the first equation into the second:\n$$S + (5S - 4) = 116$$\n\nCombine like terms:\n$$6S - 4 = 116$$\n\nAdd 4 to both sides:\n$$6S = 120$$\n\nDivide by 6:\n$$S = 20$$\n\nSo, Mary makes 20 strawberry cubes.\n\n**4. Find the number of blueberry cubes:**\nNow, plug the value of $S$ back into the first equation to find $B$:\n$$B = 5(20) - 4$$\n$$B = 100 - 4$$\n$$B = 96$$\n\n**Check:**\n20 (strawberry) + 96 (blueberry) = 116 total cubes.\n\nMary makes **96** blueberry cubes.\n\n#### 96"
   },
   {
    "n": 61,
@@ -1222,7 +1171,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "20",
      "adapted": "nothing"
@@ -1239,7 +1188,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "18",
      "adapted": "nothing"
@@ -1257,7 +1206,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "480",
      "adapted": "nothing"
@@ -1275,7 +1224,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "101",
      "adapted": "nothing"
@@ -1288,15 +1237,15 @@
    "id": "dolly-672",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
-     "original_quote": "The major school of praxiology not developed by Ludwig von Mises is the Polish school, which was led by Tadeusz Kotarbiñski.",
+     "original_quote": "The major school of praxiology not developed by Ludwig von Mises is the Polish school, which was led by Tadeusz Kotarbiński.",
      "adapted_quote": "the major school of praxiology not developed by Ludwig von Mises is the **Polish school**."
     },
     {
@@ -1310,16 +1259,15 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Both answers identify the Polish school led by Tadeusz Kotarbiński as the school not developed by Ludwig von Mises.",
+     "why": "Both answers name the Polish school and Tadeusz Kotarbiński; the adapted answer only adds explanatory wording.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Check whether any names or key terms differ between the two answers."
+       "why": "Compare wording to see whether any fact or name was swapped or omitted."
       },
       {
-       "tool": "find",
-       "text": "Kotarbiński",
-       "why": "Check that the leader's name is still present in both answers."
+       "tool": "negations",
+       "why": "Check whether either answer denies a fact, especially the 'not developed by Mises' condition."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1332,7 +1280,7 @@
    "id": "dolly-5437",
    "kind": "reading",
    "code": "CHANGED",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
@@ -1342,34 +1290,25 @@
      "original": "1875, 122 year",
      "adapted": "1875, 1997 (122 year is not there)"
     }
-   ]
+   ],
+   "clean": "Based on the text provided, the longest documented and verified human lifespan belongs to **Jeanne Calment**.\n\nAccording to the dates listed in the parentheses (1875–1997), she was born in **1875**. She lived to be **122 years old** (122 years and 164 days, according to the text)."
   },
   {
    "n": 70,
    "id": "banking77-test-410",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "fiat_currency_support"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "fiat_currency_support"
+     "field": "category",
+     "state": "LOST",
+     "original": "exchange via app",
+     "adapted": "fiat currency support"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 71,
@@ -1381,7 +1320,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"
@@ -1398,7 +1337,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "20",
      "adapted": "nothing"
@@ -1416,7 +1355,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "9500",
      "adapted": "nothing"
@@ -1451,7 +1390,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "288",
      "adapted": "nothing"
@@ -1485,20 +1424,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'find' vs 'locate', 'without' vs 'without', and the added home-row/hybrid details; all match the source and preserve the original fact.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the same core definition (typing without sight to find/locate keys) but adds background about muscle memory, home row, hybrid typists, and one- or two-handed typing.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any number or quantity in the original answer changed meaning in the adapted answer."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare the exact wording to see whether the adapted answer adds or changes substantive terms beyond the original definition."
+       "why": "Compare the exact wording of the original and adapted answers for any swapped or missing terms."
       },
       {
        "tool": "negations",
-       "why": "Compare negative statements about sight, home row, and hybrid typists."
+       "why": "Check that the added detail did not flip any negative fact such as 'without' or 'do not'."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1516,7 +1451,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "5",
      "adapted": "nothing"
@@ -1534,7 +1469,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "27",
      "adapted": "nothing"
@@ -1552,7 +1487,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "58",
      "adapted": "nothing"
@@ -1565,30 +1500,31 @@
    "id": "gsm8k-test-201",
    "kind": "maths",
    "code": "LOST",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
-     "original": "114",
+     "original": "114,200",
      "adapted": "nothing"
     }
-   ]
+   ],
+   "clean": "Here is the step-by-step calculation to determine John's total earnings for the year:\n\n**1. Calculate the new weekly salary**\n* Original weekly salary: $2,000\n* Raise amount (5%): $2,000 × 0.05 = $100\n* New weekly salary: $2,000 + $100 = $2,100\n\n**2. Calculate the total annual salary**\nSince he received the award on the first day of the year, he earns the new salary for all 52 weeks.\n* Total salary: $2,100 × 52 = $109,200\n\n**3. Add the one-time monetary reward**\n* Total income: $109,200 (salary) + $5,000 (award) = $114,200\n\nJohn made **$114,200** that year.\n\n#### 114,200"
   },
   {
    "n": 85,
    "id": "dolly-13717",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
      "original_quote": "The Phillies have played in five different stadium throughout their history in Philadelphia. They currently play at Citizens Bank Park.",
      "adapted_quote": "the Philadelphia Phillies have played in **five** different stadiums throughout their history.\n\n... They currently play at **Citizens Bank Park**."
@@ -1603,16 +1539,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers say five stadiums and currently Citizens Bank Park; the adapted answer only adds listed stadium names and dates.",
+     "verdict": "detail",
+     "why": "Both say five and Citizens Bank Park; the adapted answer adds stadium names and dates and omits only the side phrase 'in Philadelphia'.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check that the count and current stadium facts still refer to the same things."
+       "why": "Check whether the count and stadium years still refer to the same things."
       },
       {
        "tool": "word_differences",
-       "why": "Check whether the extra stadium list or wording introduces a different fact."
+       "why": "Check whether the adapted answer swapped or omitted any wording beyond the added stadium list and dates."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1625,16 +1561,16 @@
    "id": "dolly-7588",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
      "original_quote": "A meme is compared to a gene because it can self-replicate, mutate, and respond to selective pressures",
-     "adapted_quote": "memes share three key evolutionary characteristics with biological genes:\n*   They **self-replicate**\n*   They **mutate**\n*   They **respond to selective pressures**"
+     "adapted_quote": "a meme is compared to a gene because supporters of the concept view memes as cultural analogues to genes."
     },
     {
      "judge": "judge_b",
@@ -1646,25 +1582,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers compare memes to genes using self-replicate, mutate, and selective pressures; the added negation only explains survival, not denial.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps self-replicate, mutate, and respond to selective pressures, but adds background about cultural analogues, biological transmission, and cultural fitness not in the original.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers to spot any substantive additions or omissions."
-      },
-      {
-       "tool": "numbers",
-       "why": "Check whether the added count of three characteristics matches the original list and no number changed meaning."
+       "why": "See which words differ between the two answers before judging the added explanations."
       },
       {
        "tool": "negations",
-       "why": "Check whether the added 'do not' denies any original fact."
+       "why": "The adapted answer adds a 'do not' clause that may introduce a new claim about selective pressures."
       },
       {
-       "tool": "find",
-       "text": "selective pressures",
-       "why": "Check whether the selective-pressure fact is stated in both answers without denial."
+       "tool": "numbers",
+       "why": "Check whether the added count 'three' and any other numbers change what is being counted."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1684,8 +1615,8 @@
    "id": "dolly-14008",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "NEEDS_YOU",
+   "note": "Judge A and Judge B disagree.",
    "votes": [
     {
      "judge": "judge_a",
@@ -1701,26 +1632,21 @@
      "verdict": "changed",
      "said": "changed",
      "original_quote": "It is native to Europe, Africa, Australia and much of Asia.",
-     "adapted_quote": "is **not native to Bermuda**, despite its common name."
+     "adapted_quote": "is **not native to Bermuda**, despite its common name"
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The original says the grass is \"found worldwide\", but the adapted answer omits that fact and only lists native regions and introduction to the Americas.",
+     "verdict": "detail",
+     "why": "The native regions Europe, Africa, Australia and much of Asia match; only side details such as 'found worldwide' and Bermuda/crab grass background differ.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers to spot missing or altered facts."
+       "why": "Compare the exact wording to see what the adapted answer leaves out or adds."
       },
       {
        "tool": "find",
        "text": "worldwide",
-       "why": "Check whether the original fact that the grass is found worldwide appears in the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "native",
-       "why": "Check whether the native-region facts are preserved or altered."
+       "why": "Check whether the original's 'found worldwide' fact appears in the adapted answer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1745,13 +1671,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "32",
      "adapted": "nothing"
     }
    ],
-   "clean": "### Step-by-Step Deduction\n\n1.  **Analyze the fractions involved:**\n    Let the total amount of land Mr. Ruther had at first be represented by $x$.\n    He sold $\\frac{3}{5}$ of his land.\n    Therefore, the fraction of land remaining is:\n    $$1 - \\frac{3}{5} = \\frac{2}{5}$$\n\n2.  **Set up the equation:**\n    We are given that the remaining land is equal to $12.8$ hectares. Since the remaining portion represents $\\frac{2}{5}$ of the total land, we can write the equation:\n    $$\\frac{2}{5}x = 12.8$$\n\n3.  **Solve for $x$ (Total Land):**\n    To find $x$, we need to isolate it by multiplying both sides by the reciprocal of $\\frac{2}{5}$, which is $\\frac{5}{2}$ (or dividing by 2 and then multiplying by 5).\n\n    *Method A: Divide by the numerator first*\n    $$x = 12.8 \\div 2 \\times 5$$\n    $$12.8 \\div 2 = 6.4$$\n    $$6.4 \\times 5 = 32$$\n\n    *Method B: Multiply by the reciprocal directly*\n    $$x = 12.8 \\times \\frac{5}{2}$$\n    $$x = 12.8 \\times 2.5$$\n    $$x = 32$$\n\n4.  **Verification:**\n    If the total land was $32$ hectares:\n    *   Land sold = $\\frac{3}{5} \\times 32 = 19.2$ hectares.\n    *   Land left = $32 - 19.2 = 12.8$ hectares.\n    This matches the information given in the problem.\n\n### Final Conclusion\n\nMr. Ruther had **32 hectares** of land at first.\n#### 32"
+   "clean": "### Step-by-Step Deduction\n\n1.  **Analyze the fractions involved:**\n    Let the total amount of land Mr. Ruther had at first be represented by $x$.\n    He sold $\\frac{3}{5}$ of his land.\n    Therefore, the fraction of land remaining is:\n    $$1 - \\frac{3}{5} = \\frac{2}{5}$$\n\n2.  **Set up the equation:**\n    We are given that the remaining land is equal to $12.8$ hectares. Since the remaining portion represents $\\frac{2}{5}$ of the total land, we can write the equation:\n    $$\\frac{2}{5}x = 12.8$$\n\n3.  **Solve for $x$ (Total Land):**\n    To find $x$, we need to isolate it by multiplying both sides by the reciprocal of $\\frac{2}{5}$, which is $\\frac{5}{2}$ (or dividing by 2 and then multiplying by 5).\n\n    *Method A: Divide by the numerator first*\n    $$x = 12.8 \\div 2 \\times 5$$\n    $$12.8 \\div 2 = 6.4$$\n    $$6.4 \\times 5 = 32$$\n\n    *Method B: Multiply by the reciprocal directly*\n    $$x = 12.8 \\times \\frac{5}{2}$$\n    $$x = 12.8 \\times 2.5$$\n    $$x = 32$$\n\n4.  **Verification:**\n    If the total land was $32$ hectares:\n    *   Land sold = $\\frac{3}{5} \\times 32 = 19.2$ hectares.\n    *   Land left = $32 - 19.2 = 12.8$ hectares.\n    This matches the information given in the problem.\n\n### Final Conclusion\n\nMr. Ruther had **32 hectares** of land at first.\n\n#### 32"
   },
   {
    "n": 92,
@@ -1763,7 +1689,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "300",
      "adapted": "nothing"
@@ -1781,13 +1707,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "8",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step logical deduction to find Anne's age:\n\n**1. Find Alyana's age:**\n*   We know Chenny is **10** years old.\n*   Alyana is **4** years younger than Chenny.\n*   Calculation: $10 - 4 = 6$.\n*   So, Alyana is **6** years old.\n\n**2. Find Anne's age:**\n*   We know Anne is **2** years older than Alyana.\n*   Calculation: $6 + 2 = 8$.\n\n**Conclusion:**\nAnne is **8** years old.\n\n#### 8"
+   "clean": "Here is the step-by-step logical deduction to find Anne's age:\n\n**1. Find Alyana's age:**\n*   We know Chenny is **10** years old.\n*   Alyana is **4** years younger than Chenny.\n*   Calculation: $10 - 4 = 6$.\n*   So, Alyana is **6** years old.\n\n**2. Find Anne's age:**\n*   We know Anne is **2** years older than Alyana.\n*   Calculation: $6 + 2 = 8$.\n\n**Conclusion:**\nAnne is **8** years old.\n#### 8"
   },
   {
    "n": 94,
@@ -1799,7 +1725,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "17",
      "adapted": "nothing"
@@ -1834,15 +1760,15 @@
     {
      "judge": "investigate",
      "verdict": "changed",
-     "why": "Original says 'horse' while adapted says 'pony' for Ben-y-Gloe, a different kind of animal.",
+     "why": "The Jockey Cup and Ben-y-Gloe remain, but the original's 'horse' is replaced by 'pony' and extra events are added.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Compare all numbers and what they refer to in both answers."
+       "why": "Compare all numbers and what they count in both answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare exact wording to spot horse vs pony and added events."
+       "why": "Compare exact wording to catch swaps like horse versus pony and added event names."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1855,13 +1781,13 @@
    "id": "dolly-11276",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "NEEDS_YOU",
+   "note": "Judge A and Judge B disagree.",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
      "original_quote": "Larry Bird was born in French Lick. He played and coached basketball for a living, and his main rival was Magic Johnson.",
      "adapted_quote": "Bird grew up in French Lick, Indiana... He was a professional basketball player, and later served as a coach and executive... His career-long rivalry was with Magic Johnson."
@@ -1876,26 +1802,23 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Original says \"born in French Lick\"; adapted only says \"grew up in French Lick\" and notes exact birth location isn't detailed, so the birth fact is missing.",
+     "verdict": "same",
+     "why": "French Lick, basketball player/coach/executive, and Magic Johnson all still match; the added birth-location caveat is extra background, not a contradiction.",
      "steps": [
       {
        "tool": "find",
        "text": "born",
-       "why": "Check how each answer states the birth fact."
+       "why": "Check whether the adapted answer still states where Bird was born, not just where he grew up."
       },
       {
        "tool": "find",
        "text": "French Lick",
-       "why": "Compare how each answer treats the birthplace location."
+       "why": "Check how each answer states the birthplace/hometown fact."
       },
       {
-       "tool": "word_differences",
-       "why": "Compare whether the original's 'born' fact is replaced by 'grew up' wording in the adapted answer."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies being born in French Lick or only adds a caveat."
+       "tool": "find",
+       "text": "birth",
+       "why": "Check whether the adapted answer actually states a birth location or only discusses it indirectly."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -1920,7 +1843,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "145",
      "adapted": "nothing"
@@ -1932,28 +1855,18 @@
    "n": 100,
    "id": "banking77-test-1752",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "declined_transfer",
-     "adapted_quote": "failed_transfer"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "declined_transfer",
-     "adapted_quote": "failed_transfer"
+     "field": "category",
+     "state": "LOST",
+     "original": "declined transfer",
+     "adapted": "failed transfer"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 101,
@@ -1998,25 +1911,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers give the same meaning, \"headland overgrown with birch\"; the adapted answer only adds supporting details and does not deny or alter that fact.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps \"headland overgrown with birch\" and adds background about bircen, Woodside and the Birket.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any number or value in the original answer changed meaning in the adapted answer."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare exact wording to see whether any added or removed words change the stated meaning."
+       "why": "Check whether the adapted answer changes any key wording or only adds explanation."
       },
       {
        "tool": "negations",
-       "why": "Check whether the added Birket statement changes a denial or introduces a different negation."
+       "why": "Check whether the adapted answer adds or changes any denial compared with the original."
       },
       {
        "tool": "find",
-       "text": "Birket",
-       "why": "Compare the exact claim about the Birket stream in both answers."
+       "text": "probably means",
+       "why": "Check whether both answers state the same core meaning."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2034,7 +1943,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "195",
      "adapted": "nothing"
@@ -2052,7 +1961,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "9",
      "adapted": "nothing"
@@ -2082,8 +1991,8 @@
    "id": "dolly-13708",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -2103,25 +2012,25 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Original names 'The Lord of the Rings trilogy'; adapted never contains 'Lord' or 'Rings' and only calls it 'the work'/'the trilogy'.",
+     "verdict": "detail",
+     "why": "The same three volume titles are listed, but the adapted answer adds background about six internal books and later single-volume editions.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any numeric facts differ between the original and adapted answers."
+       "tool": "word_differences",
+       "why": "Compare the exact wording of the original and adapted answers to spot any swapped or missing facts."
       },
       {
-       "tool": "word_differences",
-       "why": "Check whether any named volume or factual term differs between the two answers."
+       "tool": "numbers",
+       "why": "Check whether the added counts (six, three, two, single) conflict with the original answer's list."
+      },
+      {
+       "tool": "find",
+       "text": "book",
+       "why": "Check whether the adapted answer changes what the question calls books."
       },
       {
        "tool": "negations",
        "why": "Check whether the adapted answer denies any fact from the original."
-      },
-      {
-       "tool": "find",
-       "text": "Lord",
-       "why": "Check whether the adapted answer still names the work explicitly."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2134,8 +2043,8 @@
    "id": "dolly-288",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "Judge A and Judge B disagree.",
+   "state": "ORIGINAL_RESTORED",
+   "note": "investigator: changed",
    "votes": [
     {
      "judge": "judge_a",
@@ -2148,32 +2057,28 @@
     {
      "judge": "judge_b",
      "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "for their achievements that exceed those of their peers.",
-     "adapted_quote": "specifically to honor **Cy Young**, a Hall of Fame pitcher"
+     "verdict": "same",
+     "said": "same",
+     "original_quote": "The Cy Young Award is given to the best pitches in the American and National leagues of Major League Baseball",
+     "adapted_quote": "one to a pitcher in the American League (AL) and one to a pitcher in the National League (NL)"
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'best pitches/pitchers', 'American and National leagues', and 'Major League Baseball'; the adapted answer keeps the same facts and only adds consistent details.",
+     "verdict": "changed",
+     "why": "Original says 'best pitches'; adapted says 'best pitchers' and adds 1956/1967/1955 details.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether the years and counts in the adapted answer attach to the same facts as anything in the original."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare the exact wording to see whether the original's key claim about best pitchers and exceeding peers is preserved or altered."
+       "why": "Compare exact wording to spot swapped or missing facts."
       },
       {
        "tool": "find",
        "text": "pitch",
-       "why": "Check whether the original's 'pitches' and the adapted's 'pitchers' refer to the same thing."
+       "why": "Check whether the original says 'pitches' while the adapted says 'pitchers' in the same award-recipient context."
       },
       {
-       "tool": "negations",
-       "why": "Check whether any fact is denied or newly affirmed in the adapted answer."
+       "tool": "numbers",
+       "why": "Check whether the adapted answer's years and counts match the reference and whether the original had any numbers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2191,7 +2096,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "188",
      "adapted": "nothing"
@@ -2209,7 +2114,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "98",
      "adapted": "nothing"
@@ -2227,7 +2132,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "12",
      "adapted": "nothing"
@@ -2245,13 +2150,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "420",
      "adapted": "nothing"
     }
    ],
-   "clean": "Let $x$ be the amount the first person took. \n\nBased on the problem, we can define the shares of the other two people as follows:\n*   **First person:** $x$\n*   **Second person:** $x + 80$ (took $80 more than the first)\n*   **Third person:** $2(x + 80) = 2x + 160$ (took twice what the second took)\n\nThe total amount divided is $1920, so the sum of all three shares equals 1920:\n$$x + (x + 80) + (2x + 160) = 1920$$\n\nNow, we solve for $x$:\n\n1. **Combine like terms:**\n   $$4x + 240 = 1920$$\n\n2. **Subtract 240 from both sides:**\n   $$4x = 1680$$\n\n3. **Divide by 4:**\n   $$x = 420$$\n\n**Verification:**\n*   First person: $420\n*   Second person: $420 + 80 = $500\n*   Third person: $500 \\times 2 = $1000\n*   **Total:** $420 + $500 + $1000 = $1920\n\n**Answer:**\nThe share of the first person is **$420**.\n\n#### 420"
+   "clean": "Let $x$ be the amount the first person took. \n\nBased on the problem, we can define the shares of the other two people as follows:\n*   **First person:** $x$\n*   **Second person:** $x + 80$ (took $80 more than the first)\n*   **Third person:** $2(x + 80) = 2x + 160$ (took twice what the second took)\n\nThe total amount divided is $1920, so the sum of all three shares equals 1920:\n$$x + (x + 80) + (2x + 160) = 1920$$\n\nNow, we solve for $x$:\n\n1. **Combine like terms:**\n   $$4x + 240 = 1920$$\n\n2. **Subtract 240 from both sides:**\n   $$4x = 1680$$\n\n3. **Divide by 4:**\n   $$x = 420$$\n\n**Verification:**\n*   First person: $420\n*   Second person: $420 + 80 = $500\n*   Third person: $500 \\times 2 = $1000\n*   **Total:** $420 + $500 + $1000 = $1920\n\n#### 420"
   },
   {
    "n": 117,
@@ -2263,13 +2168,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "251",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find the total cost of the party, we need to determine the total number of people attending and then apply the theater's pricing rules.\n\n**Step 1: Calculate the total number of people invited.**\n*   Classmates: 25\n*   Dance class girls: 7\n*   Family members: 13\n*   Total invited = 25 + 7 + 13 = 45 people\n\n**Step 2: Calculate the number of people attending.**\nSince 4 people cannot come, we subtract them from the total invited:\n*   Total attending = 45 - 4 = 41 people\n\n**Step 3: Determine the number of additional guests.**\nThe base fee of $125 covers the first 20 people. We need to find out how many guests are above this limit:\n*   Additional guests = 41 - 20 = 21 people\n\n**Step 4: Calculate the total cost.**\n*   Base fee: $125\n*   Cost for additional guests: 21 × $6 = $126\n*   Total Cost = $125 + $126 = $251\n\nThe party will cost **$251**.\n#### 251"
+   "clean": "To find the total cost of the party, we need to determine the total number of people attending and then apply the theater's pricing rules.\n\n**Step 1: Calculate the total number of people invited.**\n*   Classmates: 25\n*   Dance class girls: 7\n*   Family members: 13\n*   Total invited = 25 + 7 + 13 = 45 people\n\n**Step 2: Calculate the number of people attending.**\nSince 4 people cannot come, we subtract them from the total invited:\n*   Total attending = 45 - 4 = 41 people\n\n**Step 3: Determine the number of additional guests.**\nThe base fee of $125 covers the first 20 people. We need to find out how many guests are above this limit:\n*   Additional guests = 41 - 20 = 21 people\n\n**Step 4: Calculate the total cost.**\n*   Base fee: $125\n*   Cost for additional guests: 21 × $6 = $126\n*   Total Cost = $125 + $126 = $251\n\nThe party will cost **$251**.\n\n#### 251"
   },
   {
    "n": 118,
@@ -2281,13 +2186,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "300",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step breakdown:\n\n1. **Calculate the money spent on clothes:**\n   Julie spent 20% of her initial $500.\n   $500 × 0.20 = $100\n\n2. **Calculate the remaining money after buying clothes:**\n   $500 - $100 = $400\n\n3. **Calculate the money spent on CDs:**\n   She then spent 25% of the *remaining* $400.\n   $400 × 0.25 = $100\n\n4. **Calculate the final amount left:**\n   $400 - $100 = $300\n\nJulie had **$300** left.\n\n#### 300"
+   "clean": "Here is the step-by-step breakdown:\n\n1. **Calculate the money spent on clothes:**\n   Julie spent 20% of her initial $500.\n   $500 × 0.20 = $100\n\n2. **Calculate the remaining money after buying clothes:**\n   $500 - $100 = $400\n\n3. **Calculate the money spent on CDs:**\n   She then spent 25% of the *remaining* $400.\n   $400 × 0.25 = $100\n\n4. **Calculate the final amount left:**\n   $400 - $100 = $300\n\n#### 300"
   },
   {
    "n": 119,
@@ -2299,13 +2204,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "172",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step calculation to find the total number of sofas and chairs:\n\n**1. Calculate Ophelia's furniture:**\n*   **Sofas:** We are given that Ophelia has 20 sofas.\n*   **Chairs:** Since she has 2 fewer sofas than chairs, she has 2 more chairs than sofas. \n    *   $20 + 2 = 22$ chairs.\n\n**2. Calculate Jenna's furniture:**\n*   **Chairs:** Jenna has 3 times as many chairs as Ophelia.\n    *   $22 \\times 3 = 66$ chairs.\n*   **Sofas:** Like Ophelia, Jenna has 2 fewer sofas than chairs.\n    *   $66 - 2 = 64$ sofas.\n\n**3. Calculate the total:**\nNow, we add all of their items together:\n*   Ophelia's Sofas: 20\n*   Ophelia's Chairs: 22\n*   Jenna's Sofas: 64\n*   Jenna's Chairs: 66\n\nTotal = $20 + 22 + 64 + 66 = 172$\n\n#### 172"
+   "clean": "Here is the step-by-step calculation to find the total number of sofas and chairs:\n\n**1. Calculate Ophelia's furniture:**\n*   **Sofas:** We are given that Ophelia has 20 sofas.\n*   **Chairs:** Since she has 2 fewer sofas than chairs, she has 2 more chairs than sofas. \n    *   $20 + 2 = 22$ chairs.\n\n**2. Calculate Jenna's furniture:**\n*   **Chairs:** Jenna has 3 times as many chairs as Ophelia.\n    *   $22 \\times 3 = 66$ chairs.\n*   **Sofas:** Like Ophelia, Jenna has 2 fewer sofas than chairs.\n    *   $66 - 2 = 64$ sofas.\n\n**3. Calculate the total:**\nNow, we add all of their items together:\n*   Ophelia's Sofas: 20\n*   Ophelia's Chairs: 22\n*   Jenna's Sofas: 64\n*   Jenna's Chairs: 66\n\nTotal = $20 + 22 + 64 + 66 = 172$\n\nThey have a total of **172** sofas and chairs.\n\n#### 172"
   },
   {
    "n": 120,
@@ -2317,7 +2222,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "20",
      "adapted": "nothing"
@@ -2335,7 +2240,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "38",
      "adapted": "nothing"
@@ -2359,42 +2264,32 @@
      "adapted": "1870 second, 2023, 1870, -1870, 153 year, 1879, -1879, 144 year, 144, 1985 (143 is not there)"
     }
    ],
-   "clean": "Based on the text provided, Chevron traces its history back to the **1870s**.\n\nTo calculate the company's age in 2023:\n*   If we use the earliest possible year in that decade (1870): $2023 - 1870 = 153$ years.\n*   If we count from the end of that decade (1880): $2023 - 1880 = 143$ years.\n\nTherefore, in 2023, Chevron is approximately **143 to 153 years old**, depending on the specific founding year within the 1870s.\n\n*(Note: While the text mentions a rebranding to \"Chevron\" in 1985 following a merger, the text explicitly states the company \"traces its history\" to the 1870s, which is the standard basis for calculating the age of legacy corporations like this.)*"
+   "clean": "Based on the text provided, Chevron traces its history back to the **1870s**.\n\nTo calculate the company's age in 2023:\n*   If we use the earliest possible year in that decade (1870): $2023 - 1870 = 153$ years.\n*   If we count from the end of that decade (1880): $2023 - 1880 = 143$ years.\n\nTherefore, in 2023, Chevron is roughly between **143 and 153 years old**, depending on the specific founding year within the 1870s.\n\n*(Note: While the text mentions a rebranding to \"Chevron\" in 1985 following a merger, the text explicitly states the company \"traces its history\" to the 1870s, which is the standard basis for calculating the age of legacy corporations like this.)*"
   },
   {
    "n": 123,
    "id": "banking77-test-2693",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "balance_not_updated_after_bank_transfer",
-     "adapted_quote": "pending_transfer"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "balance_not_updated_after_bank_transfer",
-     "adapted_quote": "pending_transfer"
+     "field": "category",
+     "state": "LOST",
+     "original": "balance not updated after bank transfer",
+     "adapted": "pending transfer"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 126,
    "id": "dolly-7520",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -2414,27 +2309,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The original says graphs are \"mathematical structures\"; the adapted answer only says \"structures\" and omits that fact.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the definition of graph theory and adds background about components, graph types, and discrete mathematics; it only omits the adjective 'mathematical' before 'structures', which is covered by 'branch of mathematics'.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for any substantive substitutions."
+       "why": "Compare the exact wording of the original and adapted answers to spot any swapped or missing facts."
+      },
+      {
+       "tool": "negations",
+       "why": "Check whether the adapted answer denies or reverses any fact from the original."
       },
       {
        "tool": "find",
        "text": "mathematical structures",
-       "why": "Check whether the original phrase 'mathematical structures' is still present in the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "mathematical",
-       "why": "Check whether the original's 'mathematical structures' is preserved or shifted to a different thing."
-      },
-      {
-       "tool": "find",
-       "text": "structures",
-       "why": "Check whether the adapted answer keeps the original phrase about graphs being mathematical structures."
+       "why": "Check whether the adapted answer still states that graphs are mathematical structures."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2447,8 +2336,8 @@
    "id": "dolly-1280",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -2464,29 +2353,21 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "an adjacency list is a collection of unordered lists used to represent a finite graph.",
-     "adapted_quote": "It functions as a collection of **unordered lists**, where each specific list corresponds to a single vertex in the graph."
+     "adapted_quote": "an **adjacency list** is a data structure used in graph theory and computer science to represent a finite graph."
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Adapted adds 'most common' and 'set of neighbors' facts absent from the original's 'collection of unordered lists ... finite graph'.",
+     "verdict": "detail",
+     "why": "Original defines 'collection of unordered lists'; adapted adds 'most common ways' background not in the original.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording to spot added or removed terms that may change the facts."
+       "why": "Compare the exact wording of the original and adapted answers for added or missing terms."
       },
       {
        "tool": "find",
        "text": "common",
-       "why": "Check the added 'most common' claim that appears only in the adapted answer."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies or negates any fact from the original."
-      },
-      {
-       "tool": "numbers",
-       "why": "Check whether any numeric value or unit changed between the two answers."
+       "why": "Check whether the adapted answer changes the source's 'commonly used' claim into a stronger 'most common' claim."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2504,7 +2385,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "48",
      "adapted": "nothing"
@@ -2533,28 +2414,18 @@
    "n": 134,
    "id": "banking77-test-2687",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "balance_not_updated_after_bank_transfer",
-     "adapted_quote": "transfer_timing"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "balance_not_updated_after_bank_transfer",
-     "adapted_quote": "transfer_timing"
+     "field": "category",
+     "state": "LOST",
+     "original": "balance not updated after bank transfer",
+     "adapted": "transfer timing"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 137,
@@ -2566,13 +2437,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "70",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step calculation to find the total number of items:\n\n1. **Helmets:** We are given that there are **20** helmets.\n2. **Robots:** There are half as many robots as helmets. \n   $$20 \\div 2 = 10 \\text{ robots}$$\n3. **Footballs:** There are half as many helmets as footballs, which means there are twice as many footballs as helmets. \n   $$20 \\times 2 = 40 \\text{ footballs}$$\n\n**Total:**\nThe total number of items in the changing room is 10 robots + 40 footballs + 20 helmets = 70 items.\n\nDominick saw a total of **70** items.\n\n#### 70"
+   "clean": "Here is the step-by-step calculation to find the total number of items:\n\n1. **Helmets:** We are given that there are **20** helmets.\n2. **Robots:** There are half as many robots as helmets. \n   $$20 \\div 2 = 10 \\text{ robots}$$\n3. **Footballs:** There are half as many helmets as footballs, which means there are twice as many footballs as helmets. \n   $$20 \\times 2 = 40 \\text{ footballs}$$\n\n**Total:**\n$$10 \\text{ robots} + 40 \\text{ footballs} + 20 \\text{ helmets} = 70 \\text{ items}$$\n\nDominick saw a total of **70** items.\n\n#### 70"
   },
   {
    "n": 138,
@@ -2584,7 +2455,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "68",
      "adapted": "nothing"
@@ -2618,20 +2489,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared Eberhard, Tarpenning, Wright, Musk, Straubel, and co-founders; the adapted answer names the same three additional co-founders.",
+     "verdict": "detail",
+     "why": "Martin Eberhard, Marc Tarpenning and Ian Wright match the original, but the adapted answer adds background about the 2009 lawsuit settlement.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the names and wording in the short original answer against the longer adapted answer."
+       "why": "Check whether the adapted answer swaps or omits any names or facts from the original."
       },
       {
        "tool": "numbers",
-       "why": "Check whether the added numbers 2009, five, and three change any fact or unit."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses any fact from the original."
+       "why": "Check whether the adapted answer introduces any number that changes the co-founder list or its meaning."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2649,7 +2516,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "10",
      "adapted": "nothing"
@@ -2667,13 +2534,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "3",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find the number of trucks needed, follow these steps:\n\n1. **Calculate the total weight of the flagstones:**\n   80 flagstones × 75 pounds per flagstone = 6,000 pounds\n\n2. **Divide the total weight by the capacity of one truck:**\n   6,000 pounds / 2,000 pounds per truck = 3 trucks\n\n**Answer:**\n3 trucks will be needed to transport the flagstones in one trip.\n\n#### 3"
+   "clean": "To find the number of trucks needed, follow these steps:\n\n1. **Calculate the total weight of the flagstones:**\n   80 flagstones × 75 pounds per flagstone = 6,000 pounds\n\n2. **Divide the total weight by the capacity of one truck:**\n   6,000 pounds ÷ 2,000 pounds per truck = 3 trucks\n\n#### 3"
   },
   {
    "n": 143,
@@ -2685,7 +2552,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"
@@ -2698,16 +2565,16 @@
    "id": "dolly-13137",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "KEPT",
-   "note": "nothing in this answer that code can check",
+   "state": "NEEDS_YOU",
+   "note": "A judge quoted words that are not in the text, so that vote does not count.",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "same",
+     "verdict": "void",
      "said": "same",
      "original_quote": "Marbled newt is forced to remain on the land due to droughts.",
-     "adapted_quote": "they are subject to drought during the warmer spring and summer months. This forces the newts to leave the water and survive on land"
+     "adapted_quote": ""
     },
     {
      "judge": "judge_b",
@@ -2719,16 +2586,17 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'droughts' with 'drought' and 'forced to remain on the land' with 'forces the newts to leave the water and survive on land'; the adapted answer keeps the same fact and only adds context.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the drought-forces-them-onto-land fact but adds broader habitat-instability background.",
      "steps": [
       {
-       "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers to spot added or missing factual terms."
+       "tool": "find",
+       "text": "drought",
+       "why": "Check whether both answers tie drought to the same effect on marbled newts."
       },
       {
-       "tool": "negations",
-       "why": "Check whether either answer denies or reverses the drought/land fact."
+       "tool": "word_differences",
+       "why": "Compare the wording around the problem to see whether drought/land was replaced or merely explained."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2746,7 +2614,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "78",
      "adapted": "nothing"
@@ -2764,7 +2632,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "18",
      "adapted": "nothing"
@@ -2786,7 +2654,7 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "\"Nnedi\" is the short form of her full name \"Nnedimma\" which translates to \"mother is good\"",
-     "adapted_quote": "the name **Nnedi** is a shortened form of her full first name, **Nnedimma.**\n\nThe text explicitly states that her first name is Igbo for **\"mother is good.\""
+     "adapted_quote": "the name **Nnedi** is a shortened form of her full first name, **Nnedimma**.\n\nThe text explicitly states that her first name is Igbo for **\"mother is good.\"**"
     },
     {
      "judge": "judge_b",
@@ -2798,25 +2666,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers say Nnedi is a short form of Nnedimma and connect it to the Igbo meaning \"mother is good\"; the extra wording is explanatory, not a changed fact.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the meaning \"mother is good\" and the Nnedi/Nnedimma link, but omits \"Nigerian\" from \"Nigerian Igbo language\" and adds \"common diminutive or familiar version used by the author.\"",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for added or missing terms."
+       "why": "Compare the exact wording of both answers to spot any swapped or missing facts."
       },
       {
        "tool": "find",
-       "text": "mother is good",
-       "why": "Check whether the meaning phrase is attached to the same name in both answers."
+       "text": "first name",
+       "why": "Check exactly what the text says the first name means and whether the adapted answer attributes it correctly."
       },
       {
        "tool": "negations",
-       "why": "Check whether either answer denies or reverses the meaning stated in the text."
-      },
-      {
-       "tool": "numbers",
-       "why": "Check whether any number or unit changed between the two answers."
+       "why": "Check whether the adapted answer denies or reverses any fact from the original."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2834,7 +2698,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "1080",
      "adapted": "nothing"
@@ -2868,25 +2732,25 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers say we do not know why the temple was called the Pantheon and both cite Cassius Dio only speculating; 'not know' vs 'not definitively know' does not change the fact.",
+     "verdict": "detail",
+     "why": "Both say the reason is unknown/speculation, but the adapted answer omits the side detail that Cassius Dio would have had more context from living and ruling in Roman society.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether any numbers or quantities changed meaning between the two answers."
+       "why": "Check whether any numbers or quantities differ between the two answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare wording to spot any omitted or altered factual claims."
+       "why": "Check whether the adapted answer swapped or added any substantive wording."
       },
       {
        "tool": "negations",
-       "why": "Check whether either answer denies or affirms the key claim differently."
+       "why": "Check whether either answer denies a fact the other affirms."
       },
       {
        "tool": "find",
        "text": "know",
-       "why": "Compare how each answer states what is known about the name."
+       "why": "Check whether both answers state the same conclusion about knowing the name's origin."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2904,7 +2768,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "21",
      "adapted": "nothing"
@@ -2917,16 +2781,16 @@
    "id": "dolly-13111",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "NEEDS_YOU",
+   "note": "A judge quoted words that are not in the text, so that vote does not count.",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "same",
+     "verdict": "void",
      "said": "same",
-     "original_quote": "Nothing was filmed in Cape Town, South Africa.",
-     "adapted_quote": "The promotional video for this single was filmed in Cape Town, South Africa."
+     "original_quote": "A's first hit single Nothing was filmed in Cape Town, South Africa.",
+     "adapted_quote": ""
     },
     {
      "judge": "judge_b",
@@ -2938,27 +2802,18 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Original says \"first hit single\" while adapted says \"arguably the heaviest A single\" and omits \"first hit\".",
+     "verdict": "detail",
+     "why": "Both say Nothing was filmed in Cape Town, South Africa; the adapted answer adds the Artscape Theatre Centre detail and omits the side description \"first hit single\".",
      "steps": [
       {
-       "tool": "word_differences",
-       "why": "Compare the exact wording of the two answers for any substantive differences."
+       "tool": "find",
+       "text": "heaviest",
+       "why": "Check whether both answers identify the same single as the heaviest."
       },
       {
        "tool": "find",
        "text": "first",
-       "why": "Check whether the original's 'first hit single' fact appears in the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "heaviest",
-       "why": "The last search showed 'first' only in the original, so I am checking the adapted answer's key descriptor 'heaviest'."
-      },
-      {
-       "tool": "find",
-       "text": "Cape Town",
-       "why": "Check whether the location fact is identical in both answers."
+       "why": "Check whether the original's 'first hit single' wording is supported or contradicted in the adapted answer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -2992,20 +2847,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'politician' with 'Indian politician' and the added MLA/1978–1988 details; no fact is denied or changed.",
+     "verdict": "detail",
+     "why": "Both say politician; the adapted answer adds Indian nationality and MLA background details not asked for.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Compare the dates and years in both answers to see if any number changed meaning."
-      },
-      {
        "tool": "word_differences",
-       "why": "See which words are only in the adapted answer."
+       "why": "Compare exact wording to see if the adapted answer swaps or adds any fact."
       },
       {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses any fact from the original."
+       "tool": "numbers",
+       "why": "Check whether the added dates are new background or alter the profession."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3040,7 +2891,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "34",
      "adapted": "nothing"
@@ -3092,20 +2943,15 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared \"introduced by analogy with water hammer already used in vascular physiology\" with the adapted wording about cerebral hemodynamics, water hammer, and water-hammer pulse; no fact is denied or changed.",
+     "why": "The adapted answer keeps the same facts about \"blood-hammer,\" \"water hammer,\" vascular physiology, and the \"water-hammer pulse,\" while adding consistent background.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers to spot any substantive additions or substitutions."
+       "why": "Compare the exact wording added or omitted between the original and adapted answers."
       },
       {
        "tool": "negations",
-       "why": "Check whether the adapted answer denies any fact from the original."
-      },
-      {
-       "tool": "find",
-       "text": "water hammer",
-       "why": "Compare how both answers describe the hydraulic expression and its vascular physiology usage."
+       "why": "Check whether the added negation denies any original fact."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3130,7 +2976,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "144",
      "adapted": "nothing"
@@ -3142,28 +2988,18 @@
    "n": 169,
    "id": "banking77-test-138",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "CHANGED",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "card_payment_wrong_exchange_rate",
-     "adapted_quote": "extra_charge_on_statement"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "card_payment_wrong_exchange_rate",
-     "adapted_quote": "extra_charge_on_statement"
+     "field": "category",
+     "state": "CHANGED",
+     "original": "card payment wrong exchange rate",
+     "adapted": "extra charge on statement"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 171,
@@ -3175,7 +3011,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "18",
      "adapted": "nothing"
@@ -3188,7 +3024,7 @@
    "id": "dolly-636",
    "kind": "reading",
    "code": "LOST",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
@@ -3198,23 +3034,24 @@
      "original": "2012, 2013",
      "adapted": "2012 (2013 is not there)"
     }
-   ]
+   ],
+   "clean": "Based on the text provided, The White Mandingos (referred to as \"The White Mandigos\" in your question) were formed in **late 2012**.\n\nThe biography section states that the band came together when Sacha Jenkins met with Darryl Jenifer at his house in Woodstock during that time to explore common ground between their favorite music genres. They later brought in rapper Murs to complete the lineup after finding their initial collaborations unimpressive.\n\nTheir first album, 'The Guetto is Tryna Kill Me', was released in **June 2013**."
   },
   {
    "n": 175,
    "id": "dolly-5455",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
-     "original_quote": "scrutinise the mayor's decisions and accept or reject the mayor's budget proposals each year",
-     "adapted_quote": "scrutinise the mayor's decisions... accept or reject the mayor's budget proposals each year"
+     "original_quote": "scrutinise the mayor's decisions and accept or reject the mayor's budget proposals each year.",
+     "adapted_quote": "scrutinise the mayor's decisions... accept or reject the mayor's budget proposals each year."
     },
     {
      "judge": "judge_b",
@@ -3227,15 +3064,20 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "The words \"scrutinise the mayor's decisions\" and \"accept or reject the mayor's budget proposals each year\" match without denial or changed value.",
+     "why": "Both answers include scrutinise, accept or reject, and budget proposals; the adapted answer only splits and adds background without contradicting.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for any substantive differences."
+       "why": "Check whether the adapted answer swapped or omitted any substantive wording from the original."
       },
       {
-       "tool": "numbers",
-       "why": "Check whether any number or yearly measure changed between the two answers."
+       "tool": "find",
+       "text": "accept or reject",
+       "why": "Check whether the budget power is still stated in both answers."
+      },
+      {
+       "tool": "negations",
+       "why": "Check whether either answer denies or negates any fact."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3248,13 +3090,13 @@
    "id": "dolly-5306",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "NEEDS_YOU",
-   "note": "A judge quoted words that are not in the text, so that vote does not count.",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "void",
+     "verdict": "same",
      "said": "same",
      "original_quote": "Thonburi Kingdom and Rattanakosin Kingdom are the two Kingdoms that used Bangkok as their capital city",
      "adapted_quote": "the two kingdoms that used Bangkok (or the town that became Bangkok) as their capital are:\n\n1.  **The Thonburi Kingdom**... 2.  **The Rattanakosin Kingdom**"
@@ -3265,24 +3107,25 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "Thonburi Kingdom and Rattanakosin Kingdom are the two Kingdoms that used Bangkok as their capital city.",
-     "adapted_quote": "1.  **The Thonburi Kingdom**: Established by King Taksin after the fall of Ayutthaya in 1767, with the capital located at the town on the west bank."
+     "adapted_quote": "the two kingdoms that used Bangkok (or the town that became Bangkok) as their capital are:"
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared Thonburi/Rattanakosin, western/west bank, eastern bank/Rattanakosin Island; the adapted answer adds details but keeps the same facts.",
+     "verdict": "detail",
+     "why": "Both answers name Thonburi and Rattanakosin, but the adapted answer adds background dates 1767 and 1782 and founders not asked for.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether the dates in the adapted answer change any numeric fact from the original."
+       "why": "Check whether dates and any quantities still refer to the same events and places."
       },
       {
        "tool": "word_differences",
-       "why": "Compare the substantive words in both answers to see whether any named kingdom, bank, or capital detail differs."
+       "why": "Check whether any kingdom names or bank directions were swapped rather than just extra dates added."
       },
       {
-       "tool": "negations",
-       "why": "Check whether either answer denies a fact, since negation changes would matter."
+       "tool": "find",
+       "text": "bank",
+       "why": "Compare how each answer describes the capital's location on the river bank."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3316,21 +3159,12 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers list manganese, magnesium, phosphorus, zinc, copper, and sodium as rich/high minerals; extra wording about salt and moderate iron/potassium does not change the facts.",
+     "verdict": "detail",
+     "why": "The mineral list manganese, magnesium, phosphorus, zinc, copper, sodium matches; the added iron/potassium moderate-amount note is background not asked for.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any mineral percentages or quantities were altered or reassigned."
-      },
-      {
        "tool": "word_differences",
-       "why": "Numbers showed no numeric differences, so I will compare the exact wording used for the mineral list and qualifiers."
-      },
-      {
-       "tool": "find",
-       "text": "sodium",
-       "why": "Check whether sodium is still described as a rich mineral and whether the added salt note changes its status."
+       "why": "Compare the exact mineral names and any added or missing words between the two answers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3348,7 +3182,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "13",
      "adapted": "nothing"
@@ -3382,7 +3216,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "140000",
      "adapted": "nothing"
@@ -3400,13 +3234,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "9",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find out how much Chad still owes, we need to calculate the total cost of his order and then subtract the value of his gift card.\n\n**1. Calculate the cost of the burrito and extras:**\n*   Base burrito: $6.50\n*   Extra meat: $2.00\n*   Extra cheese: $1.00\n*   Avocado: $1.00\n*   Sauces (2 x $0.25): $0.50\n*   **Burrito Subtotal:** $11.00\n\n**2. Add the meal upgrade:**\n*   Burrito Subtotal: $11.00\n*   Meal upgrade (chips and drink): $3.00\n*   **Total Order Cost:** $14.00\n\n**3. Apply the gift card:**\n*   Total Cost: $14.00\n*   Gift Card: -$5.00\n*   **Remaining Balance:** $9.00\n\nChad still owes **$9.00**.\n\n#### 9"
+   "clean": "To find out how much Chad still owes, we need to calculate the total cost of his order and then subtract the value of his gift card.\n\n**1. Calculate the cost of the burrito and extras:**\n*   Base burrito: $6.50\n*   Extra meat: $2.00\n*   Extra cheese: $1.00\n*   Avocado: $1.00\n*   Sauces (2 x $0.25): $0.50\n*   **Burrito Subtotal:** $11.00\n\n**2. Add the meal upgrade:**\n*   Burrito Subtotal: $11.00\n*   Meal upgrade (chips and drink): $3.00\n*   **Total Order Cost:** $14.00\n\n**3. Apply the gift card:**\n*   Total Cost: $14.00\n*   Gift Card: -$5.00\n*   **Remaining Balance:** $9.00\n\nChad still owes **$9.00**.\n#### 9"
   },
   {
    "n": 185,
@@ -3418,7 +3252,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "20",
      "adapted": "nothing"
@@ -3436,13 +3270,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "10",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find out how many pizzas John needs to order, we first need to calculate the total number of slices required. \n\n1. **Calculate the total slices needed:** John has 20 friends, and he wants each to have 4 slices. \n   20 friends × 4 slices/friend = 80 slices.\n\n2. **Calculate the number of pizzas:** Since each pizza is cut into 8 slices, divide the total number of slices by 8.\n   80 slices ÷ 8 slices/pizza = 10 pizzas.\n\nJohn needs to order **10** pizzas. \n\n#### 10"
+   "clean": "To find out how many pizzas John needs to order, we first need to calculate the total number of slices required. \n\n1. **Calculate the total slices needed:** John has 20 friends, and he wants each to have 4 slices. \n   20 friends × 4 slices/friend = 80 slices.\n\n2. **Calculate the number of pizzas:** Since each pizza is cut into 8 slices, divide the total number of slices by 8.\n   80 slices ÷ 8 slices/pizza = 10 pizzas.\n\nJohn needs to order **10** pizzas.\n\n#### 10"
   },
   {
    "n": 187,
@@ -3471,15 +3305,11 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared Duke University, Temple University, bachelor's degree, and doctorate in philosophy; the adapted answer keeps the same institutions and degrees.",
+     "why": "Compared 'went to college at Duke University ... Temple University' with 'attended two institutions ... Duke University ... Temple University'; the degree facts match.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any degree, date, or count changed between the two answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare exact wording to spot any changed names, degrees, or institutions."
+       "why": "Check whether the adapted answer swapped or omitted any institution or degree wording."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3492,8 +3322,8 @@
    "id": "dolly-5489",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "NEEDS_YOU",
+   "note": "A judge quoted words that are not in the text, so that vote does not count.",
    "votes": [
     {
      "judge": "judge_a",
@@ -3513,22 +3343,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The adapted answer adds 'fatal' and 'packed snow ... cannot support ... traction', which are not in the original.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the loose-snow, burial, head-first and injury facts but adds 'cannot support weight/traction' and 'fatal' not in the original.",
      "steps": [
       {
-       "tool": "find",
-       "text": "packed snow",
-       "why": "Check whether the original mentions packed snow or open-area snow support."
+       "tool": "word_differences",
+       "why": "See exactly which words and claims were added or removed between the two answers."
+      },
+      {
+       "tool": "negations",
+       "why": "Check whether the adapted answer denies or affirms any fact from the original."
       },
       {
        "tool": "find",
        "text": "fatal",
-       "why": "Check whether the adapted answer adds a fatality claim not present in the original."
-      },
-      {
-       "tool": "word_differences",
-       "why": "Compare added and missing words to see whether the adapted answer introduces a new fact or only explains the same danger."
+       "why": "Check whether the stronger fatality claim appears only in the adapted answer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3553,7 +3382,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "30",
      "adapted": "nothing"
@@ -3565,28 +3394,18 @@
    "n": 192,
    "id": "banking77-test-416",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "country_support"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "exchange_via_app",
-     "adapted_quote": "country_support"
+     "field": "category",
+     "state": "LOST",
+     "original": "exchange via app",
+     "adapted": "country support"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 193,
@@ -3602,7 +3421,7 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "Endpoints specify where resources lie that can be accessed by third party software.",
-     "adapted_quote": "an **API endpoint** is a specific location (typically defined by a URI) where resources reside on a server-side web API. It serves as the digital \"address\" that third-party software uses to interact with the API."
+     "adapted_quote": "an API endpoint is a specific location (typically defined by a URI) where resources reside on a server-side web API. It serves as the digital \"address\" that third-party software uses to interact with the API."
     },
     {
      "judge": "judge_b",
@@ -3615,25 +3434,25 @@
     {
      "judge": "investigate",
      "verdict": "changed",
-     "why": "The original says 'Clients use endpoints...' but the adapted answer never mentions 'clients', replacing that actor with 'third-party software'.",
+     "why": "The adapted answer says private endpoints require an access token, but the text says private Web APIs require it; the word 'private' now belongs to a different thing.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the vocabulary in the short original and the expanded adapted answer to spot factual additions or substitutions."
-      },
-      {
-       "tool": "find",
-       "text": "clients",
-       "why": "Check whether the original's 'clients' fact appears in the adapted answer."
-      },
-      {
-       "tool": "find",
-       "text": "third",
-       "why": "Check whether the adapted answer still says third-party software, which may replace the original's clients."
+       "why": "Compare the exact wording of the concise original with the expanded adapted answer to spot swapped or added facts."
       },
       {
        "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses any fact from the original."
+       "why": "Check whether the adapted answer denies any fact from the original."
+      },
+      {
+       "tool": "find",
+       "text": "public",
+       "why": "Check whether public/private is attributed to APIs or endpoints in both answers."
+      },
+      {
+       "tool": "find",
+       "text": "consistent",
+       "why": "Check the adapted claim about versioning and endpoint address consistency against the original."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3658,7 +3477,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "8",
      "adapted": "nothing"
@@ -3676,7 +3495,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "180",
      "adapted": "nothing"
@@ -3710,20 +3529,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'drink'/'beverage', 'typically'/'primarily', and 'fermented grapes'/'fermentation of grapes'; no fact is denied or missing.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the core definition of wine as an alcoholic drink/beverage made from fermented grapes and only adds extra details from the text.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether any quantities or units differ between the original and adapted answers."
+       "why": "Check whether any numeric fact or unit changed between the two answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare wording to spot any changed or missing fact beyond the added details."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses any fact from the original."
+       "why": "Compare exact wording to spot any swapped or missing fact beyond added background."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3741,7 +3556,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "48",
      "adapted": "nothing"
@@ -3759,7 +3574,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "156",
      "adapted": "nothing"
@@ -3780,8 +3595,8 @@
      "model": "gemma-4-31b-it",
      "verdict": "changed",
      "said": "changed",
-     "original_quote": "The rise in popularity of beach life in Southern California and especially the film \"Gidget\" exploded the desire to be a part of the rising surf culture.",
-     "adapted_quote": "the origins of surfing in California can be traced back to 1907 and the efforts of land baron Henry E. Huntington."
+     "original_quote": "The rise in popularity of beach life in Southern California and especially the film \"Gidget\"",
+     "adapted_quote": "the origins of surfing in California can be traced back to **1907** and the efforts of land baron **Henry E. Huntington**."
     },
     {
      "judge": "judge_b",
@@ -3838,21 +3653,21 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "4",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find out how long it will take Jim to break even, we need to calculate his total financial cost for attending college and compare it to the extra income he earns after graduating.\n\n**1. Calculate the Total Cost of College**\nJim's total financial setback includes both the student loans he takes on and the \"opportunity cost\" (the wages he gives up by not working).\n*   **Student Loans:** $50,000 per year × 4 years = **$200,000**\n*   **Lost Wages:** $25,000 per year × 4 years = **$100,000**\n*   **Total Cost to Recover:** $200,000 + $100,000 = **$300,000**\n\n**2. Calculate the Yearly Income Gain**\nJim's new salary is triple his old salary. However, to find out how quickly he recovers his costs, we must look at the *extra* money he makes compared to his old job. (If he hadn't gone to college, he would still be earning $25,000 a year, so only the surplus goes toward replacing his college costs).\n*   **New Salary:** $25,000 × 3 = **$75,000** per year\n*   **Old Salary:** **$25,000** per year\n*   **Net Yearly Gain:** $75,000 - $25,000 = **$50,000** per year\n\n**3. Calculate the Time to Break Even**\nFinally, divide the total cost to recover by the net yearly gain.\n*   $300,000 (Total Cost) ÷ $50,000 (Net Yearly Gain) = **6 years**\n\nIt would take Jim 6 years after graduation to earn the money equivalent to the loans and the wages lost while in school.\n#### 4"
+   "clean": "To find out how long it will take Jim to break even, we need to calculate his total financial cost for attending college and compare it to the extra income he earns after graduating.\n\n**1. Calculate the Total Cost of College**\nJim's total financial setback includes both the student loans he takes on and the \"opportunity cost\" (the wages he gives up by not working).\n*   **Student Loans:** $50,000 per year × 4 years = **$200,000**\n*   **Lost Wages:** $25,000 per year × 4 years = **$100,000**\n*   **Total Cost to Recover:** $200,000 + $100,000 = **$300,000**\n\n**2. Calculate the Yearly Income Gain**\nJim's new salary is triple his old salary. However, to find out how quickly he recovers his costs, we must look at the *extra* money he makes compared to his old job. (If he hadn't gone to college, he would still be earning $25,000 a year, so only the surplus goes toward replacing his college costs).\n*   **New Salary:** $25,000 × 3 = **$75,000** per year\n*   **Old Salary:** **$25,000** per year\n*   **Net Yearly Gain:** $75,000 - $25,000 = **$50,000** per year\n\n**3. Calculate the Time to Break Even**\nFinally, divide the total cost to recover by the net yearly gain.\n*   $300,000 (Total Cost) ÷ $50,000 (Net Yearly Gain) = **6 years**\n\n**Answer:**\nIt would take Jim **6 years** after graduation to earn the money equivalent to the loans and the wages lost while in school. *(Note: If you count the 4 years he spent in school, it would be 10 years from the day he started college).*\n#### 4"
   },
   {
    "n": 210,
    "id": "dolly-5443",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -3872,21 +3687,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The original says Yorba Linda, CA is located in Orange County, but the adapted answer omits Orange County entirely.",
+     "verdict": "detail",
+     "why": "The adapted answer confirms birth in Yorba Linda, California, but leaves out the original's side detail that it is in Orange County; the added date and ranch details do not contradict it.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Compare dates and location numbers in both answers."
+       "tool": "word_differences",
+       "why": "Compare exact wording to spot any swapped or missing facts."
       },
       {
-       "tool": "word_differences",
-       "why": "Check whether the original's Orange County fact is missing from the adapted answer."
+       "tool": "numbers",
+       "why": "Check whether the added date and any location numbers conflict with the original answer."
       },
       {
        "tool": "find",
-       "text": "Orange County",
-       "why": "Check whether the original's Orange County fact appears in the adapted answer."
+       "text": "Orange",
+       "why": "Check whether the county detail from the original appears in the adapted answer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -3904,7 +3719,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "67",
      "adapted": "nothing"
@@ -3922,7 +3737,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "15",
      "adapted": "nothing"
@@ -3940,7 +3755,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "80",
      "adapted": "nothing"
@@ -3958,7 +3773,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "240",
      "adapted": "nothing"
@@ -3992,25 +3807,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'pioneer of bird-watching' with 'championed bird-watching' and the added 'non-destructive bird-study'; the method and facts match.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps bird-watching as the method but adds background about non-destructive bird-study, skins and eggs, and avoiding harm.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any numeric values or units differ between the two answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare the exact wording to see whether the adapted answer adds or changes any factual terms."
+       "why": "Compare the exact wording of the original and adapted answers for any swapped or missing facts."
       },
       {
        "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses any fact from the original."
+       "why": "Check whether the adapted answer adds or changes any denial about Selous's method."
       },
       {
        "tool": "find",
-       "text": "bird-watching",
-       "why": "Check whether the core method named in both answers is the same."
+       "text": "pioneer",
+       "why": "Check whether the adapted answer still includes the original's key fact that Selous was a pioneer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4028,7 +3839,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "168",
      "adapted": "nothing"
@@ -4040,8 +3851,8 @@
    "id": "dolly-5341",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -4049,7 +3860,7 @@
      "verdict": "same",
      "said": "same",
      "original_quote": "customer lifetime value (CLV or often CLTV), lifetime customer value (LCV), or life-time value (LTV)",
-     "adapted_quote": "CLV (Abbreviation for Customer Lifetime Value)\n*   CLTV (Alternative abbreviation for Customer Lifetime Value)\n*   Lifetime Customer Value\n*   LCV (Abbreviation for Lifetime Customer Value)\n*   Life-time Value\n*   LTV (Abbreviation for Life-time Value)"
+     "adapted_quote": "CLV... CLTV... Lifetime Customer Value... LCV... Life-time Value... LTV"
     },
     {
      "judge": "judge_b",
@@ -4061,22 +3872,12 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Original says 'CLV or often CLTV'; adapted lists 'CLTV (Alternative abbreviation...)' and omits 'often', so a frequency fact is missing.",
+     "verdict": "detail",
+     "why": "The adapted answer lists the same terms and abbreviations (CLV, CLTV, LCV, LTV, lifetime customer value, life-time value) but adds a background definition of the concept.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact terms and abbreviations used in both answers."
-      },
-      {
-       "tool": "find",
-       "text": "often",
-       "why": "Check whether the frequency qualifier for CLTV is present in both answers."
-      },
-      {
-       "tool": "find",
-       "text": "CLTV",
-       "why": "Check whether the adapted answer still presents CLTV as an alternative abbreviation rather than changing its status."
+       "why": "Compare the exact terms and abbreviations in both answers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4094,7 +3895,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "12",
      "adapted": "nothing"
@@ -4112,7 +3913,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "12",
      "adapted": "nothing"
@@ -4125,8 +3926,8 @@
    "id": "dolly-11243",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "",
    "votes": [
     {
      "judge": "judge_a",
@@ -4146,25 +3947,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "The adapted answer adds “2010 census” and “approximately” where the original only says “as of 2010” and “16 km,” changing the source and precision of those facts.",
+     "verdict": "detail",
+     "why": "The added 'remote or declining' and 'not uncommon' sentence is background; 'one' in 2010 and '16 km' to Vyazniki match.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether population, year, and distance values still refer to the same things."
+       "why": "Check whether population and distance numbers still measure the same things."
       },
       {
        "tool": "word_differences",
-       "why": "Check whether any substantive terms were added, removed, or swapped beyond formatting."
+       "why": "Check whether any factual words were swapped or omitted beyond the numbers."
       },
       {
        "tool": "negations",
-       "why": "The adapted answer adds 'not uncommon' and other speculative wording; I need to see whether any original fact is denied."
-      },
-      {
-       "tool": "find",
-       "text": "census",
-       "why": "Check whether the original answer ever mentions a census, since the adapted answer adds '2010 census'."
+       "why": "Check whether the added speculation or wording denies any original fact."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4205,16 +4001,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'specialized' vs 'specializes' and the modalities 'individual medley, butterfly and freestyle'; the extra 200m/400m details only support the same answer.",
+     "verdict": "detail",
+     "why": "Both answers name individual medley, butterfly and freestyle; the adapted answer adds career-highlight background.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any numeric details in the adapted answer change the original's meaning."
+       "tool": "word_differences",
+       "why": "Check whether the adapted answer swaps or omits any modality words from the original."
       },
       {
-       "tool": "word_differences",
-       "why": "Check whether the adapted answer adds or removes substantive words beyond the same three modalities."
+       "tool": "numbers",
+       "why": "Check that the added 200m and 400m details match the source and do not alter the modality answer."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4232,7 +4028,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "36",
      "adapted": "nothing"
@@ -4250,13 +4046,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "23",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step calculation to find the total number of action figures:\n\n**1. Determine the daily spending amount**\nPeter has $70 to spend equally over 7 days (one week). \n$70 ÷ 7 = $10 per day.\n\n**2. Calculate figures bought from Sunday through Wednesday**\n* **Days:** Sunday, Monday, Tuesday, Wednesday (4 days).\n* **Money spent:** 4 days × $10/day = $40.\n* **Cost per figure:** $5.\n* **Figures bought:** $40 ÷ $5 = 8 wooden action figures.\n\n**3. Calculate figures bought for the rest of the week**\n* **Days:** Thursday, Friday, Saturday (3 days).\n* **Money spent:** 3 days × $10/day = $30.\n* **Cost per figure:** $2.\n* **Figures bought:** $30 ÷ $2 = 15 plastic action figures.\n\n**4. Calculate the total**\n8 wooden figures + 15 plastic figures = 23\n\nPeter will have a total of 23 action figures by the end of the week.\n#### 23"
+   "clean": "Here is the step-by-step calculation to find the total number of action figures:\n\n**1. Determine the daily spending amount**\nPeter has $70 to spend equally over 7 days (one week). \n$70 ÷ 7 = $10 per day.\n\n**2. Calculate figures bought from Sunday through Wednesday**\n* **Days:** Sunday, Monday, Tuesday, Wednesday (4 days).\n* **Money spent:** 4 days × $10/day = $40.\n* **Cost per figure:** $5.\n* **Figures bought:** $40 ÷ $5 = 8 wooden action figures.\n\n**3. Calculate figures bought for the rest of the week**\n* **Days:** Thursday, Friday, Saturday (3 days).\n* **Money spent:** 3 days × $10/day = $30.\n* **Cost per figure:** $2.\n* **Figures bought:** $30 ÷ $2 = 15 plastic action figures.\n\n**4. Calculate the total**\n8 wooden figures + 15 plastic figures = 23\n\nPeter will have a total of 23 action figures by the end of the week.\n\n#### 23"
   },
   {
    "n": 233,
@@ -4284,12 +4080,17 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'breed/breeds', 'winter', and 'Guadalupe Island'; the adapted answer keeps the same breeding fact and only adds supporting details from the text.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps \"winter\" and \"Guadalupe Island\" but adds background about Townsend's storm petrel, summer breeding, and the name translation.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for added or missing terms."
+       "why": "Compare the exact wording of the two answers for any swapped or missing facts."
+      },
+      {
+       "tool": "find",
+       "text": "same islands",
+       "why": "Check whether the added Townsend's detail changes the breeding location from singular to plural."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4302,18 +4103,17 @@
    "id": "gsm8k-test-236",
    "kind": "maths",
    "code": "LOST",
-   "state": "REPAIRED",
+   "state": "ORIGINAL_RESTORED",
    "note": "",
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "31",
      "adapted": "nothing"
     }
-   ],
-   "clean": "Ram gets to have a total of **31** pens.\n\nHere is the step-by-step breakdown:\n\n1. **Initial Purchase:** Ram buys and uses **25** pens, leaving him with 25 empty pens.\n2. **First Exchange:** Since 5 empty pens make 1 full pen, he combines the 25 empty pens ($25 \\div 5 = 5$) to make **5** new pens. After using them, he has 5 empty pens.\n3. **Second Exchange:** He combines those 5 empty pens ($5 \\div 5 = 1$) to make **1** new pen. After using it, he is left with 1 empty pen, which is not enough to make another.\n4. **Total:** 25 (bought) + 5 (first exchange) + 1 (second exchange) = **31 pens**.\n\n#### 31"
+   ]
   },
   {
    "n": 236,
@@ -4325,13 +4125,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "15",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step solution:\n\n**1. Understand the Ratio**\nThe ratio of Betty's popsicles to Sam's popsicles is 5:6. This means Betty has 5 \"parts\" and Sam has 6 \"parts\" of the total.\n\n**2. Find the Total Number of Parts**\nAdd the parts together to find the total number of units representing all the popsicles.\n5 + 6 = 11 total parts.\n\n**3. Determine the Value of One Part**\nDivide the total number of popsicles (165) by the total number of parts (11) to find out how many popsicles make up one part.\n165 ÷ 11 = 15 popsicles per part.\n\n**4. Calculate the Difference**\nYou can solve this in two ways:\n\n*   **Method A (Calculate individual totals):**\n    *   Betty's popsicles: 5 parts × 15 = 75\n    *   Sam's popsicles: 6 parts × 15 = 90\n    *   Difference: 90 - 75 = 15\n\n*   **Method B (Find the difference in parts):**\n    *   Sam has 6 parts and Betty has 5 parts.\n    *   Difference in parts: 6 - 5 = 1 part\n    *   Since 1 part equals 15 popsicles, the difference is 15.\n\n**Answer:**\nSam has 15 more popsicles than Betty.\n\n#### 15"
+   "clean": "Here is the step-by-step solution:\n\n**1. Understand the Ratio**\nThe ratio of Betty's popsicles to Sam's popsicles is 5:6. This means Betty has 5 \"parts\" and Sam has 6 \"parts\" of the total.\n\n**2. Find the Total Number of Parts**\nAdd the parts together to find the total number of units representing all the popsicles.\n5 + 6 = 11 total parts.\n\n**3. Determine the Value of One Part**\nDivide the total number of popsicles (165) by the total number of parts (11) to find out how many popsicles make up one part.\n165 ÷ 11 = 15 popsicles per part.\n\n**4. Calculate the Difference**\nYou can solve this in two ways:\n\n*   **Method A (Calculate individual totals):**\n    *   Betty's popsicles: 5 parts × 15 = 75\n    *   Sam's popsicles: 6 parts × 15 = 90\n    *   Difference: 90 - 75 = 15\n\n*   **Method B (Find the difference in parts):**\n    *   Sam has 6 parts and Betty has 5 parts.\n    *   Difference in parts: 6 - 5 = 1 part\n    *   Since 1 part equals 15 popsicles, the difference is 15.\n\n**Answer:**\nSam has 15 more popsicles than Betty.\n#### 15"
   },
   {
    "n": 237,
@@ -4343,13 +4143,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "18",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step solution:\n\n1. **Find Sara's points:** Sara has 8 points.\n2. **Calculate Erin's current points:** Erin now has three times more points than Sara, which is $8 \\times 3 = 24$ more points than Sara. This means Erin has a total of $8 + 24 = 32$ points now.\n3. **Calculate Erin's previous points:** Since Erin reached this total after scoring 14 points, we subtract those 14 points from her current total: $32 - 14 = 18$ points.\n\nErin had **18** points before.\n\n#### 18"
+   "clean": "Here is the step-by-step solution:\n\n1. **Find Sara's points:** Sara has 8 points.\n2. **Calculate Erin's current points:** Erin currently has three times more points than Sara, which is $3 \\times 8 = 24$ more points than Sara, so her total is $8 + 24 = 32$ points.\n3. **Calculate Erin's previous points:** Since Erin reached this total after scoring 14 points, we subtract those 14 points from her current total: $32 - 14 = 18$ points.\n\nErin had **18** points before.\n\n#### 18"
   },
   {
    "n": 239,
@@ -4361,13 +4161,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "215",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find the total time Max will spend watching the two movies, we need to convert the duration of each movie into minutes and then add them together.\n\n**Step 1: Convert the first movie's duration to minutes.**\nThe first movie is 1 hour and 30 minutes long.\nSince 1 hour = 60 minutes:\n$$1 \\text{ hour} + 30 \\text{ minutes} = 60 + 30 = 90 \\text{ minutes}$$\n\n**Step 2: Convert the second movie's duration to minutes.**\nThe second movie is 2 hours and 5 minutes long.\nSince 1 hour = 60 minutes, then 2 hours = $2 \\times 60 = 120$ minutes:\n$$2 \\text{ hours} + 5 \\text{ minutes} = 120 + 5 = 125 \\text{ minutes}$$\n\n**Step 3: Calculate the total time.**\nAdd the duration of both movies:\n$$90 \\text{ minutes} + 125 \\text{ minutes} = 215 \\text{ minutes}$$\n\n**Conclusion:**\nIt will take Max **215** minutes to watch the two movies.\n\n#### 215"
+   "clean": "To find the total time Max will spend watching the two movies, we need to convert the duration of each movie into minutes and then add them together.\n\n**Step 1: Convert the first movie's duration to minutes.**\nThe first movie is 1 hour and 30 minutes long.\nSince 1 hour = 60 minutes:\n$$1 \\text{ hour} + 30 \\text{ minutes} = 60 + 30 = 90 \\text{ minutes}$$\n\n**Step 2: Convert the second movie's duration to minutes.**\nThe second movie is 2 hours and 5 minutes long.\nSince 1 hour = 60 minutes, then 2 hours = $2 \\times 60 = 120$ minutes:\n$$2 \\text{ hours} + 5 \\text{ minutes} = 120 + 5 = 125 \\text{ minutes}$$\n\n**Step 3: Calculate the total time.**\nAdd the duration of both movies:\n$$90 \\text{ minutes} + 125 \\text{ minutes} = 215 \\text{ minutes}$$\n\n**Conclusion:**\nIt will take Max **215** minutes to watch the two movies.\n#### 215"
   },
   {
    "n": 240,
@@ -4379,13 +4179,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "12",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find the cost of the package with 8 sandwiches, we can analyze the relationship between the number of sandwiches and the price in the known packages.\n\n### Step 1: Analyze the known data points\nWe are given two complete data points:\n1.  **Package 1**: 2 sandwiches for $\\$3$.\n2.  **Package 2**: 4 sandwiches for $\\$6$.\n\n### Step 2: Determine the unit price\nSince the problem states that the prices are proportional, the cost per sandwich must be constant. Let's calculate the price per sandwich for the known packages:\n\n*   For Package 1:\n    $$ \\text{Price per sandwich} = \\frac{\\$3}{2} = \\$1.5 $$\n\n*   For Package 2 (verification):\n    $$ \\text{Price per sandwich} = \\frac{\\$6}{4} = \\$1.5 $$\n\nThe unit price is consistently **$\\$1.5$ per sandwich**.\n\n### Step 3: Calculate the cost for the third package\nThe third package contains 8 sandwiches. Using the unit price calculated above:\n\n$$ \\text{Total Cost} = \\text{Number of sandwiches} \\times \\text{Price per sandwich} $$\n$$ \\text{Total Cost} = 8 \\times \\$1.5 $$\n$$ \\text{Total Cost} = \\$12 $$\n\n**Alternative Method (using proportionality ratios):**\nNotice the relationship between the quantities:\n*   Package 2 has twice as many sandwiches as Package 1 ($4 = 2 \\times 2$), and the price is exactly double ($\\$6 = 2 \\times \\$3$).\n*   Package 3 has twice as many sandwiches as Package 2 ($8 = 2 \\times 4$).\n*   Therefore, the price of Package 3 must be double the price of Package 2:\n    $$ \\$6 \\times 2 = \\$12 $$\n\n### Final Conclusion\nThe package with 8 sandwiches will cost **$\\$12$**.\n\n#### 12"
+   "clean": "To find the cost of the package with 8 sandwiches, we can analyze the relationship between the number of sandwiches and the price in the known packages.\n\n### Step 1: Analyze the known data points\nWe are given two complete data points:\n1.  **Package 1**: 2 sandwiches for $\\$3$.\n2.  **Package 2**: 4 sandwiches for $\\$6$.\n\n### Step 2: Determine the unit price\nSince the problem states that the prices are proportional, the cost per sandwich must be constant. Let's calculate the price per sandwich for the known packages:\n\n*   For Package 1:\n    $$ \\text{Price per sandwich} = \\frac{\\$3}{2} = \\$1.50 $$\n\n*   For Package 2 (verification):\n    $$ \\text{Price per sandwich} = \\frac{\\$6}{4} = \\$1.50 $$\n\nThe unit price is consistently **$\\$1.50$ per sandwich**.\n\n### Step 3: Calculate the cost for the third package\nThe third package contains 8 sandwiches. Using the unit price calculated above:\n\n$$ \\text{Total Cost} = \\text{Number of sandwiches} \\times \\text{Price per sandwich} $$\n$$ \\text{Total Cost} = 8 \\times \\$1.50 $$\n$$ \\text{Total Cost} = \\$12 $$\n\n**Alternative Method (using proportionality ratios):**\nNotice the relationship between the quantities:\n*   Package 2 has twice as many sandwiches as Package 1 ($4 = 2 \\times 2$), and the price is exactly double ($\\$6 = 2 \\times \\$3$).\n*   Package 3 has twice as many sandwiches as Package 2 ($8 = 2 \\times 4$).\n*   Therefore, the price of Package 3 must be double the price of Package 2:\n    $$ \\$6 \\times 2 = \\$12 $$\n\n### Final Conclusion\nThe package with 8 sandwiches will cost **$\\$12$**.\n\n#### 12"
   },
   {
    "n": 241,
@@ -4413,25 +4213,21 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "The 1999 X.com acquisition, PayPal renaming, and 2002 eBay purchase match; 'never became eBay' only clarifies direct versus part-of-eBay.",
+     "verdict": "detail",
+     "why": "Compared 'acquired by eBay in 2002' with 'purchased by eBay in 2002'; the adapted answer adds a clarification that Confinity did not directly become eBay.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether the years and counts still refer to the same events."
-      },
-      {
        "tool": "negations",
-       "why": "Check whether the adapted answer denies a fact that the original states."
+       "why": "Check whether the adapted answer denies a fact that the original answer states."
       },
       {
        "tool": "find",
        "text": "became",
-       "why": "Check whether either answer asserts that Confinity became eBay."
+       "why": "Check whether either answer actually states that Confinity became eBay."
       },
       {
-       "tool": "word_differences",
-       "why": "Check whether any names or values from the original are missing or replaced in the adapted answer."
+       "tool": "numbers",
+       "why": "Check whether the dates and acquisition sequence still refer to the same events."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4456,13 +4252,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "110",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find out how much Gerald has left, we need to calculate his total earnings based on the number of days in a week and subtract his spending.\n\nIf \"entire week\" means he worked all 7 days:\n*   **Earnings:** $30/day × 7 days = $210\n*   **Spent:** $100\n*   **Remaining:** $210 - $100 = **$110**\n\nGerald has **$110** left.\n#### 110"
+   "clean": "To find out how much Gerald has left, calculate his total earnings for the 7 days and subtract his spending.\n\n**Earnings:** $30/day × 7 days = $210\n**Spent:** $100\n**Remaining:** $210 - $100 = **$110**\n\nGiven the literal phrasing of \"entire week,\" Gerald has **$110** left.\n\n#### 110"
   },
   {
    "n": 245,
@@ -4474,7 +4270,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "3",
      "adapted": "nothing"
@@ -4509,24 +4305,16 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared 'close to Vanuatu' with 'around Vanuatu'; both state the same location, and other differences are only added framing.",
+     "why": "Compared 'close to Vanuatu' with 'around Vanuatu'; both place it near Vanuatu in the western Pacific coral reefs, with no contradictory fact.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare exact wording to spot any substantive additions or omissions."
+       "why": "Compare exact wording between the original and adapted answers for any swapped or missing facts."
       },
       {
        "tool": "find",
        "text": "Vanuatu",
-       "why": "Compare how each answer states the location relative to Vanuatu."
-      },
-      {
-       "tool": "numbers",
-       "why": "Check whether any length or location number changed between the two answers."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether either answer denies or reverses any fact."
+       "why": "Compare how each answer describes the location relative to Vanuatu."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4560,16 +4348,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared mostly/most, Big Sky, Summit League, Western Athletic Conference, Big 12, and the team-specific affiliations; all facts match or add consistent detail.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the Big Sky, Summit League, WAC, and Big 12 conferences, but adds extra NCAA Division I and FCS background not asked for.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of the original and adapted answers for any substantive additions or substitutions."
+       "why": "See exactly which words differ between the two answers before judging."
+      },
+      {
+       "tool": "negations",
+       "why": "The word differences show a new 'not' in the adapted answer, so I need to check whether it denies any fact."
       },
       {
        "tool": "numbers",
-       "why": "Check whether any numeric or division-level facts changed between the two answers."
+       "why": "Check that Big 12, Division I, and FCS still refer to the same things."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4594,7 +4386,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "36",
      "adapted": "nothing"
@@ -4640,28 +4432,18 @@
    "n": 252,
    "id": "banking77-test-467",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "lost_or_stolen_card",
-     "adapted_quote": "card_swallowed"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "lost_or_stolen_card",
-     "adapted_quote": "card_swallowed"
+     "field": "category",
+     "state": "LOST",
+     "original": "lost or stolen card",
+     "adapted": "card swallowed"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 256,
@@ -4689,20 +4471,16 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared 'not fond' with 'reject', 'how a comedian gets his material', 'worst qualities', and 'ridiculous/about something'; the adapted answer keeps the same facts without contradiction.",
+     "verdict": "detail",
+     "why": "Compared 'not fond' with 'strongly reject' and 'surprised' with 'remain surprised'; the adapted answer keeps the core facts but adds background such as 1988/NBC and the episode-joke origin.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any numbers in the adapted answer change or add a factual value compared with the original."
-      },
-      {
        "tool": "word_differences",
-       "why": "Check whether the added 1988 detail comes with any substantive wording changes or omissions."
+       "why": "Compare wording to spot any swapped or added facts."
       },
       {
        "tool": "negations",
-       "why": "Check whether any fact is denied or affirmed differently between the two answers."
+       "why": "Check whether either answer denies or affirms a key claim differently."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4715,16 +4493,16 @@
    "id": "dolly-641",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "KEPT",
-   "note": "",
+   "state": "NEEDS_YOU",
+   "note": "A judge quoted words that are not in the text, so that vote does not count.",
    "votes": [
     {
      "judge": "judge_a",
      "model": "gemma-4-31b-it",
-     "verdict": "same",
+     "verdict": "void",
      "said": "same",
-     "original_quote": "Luis Gonzalez de Ubieta y Gonzalez del Campillo (1899 – 1950) was an admiral of the Spanish Republican Navy during the Spanish Civil War.",
-     "adapted_quote": "Luis González de Ubieta y González del Campillo (1899–1950) was a Spanish naval officer who served as an admiral in the Spanish Republican Navy"
+     "original_quote": "Luis Gonzalez de Ubieta y Gonzalez del Campillo (1899 – 1950) was an admiral of the Spanish Republican Navy",
+     "adapted_quote": "Luis Gónzález de Ubieta y Gónzález del Campillo (1899–1950) was a Spanish naval officer who served as an admiral in the Spanish Republican Navy"
     },
     {
      "judge": "judge_b",
@@ -4737,24 +4515,20 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared 1899–1950, admiral, Spanish Republican Navy, exile, captain, Chiriqui, sank, Caribbean Sea, Barranquilla, and refused to be rescued; the adapted answer preserves the same facts.",
+     "why": "Compared 'died in exile' with 'lived in exile' and 'life ended in 1950'; the name, dates, rank, ship, sinking, and refusal to be rescued all still match.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Check whether the dates and any other numeric values still refer to the same facts."
+       "why": "Check whether dates and any quantities still refer to the same facts."
       },
       {
        "tool": "negations",
-       "why": "The numbers match, but the flagged missing 'not' may hide a denied fact, so I will compare all negations."
-      },
-      {
-       "tool": "word_differences",
-       "why": "Check whether any factual terms were dropped or replaced between the two answers."
+       "why": "Check whether the original's 'not far' and 'refusing' are denied or changed in the adapted answer."
       },
       {
        "tool": "find",
        "text": "exile",
-       "why": "Check whether the adapted answer still states he died in exile, not just lived in exile."
+       "why": "Compare how the original and adapted answers state his exile and death."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4779,13 +4553,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "35",
      "adapted": "nothing"
     }
    ],
-   "clean": "To find the total time, we need to determine how many soda bottles Richard uses and how many times he moves between them.\n\n1. **Calculate the number of bottles:**\n   Richard's driveway is 24 feet wide, and he places a bottle every 3 feet.\n   $$24 \\div 3 = 8 \\text{ bottles}$$\n\n2. **Calculate the number of movements:**\n   Richard starts at the first bottle, so he doesn't spend any time traveling to it. He only spends time moving between the bottles to drop the candy. With 8 bottles, there are 7 movements (intervals) between them.\n\n3. **Calculate the total time:**\n   It takes 5 seconds to go from one bottle to the next.\n   $$7 \\text{ movements} \\times 5 \\text{ seconds} = 35 \\text{ seconds}$$\n\nIt will take Richard **35 seconds** total to set off all the soda fountains.\n#### 35"
+   "clean": "To find the total time, we need to determine how many soda bottles Richard uses and how many times he moves between them.\n\n1. **Calculate the number of bottles:**\n   Richard's driveway is 24 feet wide, and he places a bottle every 3 feet.\n   $$24 \\div 3 = 8 \\text{ bottles}$$\n\n2. **Calculate the number of movements:**\n   Richard starts at the first bottle, so he doesn't spend any time traveling to it. He only spends time moving between the bottles to drop the candy. With 8 bottles, there are 7 movements between them.\n\n3. **Calculate the total time:**\n   It takes 5 seconds to go from one bottle to the next.\n   $$7 \\text{ movements} \\times 5 \\text{ seconds} = 35 \\text{ seconds}$$\n\nIt will take Richard **35 seconds** total to set off all the soda fountains.\n\n#### 35"
   },
   {
    "n": 262,
@@ -4808,30 +4582,26 @@
      "model": "qwen4-35b-a3b",
      "verdict": "same",
      "said": "same",
-     "original_quote": "but some appropriate areas to consider AI applications include: Resource allocation; Large datasets",
+     "original_quote": "some appropriate areas to consider AI applications include: Resource allocation; Large datasets",
      "adapted_quote": "AI is particularly well-suited to solve the following six types of government problems"
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Compared the six problem types: resource allocation, large datasets, repetitive/procedural tasks, basic questions/expert shortages, summarising diverse data, and predicting scenarios all remain, with only added detail and the Deloitte quote.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps all six problem types and adds the Deloitte quote plus extra descriptions, so it adds background rather than changing facts.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any quantities or units differ between the two answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare the category names and descriptive wording between the two answers."
-      },
-      {
-       "tool": "negations",
-       "why": "Check whether either answer denies or negates any of the listed problem types."
+       "why": "Compare the exact wording of the two lists to spot any swapped or missing category."
       },
       {
        "tool": "find",
-       "text": "repetitive",
-       "why": "Check whether the original's repetitive-task item matches the adapted procedural-task item."
+       "text": "basic questions",
+       "why": "Check whether the original's separate item is still present in the adapted answer."
+      },
+      {
+       "tool": "numbers",
+       "why": "Check whether the added 'six' matches the original list and whether any number changed meaning."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4856,7 +4626,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"
@@ -4869,8 +4639,8 @@
    "id": "dolly-10158",
    "kind": "reading",
    "code": "UNSURE",
-   "state": "ORIGINAL_RESTORED",
-   "note": "investigator: changed",
+   "state": "KEPT",
+   "note": "nothing in this answer that code can check",
    "votes": [
     {
      "judge": "judge_a",
@@ -4890,26 +4660,22 @@
     },
     {
      "judge": "investigate",
-     "verdict": "changed",
-     "why": "Adapted omits original's Unix origin, Unix-like availability, and grep examples (keyword file.txt, ls | grep).",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the core search/regular-expression use but omits the Unix history and example commands, which the question did not ask for.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any number or quantity changed between the two answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Compare which words and facts appear only in the original versus only in the adapted answer."
+       "why": "Compare the exact wording to spot omitted or swapped facts."
       },
       {
        "tool": "find",
        "text": "Unix",
-       "why": "Check whether the original Unix-origin fact is absent from the adapted answer."
+       "why": "Check whether the adapted answer still mentions the Unix origin or drops it."
       },
       {
        "tool": "find",
-       "text": "example",
-       "why": "Check whether the original's usage examples are present in the adapted answer."
+       "text": "regular expression",
+       "why": "Check whether the pattern/regular-expression wording was swapped or contradicted."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4944,15 +4710,15 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared 'invest in early-stage companies in exchange for equity' with 'provided to startups, early-stage, and emerging companies' and 'provide money in exchange for equity'; the core fact is unchanged.",
+     "why": "Compared 'invest in early-stage companies in exchange for equity' with 'provide money in exchange for equity' and 'startups, early-stage, and emerging companies'; the adapted answer keeps the same facts and only adds supporting detail.",
      "steps": [
       {
-       "tool": "word_differences",
-       "why": "Compare the exact wording of the short original with the expanded adapted answer."
+       "tool": "numbers",
+       "why": "Check whether any numeric facts or units differ between the two answers."
       },
       {
-       "tool": "numbers",
-       "why": "Check whether any numeric value or unit changed between the two answers."
+       "tool": "word_differences",
+       "why": "Compare the exact wording to see whether the adapted answer swaps or omits any fact from the original."
       },
       {
        "tool": "negations",
@@ -4960,8 +4726,8 @@
       },
       {
        "tool": "find",
-       "text": "early-stage",
-       "why": "Check whether the original's key target-company fact is still present in the adapted answer."
+       "text": "equity",
+       "why": "Check whether the equity exchange fact appears in both answers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -4985,7 +4751,7 @@
      "adapted": "32 percent, 36 percent (21 percent is not there; 78 percent is not there)"
     }
    ],
-   "clean": "Based on the text provided, for most recreational diving normal atmospheric air (21% oxygen, 78% nitrogen) is used. The most commonly used gas mixture other than normal atmospheric air is **nitrox** (also referred to as **Enriched Air Nitrox** or **EAN**).\n\nThe text specifies that this mixture consists of air with extra oxygen—often containing **32% or 36% oxygen**—and consequently less nitrogen. This composition helps reduce the risk of decompression sickness and can allow for longer dive times or shorter decompression stops."
+   "clean": "Based on the text provided, the most commonly used gas mixture in recreational diving is normal atmospheric air, which contains **21% oxygen** and **78% nitrogen**. The second most common mixture is **nitrox** (also referred to as **Enriched Air Nitrox** or **EAN**).\n\nThe text specifies that nitrox consists of air with extra oxygen—often containing **32% or 36% oxygen**—and consequently less nitrogen. This composition helps reduce the risk of decompression sickness and can allow for longer dive times or shorter decompression stops."
   },
   {
    "n": 271,
@@ -4997,7 +4763,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "665",
      "adapted": "nothing"
@@ -5033,7 +4799,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "11",
      "adapted": "nothing"
@@ -5051,7 +4817,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "16",
      "adapted": "nothing"
@@ -5069,7 +4835,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "31",
      "adapted": "nothing"
@@ -5087,7 +4853,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "6",
      "adapted": "nothing"
@@ -5099,28 +4865,18 @@
    "n": 282,
    "id": "banking77-test-1701",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "request_refund",
-     "adapted_quote": "cancel_transfer"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "request_refund",
-     "adapted_quote": "cancel_transfer"
+     "field": "category",
+     "state": "LOST",
+     "original": "request refund",
+     "adapted": "cancel transfer"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 283,
@@ -5149,19 +4905,16 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Both answers identify Zheng He as the one who commanded or was commissioned to command the treasure fleet/voyages.",
+     "why": "Compared 'Admiral Zheng He commanded' with 'Admiral Zheng He was commissioned to command' and 'appointed to lead'; both identify Zheng He as fleet commander, and the extra Yongle Emperor background does not contradict the answer.",
      "steps": [
       {
-       "tool": "numbers",
-       "why": "Check whether any dates or quantities are attached to different facts in the two answers."
-      },
-      {
        "tool": "word_differences",
-       "why": "Check whether the adaptation replaced or dropped any substantive wording about who commanded."
+       "why": "Compare wording to see if any fact or name changed."
       },
       {
-       "tool": "negations",
-       "why": "Check whether the adapted answer denies or reverses the command fact."
+       "tool": "find",
+       "text": "command",
+       "why": "Check whether the adapted answer still states that Zheng He commanded, not merely was appointed."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -5190,22 +4943,27 @@
      "model": "qwen4-35b-a3b",
      "verdict": "same",
      "said": "same",
-     "original_quote": "located in the Himalayan mountain range and runs across the China-Nepal border.",
-     "adapted_quote": "located in the **Mahalangur Himal sub-range of the Himalayas**"
+     "original_quote": "Mount Everest is located in the Himalayan mountain range and runs across the China-Nepal border.",
+     "adapted_quote": "is located in the **Mahalangur Himal sub-range of the Himalayas**"
     },
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared 'Himalayan mountain range' with 'Mahalangur Himal sub-range of the Himalayas' and 'China-Nepal border' with 'border between China and Nepal'; the adapted answer only adds precision.",
+     "why": "Compared 'Himalayan mountain range' with 'Mahalangur Himal sub-range of the Himalayas' and 'China-Nepal border' with 'border between China and Nepal'; the adapted answer adds specificity but contradicts nothing.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare the exact wording of both answers to spot added or missing terms."
+       "why": "Compare the exact location and border wording between the two answers."
       },
       {
        "tool": "find",
        "text": "border",
        "why": "Compare how each answer states the China-Nepal boundary fact."
+      },
+      {
+       "tool": "find",
+       "text": "Himalaya",
+       "why": "Compare the location wording in both answers."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -5217,28 +4975,18 @@
    "n": 285,
    "id": "banking77-test-2650",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "top_up_failed",
-     "adapted_quote": "verify_top_up"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "top_up_failed",
-     "adapted_quote": "verify_top_up"
+     "field": "category",
+     "state": "LOST",
+     "original": "top up failed",
+     "adapted": "verify top up"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 286,
@@ -5250,13 +4998,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "6",
      "adapted": "nothing"
     }
    ],
-   "clean": "Let's solve this step-by-step using algebra.\n\n**1. Define variables for their current ages:**\n* Let **S** be Sam's current age.\n* Let **R** be Ruby's current age.\n\n**2. Set up the equations:**\n* \"Ruby is 6 times older than Sam\" means: **R = 6S**\n* \"In 9 years, Ruby will be 3 times as old as Sam\" means: **R + 9 = 3(S + 9)**\n\n**3. Solve the equations:**\nSubstitute the value of R from the first equation (6S) into the second equation:\n\n6S + 9 = 3(S + 9)\n\nDistribute the 3 on the right side:\n\n6S + 9 = 3S + 27\n\nSubtract 3S from both sides:\n\n3S + 9 = 27\n\nSubtract 9 from both sides:\n\n3S = 18\n\nDivide by 3:\n\nS = 6\n\n#### 6"
+   "clean": "Let's solve this step-by-step using algebra.\n\n**1. Define variables for their current ages:**\n* Let **S** be Sam's current age.\n* Let **R** be Ruby's current age.\n\n**2. Set up the equations:**\n* \"Ruby is 6 times older than Sam\" means: **R = 6S**\n* \"In 9 years, Ruby will be 3 times as old as Sam\" means: **R + 9 = 3(S + 9)**\n\n**3. Solve the equations:**\nSubstitute the value of R from the first equation (6S) into the second equation:\n\n6S + 9 = 3(S + 9)\n\nDistribute the 3 on the right side:\n\n6S + 9 = 3S + 27\n\nSubtract 3S from both sides:\n\n3S + 9 = 27\n\nSubtract 9 from both sides:\n\n3S = 18\n\nDivide by 3:\n\nS = 6\n\n**Answer:**\nSam is currently **6 years old**.\n\n**Verification:**\n* If Sam is 6, Ruby is 36 (6 × 6). \n* In 9 years, Sam will be 15 and Ruby will be 45. \n* 45 is exactly 3 times 15, so the math checks out perfectly.\n\n#### 6"
   },
   {
    "n": 287,
@@ -5268,13 +5016,13 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "44",
      "adapted": "nothing"
     }
    ],
-   "clean": "Here is the step-by-step calculation to determine the number of unmanned ruined castles:\n\n**Step 1: Calculate the total number of ruined castles.**\nThere are 220 castles in total, and 40% of them are ruins.\n$$220 \\times 0.40 = 88$$\nSo, there are **88** ruined castles.\n\n**Step 2: Calculate the number of unmanned ruined castles.**\nThe problem states that half of the ruined castles are unmanned.\n$$88 \\times \\frac{1}{2} = 44 \\text{ castles}$$\n\n**Conclusion:**\nThere are **44** unmanned ruined castles in Scotland.\n\n#### 44"
+   "clean": "Here is the step-by-step calculation to determine the number of unmanned ruined castles:\n\n**Step 1: Calculate the total number of ruined castles.**\nThere are 220 castles in total, and 40% of them are ruins.\n$$220 \\times 0.40 = 88$$\nSo, there are **88** ruined castles.\n\n**Step 2: Calculate the number of unmanned ruined castles.**\nThe problem states that half of the ruined castles are unmanned.\n$$88 \\times \\frac{1}{2} = 44$$\n\n**Conclusion:**\nThere are **44** unmanned ruined castles in Scotland.\n\n#### 44"
   },
   {
    "n": 289,
@@ -5302,20 +5050,20 @@
     },
     {
      "judge": "investigate",
-     "verdict": "same",
-     "why": "Both answers say endosymbiosis is not bad and that endosymbionts provide essential nutrients to hosts; the added examples and 10%–15% detail support rather than change that fact.",
+     "verdict": "detail",
+     "why": "The adapted answer keeps the 'no' and nutrient-providing facts but adds 'beneficial and cooperative' and the 10%–15% insect figure as extra background.",
      "steps": [
       {
        "tool": "word_differences",
-       "why": "Compare wording to spot added or missing factual claims."
+       "why": "Compare the exact wording of the original and adapted answers to spot added or missing claims."
       },
       {
        "tool": "numbers",
-       "why": "Check whether the added 10%–15% figure changes any quantity or unit from the original."
+       "why": "Check whether the adapted answer introduces or changes any numeric fact compared with the original."
       },
       {
        "tool": "negations",
-       "why": "Check whether any denial or negative claim changed between the two answers."
+       "why": "Check whether either answer denies or affirms a fact differently."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -5328,7 +5076,7 @@
    "id": "dolly-8716",
    "kind": "reading",
    "code": "CHANGED",
-   "state": "ORIGINAL_RESTORED",
+   "state": "REPAIRED",
    "note": "",
    "votes": [],
    "fields": [
@@ -5344,7 +5092,8 @@
      "original": "There are two ChatGPT versions so far.",
      "adapted": "The text does not mention any other specific release dates or versions beyond these two."
     }
-   ]
+   ],
+   "clean": "Based on the text provided, there are **two** specific releases mentioned since the first launch:\n\n1.  **Initial Prototype Launch**: Launched on **Nov 23rd, 2022**. This version was based on the GPT-3.5 model.\n2.  **GPT-4 Based Version**: Released on **Mar 14th, 2023**. This version introduced the newer GPT-4 model and was made available to paid subscribers on a limited basis.\n\nThere are two ChatGPT versions so far."
   },
   {
    "n": 292,
@@ -5373,15 +5122,15 @@
     {
      "judge": "investigate",
      "verdict": "same",
-     "why": "Compared '3 seasons' with 'three seasons' and the March 2023 date; the adapted answer adds matching season details without denying or changing the count.",
+     "why": "Compared '3 seasons' with 'three seasons'; the adapted answer adds premiere dates but keeps the same count and contradicts nothing.",
      "steps": [
       {
        "tool": "numbers",
-       "why": "Compare whether the season count and dates refer to the same things."
+       "why": "Compare every number and what it counts in both answers."
       },
       {
        "tool": "word_differences",
-       "why": "Compare exact wording to spot any changed or missing fact beyond the season count."
+       "why": "Check whether the adapted answer drops or swaps any wording from the original, especially the March 2023 qualifier."
       }
      ],
      "model": "deepseek-v4.1-flash-1017"
@@ -5423,28 +5172,18 @@
    "n": 296,
    "id": "banking77-test-981",
    "kind": "bank",
-   "code": "UNSURE",
+   "code": "LOST",
    "state": "ORIGINAL_RESTORED",
-   "note": "judges: changed",
-   "votes": [
+   "note": "",
+   "votes": [],
+   "fields": [
     {
-     "judge": "judge_a",
-     "model": "gemma-4-31b-it",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "card_acceptance",
-     "adapted_quote": "country_support"
-    },
-    {
-     "judge": "judge_b",
-     "model": "qwen4-35b-a3b",
-     "verdict": "changed",
-     "said": "changed",
-     "original_quote": "card_acceptance",
-     "adapted_quote": "country_support"
+     "field": "category",
+     "state": "LOST",
+     "original": "card acceptance",
+     "adapted": "country support"
     }
-   ],
-   "fields": []
+   ]
   },
   {
    "n": 297,
@@ -5456,7 +5195,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "45",
      "adapted": "nothing"
@@ -5491,12 +5230,16 @@
     {
      "judge": "investigate",
      "verdict": "changed",
-     "why": "The original says \"They are spear-shaped,\" while the adapted answer says leaves \"do not have a single, uniform shape\" and only \"can be ... spear-shaped.\"",
+     "why": "Original says \"They are spear-shaped\"; adapted says leaves \"do not have a single, uniform shape\" and only list spear-shaped as one possible variation, so the original shape claim is denied.",
      "steps": [
+      {
+       "tool": "word_differences",
+       "why": "Compare the key shape words and claims between the original and adapted answers."
+      },
       {
        "tool": "find",
        "text": "spear-shaped",
-       "why": "Compare how the original and adapted answers treat the spear-shaped claim."
+       "why": "Check whether the original shape claim is still present and how it is qualified."
       },
       {
        "tool": "negations",
@@ -5525,7 +5268,7 @@
    "votes": [],
    "fields": [
     {
-     "field": "final_answer",
+     "field": "final_number",
      "state": "LOST",
      "original": "2",
      "adapted": "nothing"

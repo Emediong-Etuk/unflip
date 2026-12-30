@@ -22,7 +22,7 @@ Every number spoken here is in `evidence/`. If waiting time is cut, the screen s
 | "These should never change", then one click. | When they come back, an agent suggests what must never change: the verdict, the total, the category. You confirm it with one click. |
 | Rows being checked and repaired. | Code then compares every row with your original. Anything that changed goes to a repair agent, and its work is checked again. |
 | The result, then a row. | Here, four of the twenty answers had changed. One was repaired. In the other three, your original went back. |
-| Run C, row 28, on public data. | This is public data that other people wrote. Here, both judges said nothing had changed. The investigator chose its own checks, and found that most had become all. The repair did not convince the judges, so your original answer goes back in. |
+| Run C, row 28, on public data. | This is public data that other people wrote. Here, both judges said nothing had changed. The investigator chose its own checks, and found that most had become all. So the answer was repaired, and the code and both judges checked it again. |
 | Run A, row 109: two tries, then the original. | This repair brought back the right number and link, but the check was not sure about the rest. The agent tried again. Still not sure. So your original answer goes back in. |
 | The agent table from the run A result. | The page also shows what every agent did: which model it used, how many calls it made, how many retries, and how many tokens. |
 | A made-up file of 10,000 rows. The server is killed, then started. "Waiting time cut". | Now we stop the server in the middle of a check. Finished rows are already saved. We start it again, and it carries on. |

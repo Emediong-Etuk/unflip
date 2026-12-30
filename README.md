@@ -24,7 +24,7 @@ No account, key or money needed.
 |---|---|---|
 | [A: rows we made up](evidence/run_a/drift.json) | **106** | All 100 store answers lost their link, and 6 correct invoice verdicts became INCORRECT. No ticket label changed. Adaption's quality score went **up**, from 7.0 to 8.1 |
 | [B: the same rows, told not to change them](evidence/run_b/drift.json) | **104** | The links were lost again, and 4 verdicts flipped |
-| [C: public rows other people wrote](evidence/run_c/unflip.json) | **154** | 20 of 100 bank labels changed. All 100 maths answers lost the last line, such as `#### 76`, that marks the final answer. The number itself changed in 2 |
+| [C: public rows other people wrote](evidence/run_c/unflip.json) | **142** | 20 of 100 bank labels changed. All 100 maths answers lost the last line, such as `#### 76`, that marks the final answer. The number itself changed in 2 |
 
 This is one run of each, and drift varies a lot: other public runs lost very little. Changed does not mean wrong, and some new answers are better.
 

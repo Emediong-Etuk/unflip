@@ -20,7 +20,7 @@ Adaptive Data improves a training set by writing a new answer for every row. We 
 
 We ran the same rows again with written rules not to change labels, verdicts, numbers or links. 104 of 300 answers changed anyway.
 
-Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. All 100 maths answers lost the last line, such as "#### 76", that marks the final answer in that dataset, although only 2 final numbers changed. Some reading answers got better.
+Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. All 100 maths answers lost the last line, such as "#### 76", that marks the final answer in that dataset, although only 2 final numbers changed. Some reading answers got better. Unflip put that line back in 94 of the 100.
 
 This was one run of each. Other people's runs vary a lot, and some lose very little.
 
