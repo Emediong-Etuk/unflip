@@ -108,6 +108,16 @@ test("a refresh in the middle returns to the same run", async ({ page }) => {
   expect(page.url()).toBe(url);
 });
 
+test("the last filter pressed wins, even while the first list is loading", async ({ page }) => {
+  await page.route("**/rows?**", async (route) => { await new Promise((r) => setTimeout(r, 700)); await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "See a real result" }).click();
+  const wanted = page.waitForResponse((r) => r.url().includes("show=kept"), { timeout: 8000 });
+  await page.getByRole("button", { name: "Kept", exact: true }).click();
+  const { total } = await (await wanted).json();
+  await expect(page.getByText(`${total} rows`, { exact: true })).toBeVisible();
+});
+
 test("the finished result and its tour", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "See a real result" }).click();

@@ -162,6 +162,11 @@ On 30 December one browser test failed once on the live site and passed when we 
 When a person pressed "Check my data" and refreshed before the request arrived, the browser cancelled it, and they had to press again. No data was lost.
 With a connection that holds the click for 0.6 seconds, 0 of 8 clicks survived a refresh. After the fix, 8 of 8 did.
 
+## A quick click on a filter was lost
+
+Also on 30 December, while taking pictures of the live site: a filter pressed before the first list had loaded looked pressed, but the old rows stayed.
+The guard against double clicks threw the second click away. Now the last click wins, and a browser test with a slow answer checks it. That test fails on the old code.
+
 ## Many people at once
 
 20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.

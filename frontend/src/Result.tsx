@@ -11,7 +11,7 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
   const { counts } = run, need = counts.final.NEEDS_YOU ?? 0;
   const [show, setShow] = useState(need ? "you" : "changed"), [rows, setRows] = useState<RowT[]>([]), [total, setTotal] = useState(0), [tiles, setTiles] = useState("");
   const [offer, setOffer] = useState(() => run.kind === "demo" && !localStorage.getItem("unflip:toured"));
-  const act = useAction(), more = useAction(), turn = useRef(0);
+  const act = useAction(), more = useAction(), turn = useRef(0), [trouble, setTrouble] = useState<string | null>(null);
 
   const load = useCallback(async (filter: string, offset: number) => {
     const mine = ++turn.current;
@@ -20,7 +20,12 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
     setTotal(r.total);
     setRows((old) => (offset ? [...old, ...r.rows] : r.rows));
   }, [run.id]);
-  useEffect(() => { more.run(() => load(show, 0)); }, [show, load]); // eslint-disable-line
+  useEffect(() => {  // not through useAction: it ignores a second click while the first is loading, and here the last click must win
+    let current = true;
+    setTrouble(null);
+    load(show, 0).catch((e: Error) => { if (current) setTrouble(e.message); });
+    return () => { current = false; };
+  }, [show, load]);
   useEffect(() => { api<{ tiles: string }>(`/runs/${run.id}/tiles`).then((t) => setTiles(t.tiles)).catch(() => {}); }, [run.id, counts]);
 
   const decide = useCallback((n: number, choice: "original" | "new" | "undo") => act.run(async () => {
@@ -76,7 +81,7 @@ export default function Result({ run, events, reload, go }: { run: RunT; events:
         {FILTERS.map(([k, label]) => <button key={k} aria-pressed={show === k} onClick={() => setShow(k)}
           className={`min-h-11 rounded-full border-[1.5px] border-ink px-4 font-semibold ${show === k ? "bg-ink text-card" : "bg-card"}`}>{label}{k === "you" && need ? ` (${need})` : ""}</button>)}
       </div>
-      <Problem text={act.error ?? more.error} />
+      <Problem text={act.error ?? more.error ?? trouble} />
       <p className="mt-4 text-[15px]" role="status">{plural(total, "row")}{show === "you" && need > 0 && <span className="hidden sm:inline">. On a keyboard, press 1 to keep the original, 2 to use the new answer, U to undo.</span>}</p>
       <ol className="mt-3 grid grid-cols-1 gap-5">{rows.map((r, i) => <RowCard key={r.n} row={r} first={i === 0} decide={decide} busy={act.busy} run={run} />)}</ol>
       {rows.length < total && <button className="btn btn-side mt-5" disabled={more.busy} onClick={() => more.run(() => load(show, rows.length))}>Show more rows</button>}
