@@ -40,6 +40,7 @@ export async function api<T>(path: string, init: { method?: string; json?: unkno
     r = await fetch("/api" + path, {
       method: init.method ?? (init.json !== undefined || init.form ? "POST" : "GET"),
       headers: { "X-Unflip": "1", ...(init.json !== undefined ? { "Content-Type": "application/json" } : {}) },
+      keepalive: init.json !== undefined, // a click still counts when the page is refreshed right after it
       body: init.form ?? (init.json !== undefined ? JSON.stringify(init.json) : undefined),
     });
   } catch {

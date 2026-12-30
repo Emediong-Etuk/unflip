@@ -156,6 +156,12 @@ The numbers above are from its second version. We then gave it a third verdict: 
 - **Two tries before this one were worse, and we changed the program after seeing them.** So these rows are not a blind test.
 - The agents do not say the same thing each time. The rows that code cannot settle can end differently in the next run.
 
+## A refresh right after a click
+
+On 30 December one browser test failed once on the live site and passed when we ran it again. We looked for the cause instead of trusting the second run.
+When a person pressed "Check my data" and refreshed before the request arrived, the browser cancelled it, and they had to press again. No data was lost.
+With a connection that holds the click for 0.6 seconds, 0 of 8 clicks survived a refresh. After the fix, 8 of 8 did.
+
 ## Many people at once
 
 20 people, each with a 5,000-row file, on a 4-core container with a local Postgres. This is not the public server.
