@@ -20,7 +20,7 @@ Adaptive Data improves a training set by writing a new answer for every row. We 
 
 We ran the same rows again with written rules not to change labels, verdicts, numbers or links. 104 of 300 answers changed anyway.
 
-Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. All 100 maths answers lost the last line, such as "#### 76", that marks the final answer in that dataset, although only 2 final numbers changed. Some reading answers got better. Unflip put that line back in 94 of the 100.
+Those rows were made up, so we also ran 300 public rows that other people wrote. 20 of 100 bank labels changed, and 6 of the new labels were not in the list of allowed labels at all. All 100 maths answers lost the last line, such as "#### 76", that marks the final answer in that dataset, although only 2 final numbers changed. Unflip put that line back in 94 of the 100. Some reading answers got better.
 
 This was one run of each. Other people's runs vary a lot, and some lose very little.
 
@@ -44,12 +44,10 @@ The checker is plain Python with no AI in it. The agents use models hosted by Ad
 
 ## The agents and their tools
 
-| Agent | Job | What checks it |
-|---|---|---|
-| Contract agent | Reads a sample and suggests what must never change | You confirm it |
-| Judge A and Judge B, two different models | Read the rows code cannot settle, without seeing each other's vote | One vote can never keep a row, and a quote that is not in the text cancels the vote |
-| Investigator | Looks again when both judges would keep a row, or disagree. It picks from five tools, up to five steps, and sends a change to be repaired | It can never approve a row. Its finding only leads to a checked repair or your original answer |
-| Repair agent | Rewrites a changed answer so the original facts are back | Code, then both judges |
+- **Contract agent.** Reads a sample and suggests what must never change. *What checks it:* You confirm it.
+- **Judge A and Judge B, two different models.** Read the rows code cannot settle, without seeing each other's vote. *What checks it:* One vote can never keep a row, and a quote that is not in the text cancels the vote.
+- **Investigator.** Looks again when both judges would keep a row, or disagree. It picks from five tools, up to five steps, and sends a change to be repaired. *What checks it:* It can never approve a row. Its finding only leads to a checked repair or your original answer.
+- **Repair agent.** Rewrites a changed answer so the original facts are back. *What checks it:* Code, then both judges.
 
 The orchestrator decides which agent runs next and calls the tools: Adaption uploads, Adaptive Data runs, exports, scores and hosted models. One agent, the investigator, also chooses its own tools and their order. Its tools only read the two texts of one row, because those texts come from other people's files, and an instruction hidden in a row must not be able to make anything happen.
 
