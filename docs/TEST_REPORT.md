@@ -6,7 +6,7 @@ All runs are from 29 December 2026 unless a line says otherwise. Failures are li
 
 | Check | Result |
 |---|---|
-| Backend tests: checker, file reading, agents, crash recovery, API | 267 passed on SQLite. An earlier version, with 239 tests, also passed on Postgres 16 |
+| Backend tests: checker, file reading, agents, crash recovery, API | 280 passed on SQLite. An earlier version, with 239 tests, also passed on Postgres 16 |
 | Pipeline and API tests on Postgres 16, through a pooler like the one Neon uses | All passed |
 | The public site: whole path, `verify.py`, delete | 12 of 12, [`smoke_production.json`](../evidence/smoke_production.json) |
 | A real live run on the public site: 20 rows, 4 changed, 2 repaired, 2 originals put back. The site was deployed again in the middle and carried on | PASS, [`live_production.json`](../evidence/live_production.json) |
@@ -94,7 +94,7 @@ These rows also showed two faults in our checker that made-up rows had not: `4*3
 
 ### The same rows through all of Unflip
 
-[Every row and every vote](../evidence/run_c/unflip.json). It took 47 minutes and 816 agent calls.
+**First try.** [Every row and every vote](../evidence/run_c/unflip_first_try.json). It took 47 minutes and 816 agent calls.
 
 | | Ended as |
 |---|---|
@@ -122,6 +122,23 @@ The numbers above are from its second version. We then gave it a third verdict: 
 - The miss: a new "not" in "not highly integrated and stable", in a part that the original answer never spoke about.
 - This tests the investigator alone, as if both judges had already been fooled. [The rows and rules](../bench/long_answers.py) were committed before the first score.
 - The 26 answers are ones that the older version had also kept, so they are easier than average. The planted changes follow two simple patterns, a new "not" and a swapped name.
+
+### The second try went badly, and showed two more faults
+
+[Second try](../evidence/run_c/unflip_second_try.json), with the investigator's new rule: 57 minutes, 837 agent calls.
+
+| | Ended as |
+|---|---|
+| 100 maths answers | **0 repaired, 100 originals put back** |
+| 100 bank labels | 80 kept, 20 originals put back |
+| 100 reading answers | 62 kept, 17 originals put back, 21 for a person |
+
+- **No maths answer could be repaired.** This time the agent that suggests what to protect also asked for the whole stated answer, word for word. No rewrite of a long answer
+  can pass that. Code now leaves such a field out when the answers are long.
+- **20 of the 21 rows for a person were there by mistake or bad luck:** a judge had joined real quotes with "...", and we wanted one unbroken quote. Now every piece must be in the text.
+  Of the 22 votes that did not count, 18 were real quotes. The other 4 still do not count.
+- **The investigator did well.** Among others it found 20% that became 22 to 23%, "most" that became all, and an age of 143 that became 144. Both judges had missed the first two.
+- Both faults came from real, long answers. Our short made-up rows had not shown them.
 
 ## Many people at once
 

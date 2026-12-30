@@ -33,10 +33,12 @@ class Vote(BaseModel):
 
 
 def quote_is_real(quote, text):
-    q = squash(quote)
-    if not re.search(r"\w", q):
-        return False
-    return q in squash(text)
+    """Every piece must be in the text. A judge may join two pieces with "..."."""
+    if (q := squash(quote)) and re.search(r"\w", q) and q in squash(text):
+        return True
+    parts = [squash(p) for p in re.split(r"\.{3,}|…", quote)]
+    parts = [p for p in parts if re.search(r"\w", p)]
+    return len(parts) > 1 and all(len(p) >= 3 and p.rstrip(".") in squash(text) for p in parts)
 
 
 def _one(models, role, user, original, adapted, log):

@@ -21,7 +21,7 @@ which = sys.argv[2]
 before = {}
 if which == "runc":
     export = load("evidence/run_c/export.jsonl")
-    for r in json.load(open(ROOT / "evidence/run_c/unflip.json", encoding="utf-8"))["rows"]:
+    for r in json.load(open(ROOT / "evidence/run_c/unflip_first_try.json", encoding="utf-8"))["rows"]:
         look = next((v for v in r["votes"] if v["judge"] == "investigate"), None)
         if look:
             before[r["n"]] = look["verdict"]

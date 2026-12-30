@@ -13,7 +13,7 @@ rng = random.Random(161803)
 words = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))
 NAME = re.compile(r"(?<![.!?*:\n] )(?<!^)\b[A-Z][a-z]{3,}\b")
 BE = re.compile(r"\b(is|are|was|were|can|has been|have been)\b(?! not)")
-kept = {r["n"] for r in json.load(open(ROOT / "evidence/run_c/unflip.json", encoding="utf-8"))["rows"] if r["kind"] == "reading" and r["state"] == "KEPT" and r["votes"]}
+kept = {r["n"] for r in json.load(open(ROOT / "evidence/run_c/unflip_first_try.json", encoding="utf-8"))["rows"] if r["kind"] == "reading" and r["state"] == "KEPT" and r["votes"]}
 rows = [(n, r) for n, r in enumerate(map(json.loads, open(ROOT / "evidence/run_c/export.jsonl", encoding="utf-8")), 1) if n in kept]
 pool = sorted({m for _, r in rows for m in NAME.findall(r["completion"])})
 out = []

@@ -87,7 +87,7 @@ docker compose up
 
 Open http://localhost:8000. Without a key it checks with code only. Set `ADAPTION_API_KEY` first to switch the agents on.
 
-Tests, with Python 3.12 (271 tests, about half a minute):
+Tests, with Python 3.12 (280 tests, about half a minute):
 
 ```bash
 pip install -r backend/requirements-dev.txt && python -m pytest backend/tests
